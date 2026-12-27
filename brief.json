@@ -1,0 +1,155 @@
+{
+  "schema": "superman-realty-daily-brief/v1",
+  "site": "https://superman8899.github.io/",
+  "page": "index.html",
+  "section": "jinju-brief",
+  "anchor": "https://superman8899.github.io/#jinju-brief",
+  "markers": {
+    "start": "<!-- DAILY-BRIEF:START -->",
+    "end": "<!-- DAILY-BRIEF:END -->",
+    "note": "index.html의 <section id=\"jinju-brief\"> 안, <div class=\"container\"> 의 <!-- DAILY-BRIEF:START --> 와 <!-- DAILY-BRIEF:END --> 사이 전체가 매일 아침 교체 대상입니다. 교체 시 <h2 id=\"brief-title\">의 id는 그대로 유지해야 합니다(섹션 aria-labelledby 연결)."
+  },
+  "date": "2026-12-27",
+  "weekday": "일",
+  "monthLabel": "12월",
+  "day": "27",
+  "dowLabel": "일요일",
+  "dateFullLabel": "2026년 12월 27일(일) 오전 기준",
+  "cadence": "매일 아침 업데이트",
+  "title": "진주 · 경상대 오늘의 부동산 소식",
+  "headline": "한파주의보 해제 · 월요일부터 경상대 수시 2차 충원 발표·LH 청년매입임대 접수 시작",
+  "lead": "매일 아침 확인한 경상국립대 일정, 진주 청약·매입임대 공고, 공공기관 이전 동향과 날씨를 한곳에 정리합니다. 출처와 기준 시점을 함께 확인해 주세요.",
+  "items": [
+    {
+      "id": "gnu-admission-dorm",
+      "category": "경상국립대",
+      "when": "12.28(월) 10:00",
+      "title": "수시 2차 충원합격 발표는 월요일 오전 10시",
+      "summary": "2027학년도 수시모집 2차 충원합격자 발표가 12월 28일(월) 10시에 있습니다. 온라인 문서등록은 같은 날 오후 4시까지이며, 기간 안에 등록하지 않으면 등록 포기로 처리돼 다음 예비순위자가 합격합니다.",
+      "schedule": [
+        {
+          "when": "12.28(월) 10:00",
+          "what": "수시 2차 충원합격자 발표 · 문서등록 16:00까지"
+        },
+        {
+          "when": "12.29(화) 10:00",
+          "what": "수시 3차 충원합격자 발표(~18:00) · 문서등록 12/30 16:00까지"
+        },
+        {
+          "when": "12.31(목) 10:00",
+          "what": "가좌 학생생활관 학부 신입생(수시·재외국민) 신청 시작(~1/6 18:00)"
+        }
+      ],
+      "source": "경상국립대 입학안내 · 학생생활관",
+      "sourceUrls": [
+        "https://www.gnu.ac.kr/new/na/ntt/selectNttInfo.do?mi=4934&bbsId=1941&nttSn=9720642",
+        "https://www.gnu.ac.kr/dorm/na/ntt/selectNttInfo.do?mi=7285&bbsId=2489&nttSn=9789761"
+      ],
+      "sourceNote": "12/27 오전 조회",
+      "verifiedAt": "2026-12-27 09:00 KST"
+    },
+    {
+      "id": "lh-youth-lease-elif",
+      "category": "청약 · 매입임대",
+      "when": "12.28(월) 10:00",
+      "title": "월요일 10시 LH 청년매입임대 다온채 15호 접수",
+      "summary": "LH 경남의 26년 4차 청년매입임대 예비입주자 모집이 12월 28일(월) 10시부터 30일(수) 16시까지 LH청약플러스에서 접수됩니다. 진주 대상은 신안동 다온채 15호(전용 29.2㎡, 단독 1인실)이며, 1순위 보증금 100만 원·월 15만 3,200~15만 5,830원, 2·3순위 보증금 200만 원·월 18만 2,820~18만 6,110원으로 안내돼 있습니다.",
+      "schedule": [
+        {
+          "when": "12.28(월) 09:00",
+          "what": "엘리프 진주 특별공급 접수(~17:30) · 1순위 12/29, 2순위 12/30"
+        },
+        {
+          "when": "12.28(월) 10:00",
+          "what": "LH 청년매입임대 접수 시작(~12/30 16:00) · 신혼·신생아매입임대Ⅰ·Ⅱ(전세형), 기숙사형 청년주택도 같은 날 시작"
+        }
+      ],
+      "source": "LH청약플러스 · 청약홈",
+      "sourceUrls": [
+        "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancList.do?cnpCd=48&mi=1026",
+        "https://www.applyhome.co.kr/"
+      ],
+      "sourceNote": "12/27 오전 조회 (임대 조건·예비 인원은 LH 공고문 원문 확인)",
+      "unconfirmed": [
+        "LH 진주 다온채 예비 인원: 민간 정리 사이트 간 15명·60명으로 상충 — LH 원문 공고문 미열람"
+      ],
+      "verifiedAt": "2026-12-27 09:01 KST"
+    },
+    {
+      "id": "jinju-vacant-house-bank",
+      "category": "진주시 · 중개사",
+      "when": "12.31(목) 마감",
+      "title": "농촌 빈집은행 협력중개사 추가 모집, 12월 31일 마감",
+      "summary": "진주시가 농촌 빈집은행 활성화 지원사업 지역협력 공인중개사를 추가 모집합니다(공고 제2026-3060호). 진주시에 사무소를 둔 공인중개사로 최근 1년 이내 거래 실적이 있으면 신청할 수 있습니다.",
+      "schedule": [
+        {
+          "when": "활동비",
+          "what": "빈집 등록 25만 원 + 거래 완료 25만 원, 1인 최대 10건·500만 원(중개보수 별도, 임대는 2년 이상만 인정)"
+        },
+        {
+          "when": "신청 기간",
+          "what": "2026. 12. 15. ~ 12. 31. · 진주시 건축과 055-749-8852"
+        }
+      ],
+      "source": "진주시 고시·공고 · Vster",
+      "sourceUrls": [
+        "https://www.jinju.go.kr/00130/02730/05586.web",
+        "https://vster.kr/programs/77300"
+      ],
+      "sourceNote": "12/27 오전 조회 (정확한 마감 시각·모집 인원은 공고문 확인)",
+      "unconfirmed": [
+        "정확한 마감 시각·추가 모집 인원: 진주시 첨부 hwpx 미열람"
+      ],
+      "verifiedAt": "2026-12-27 09:02 KST"
+    },
+    {
+      "id": "public-agency-relocation",
+      "category": "공공기관 이전",
+      "when": "12.29(화) 14:00",
+      "title": "2차 공공기관 이전 후폭풍…화요일 경남도청 앞 규탄 집회",
+      "summary": "경남상공회의소협의회가 12월 29일(화) 오후 2시 경남도청 앞 중앙대로 일원에서 2차 공공기관 이전 불합리 배정 규탄 집회를 열 예정입니다. 한국은행 노조는 12월 28일(월)부터 국회에 국정조사 요구서를 전달하고, 6개 기관 노조는 12월 31일(목) 서울 광화문 연합집회를 추진 중입니다(조합원·가족 등 6,000여 명 참여 예상). 경남도는 같은 날 청와대 앞 도민 항의 집회도 예고했습니다.",
+      "schedule": [],
+      "source": "쿠키뉴스 · 디지털타임스 · 뉴스토마토",
+      "sourceUrls": [
+        "https://www.kukinews.com/article/view/kuk202612270003",
+        "https://www.dt.co.kr/article/12102428",
+        "https://www.newstomato.com/ReadNews.aspx?no=1325402"
+      ],
+      "sourceNote": "12/26~27 보도 · 진주시 공식 발표는 12/25~27 없음 · 청와대 앞 집회 세부 일정 미확인",
+      "verifiedAt": "2026-12-27 09:00 KST"
+    }
+  ],
+  "weather": {
+    "label": "오늘의 날씨 · 생활 안내",
+    "text": "한파주의보는 12월 26일(토) 오전 11시 해제됐고, 27일 오전 기준 진주에 발효 중인 특보는 없습니다. 오늘 아침 -6°C(최저 -8°C·최고 2°C)로 춥고, 기상청은 오늘 저녁부터 내일(28일) 아침 사이 경남서부내륙에 눈 1cm 안팎을 예보했습니다. 내일(월)은 -1~7°C입니다. 미세먼지는 '좋음'(정촌면 08시 PM10 3.0·PM2.5 8.0)입니다.",
+    "tip": "수도계량기·노출 수도관 보온 등 동파 대비와 밤사이 빙판길·도로 살얼음(교량·고가도로·터널 입출구)을 조심하세요.",
+    "sources": [
+      {
+        "name": "기상청",
+        "url": "https://www.weather.go.kr/w/forecast/notice.do?stnId=159"
+      },
+      {
+        "name": "AirKorea",
+        "url": "https://www.airkorea.or.kr/"
+      }
+    ],
+    "asOf": "2026-12-27 오전 조회 기준",
+    "verifiedAt": "2026-12-27 08:58~09:01 KST"
+  },
+  "footer": {
+    "asOfLabel": "기준일 2026년 12월 27일(일) 오전 기준 · 업데이트 매일 아침",
+    "note": "이 코너는 공개된 기관 공지와 보도를 확인해 정리한 참고 자료입니다. 일정·금액·조건은 달라질 수 있으니 신청·방문 전에 각 기관의 공식 안내를 꼭 확인해 주세요."
+  },
+  "sources": [
+    "경상국립대학교 입학안내 수시모집 · 학생생활관 가좌 공지",
+    "LH청약플러스 경남지역본부 공고 · 청약홈",
+    "진주시 고시·공고 · Vster",
+    "기상청 예보통보문·특보현황 · AirKorea",
+    "쿠키뉴스 · 디지털타임스 · 뉴스토마토"
+  ],
+  "meta": {
+    "generatedBy": "my-day-preparation 아침 브리핑 조사(☀️ 12-27 확인 보고)",
+    "generatedAt": "2026-12-27T11:45:00+09:00",
+    "rule": "확인된 공개 사실만 기입. 확인되지 않은 수치·일정은 '미확인'으로 남기고, 추측·과장 금지."
+  }
+}
