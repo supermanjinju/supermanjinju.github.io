@@ -2765,6 +2765,74 @@ fieldset.field {
   color: var(--white);
 }
 
+.footer-channels {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.footer-channels-label {
+  color: #8093aa;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: 0.04em;
+}
+
+.footer-channel-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* 아이콘(1열) + 글자(가운데 열) + 빈 열(3열)의 3열 그리드:
+   글자 자체가 알약(pill) 정중앙에 오도록 좌우 열 폭을 같게 둡니다. */
+.footer-channel {
+  display: inline-grid;
+  grid-template-columns: minmax(15px, 1fr) auto minmax(15px, 1fr);
+  align-items: center;
+  column-gap: 7px;
+  min-height: 40px;
+  padding: 0 16px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  color: #dbe6f3;
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+  transition: color 0.18s ease, border-color 0.18s ease, background-color 0.18s ease,
+    transform 0.2s ease;
+}
+
+.footer-channel > svg {
+  grid-column: 1;
+  justify-self: end;
+  width: 15px;
+  height: 15px;
+  fill: currentColor;
+}
+
+.footer-channel > span {
+  grid-column: 2;
+  justify-self: center;
+  min-width: 0;
+  text-align: center;
+}
+
+.footer-channel:hover {
+  transform: translateY(-2px);
+  border-color: rgba(200, 162, 74, 0.62);
+  background: rgba(200, 162, 74, 0.09);
+  color: var(--gold-soft);
+}
+
 .footer-bottom {
   display: flex;
   grid-column: 1 / -1;
@@ -3333,7 +3401,7 @@ fieldset.field {
   }
 
   .office-list > div {
-    grid-template-columns: 74px minmax(0, 1fr);
+    grid-template-columns: 80px minmax(0, 1fr);
     gap: 12px;
     padding: 14px 0;
   }
@@ -3481,8 +3549,8 @@ fieldset.field {
   }
 
   .office-list > div {
-    grid-template-columns: 68px minmax(0, 1fr);
-    gap: 10px;
+    grid-template-columns: 78px minmax(0, 1fr);
+    gap: 9px;
   }
 
   .consent-list li {
