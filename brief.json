@@ -1,9 +1,9 @@
 {
   "schema": "superman-realty-daily-brief/v1",
-  "site": "https://superman8899.github.io/",
+  "site": "https://supermanjinju.github.io/",
   "page": "index.html",
   "section": "jinju-brief",
-  "anchor": "https://superman8899.github.io/#jinju-brief",
+  "anchor": "https://supermanjinju.github.io/#jinju-brief",
   "markers": {
     "start": "<!-- DAILY-BRIEF:START -->",
     "end": "<!-- DAILY-BRIEF:END -->",

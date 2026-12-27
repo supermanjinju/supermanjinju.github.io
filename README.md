@@ -2,8 +2,8 @@
 
 비용 0원, 외부 유료 API·자바스크립트 라이브러리 없이 동작하는 정적 홈페이지입니다.
 
-- 확정 공개 주소: **https://superman8899.github.io/**
-- GitHub 계정: `@superman8899`
+- 확정 공개 주소: **https://supermanjinju.github.io/**
+- GitHub 계정: `@supermanjinju`
 
 ## 파일 구성
 
@@ -14,17 +14,17 @@
 | `brief.json` | `#jinju-brief`(진주 · 경상대 오늘의 부동산 소식) 코너와 같은 내용의 구조화 데이터. 매일 아침 브리핑 갱신용 |
 | `preview.html` | CSS를 인라인한 **단일 파일 미리보기**. 이메일·카카오톡·드라이브 공유용 |
 | `robots.txt` | 검색엔진·AI 크롤러 허용 및 사이트맵 위치 |
-| `sitemap.xml` | 사이트맵 (`https://superman8899.github.io/`) |
+| `sitemap.xml` | 사이트맵 (`https://supermanjinju.github.io/`) |
 | `llms.txt` | AI 검색·요약 도구용 공식 사실 요약 |
 | `README.md` | 이 안내 문서 |
 
 ## GitHub Pages(무료)로 배포하는 방법
 
-1. GitHub 계정 `@superman8899`에 **정확히 `superman8899.github.io`라는 이름의 Public 저장소**를 만듭니다. (사용자 사이트 주소 `https://superman8899.github.io/`가 루트로 열리려면 이 저장소 이름이어야 합니다.)
+1. GitHub 계정 `@supermanjinju`에 **정확히 `supermanjinju.github.io`라는 이름의 Public 저장소**를 만듭니다. (사용자 사이트 주소 `https://supermanjinju.github.io/`가 루트로 열리려면 이 저장소 이름이어야 합니다.)
 2. 이 폴더의 파일들을 저장소 **루트**에 올립니다.
 3. 저장소 **Settings → Pages → Build and deployment**에서 Source를 `Deploy from a branch`, Branch를 `main / (root)`로 설정합니다.
-4. 잠시 후 `https://superman8899.github.io/` 에서 사이트가 열리는지 확인합니다.
-5. 배포 후 Google Search Console·네이버 서치어드바이저에 사이트와 사이트맵(`https://superman8899.github.io/sitemap.xml`)을 등록하면 검색 노출 확인이 빨라집니다.
+4. 잠시 후 `https://supermanjinju.github.io/` 에서 사이트가 열리는지 확인합니다.
+5. 배포 후 Google Search Console·네이버 서치어드바이저에 사이트와 사이트맵(`https://supermanjinju.github.io/sitemap.xml`)을 등록하면 검색 노출 확인이 빨라집니다.
 6. 나중에 소유 도메인을 연결하는 경우(선택): `CNAME` 파일을 추가하고, `index.html`·`robots.txt`·`sitemap.xml`·`llms.txt`·`preview.html`의 주소를 함께 바꿉니다.
 
 ## 수정 시 주의사항

@@ -1,6 +1,6 @@
 # 슈퍼맨 공인중개사 사무소 — robots.txt
 # 검색엔진 및 AI 크롤러의 공개 페이지 접근을 허용합니다.
-# 공식 주소: https://superman8899.github.io/
+# 공식 주소: https://supermanjinju.github.io/
 
 User-agent: *
 Allow: /
@@ -23,4 +23,4 @@ Allow: /
 User-agent: ClaudeBot
 Allow: /
 
-Sitemap: https://superman8899.github.io/sitemap.xml
+Sitemap: https://supermanjinju.github.io/sitemap.xml
