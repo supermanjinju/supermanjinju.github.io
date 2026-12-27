@@ -9,7 +9,7 @@
 
 | 파일 | 용도 |
 | --- | --- |
-| `index.html` | 메인 페이지. 시맨틱 HTML5, 메타·Open Graph·canonical, JSON-LD(`RealEstateAgent` + `FAQPage`) 포함 |
+| `index.html` | 메인 페이지. 시맨틱 HTML5, 메타·Open Graph·canonical, JSON-LD(`RealEstateAgent` + `FAQPage`), 매물 접수 창구(`#listing-request`) 포함 |
 | `styles.css` | 반응형 스타일시트. 외부 CSS 의존성 없음 (Pretendard 웹폰트는 HTML에서 선택 로드) |
 | `brief.json` | `#jinju-brief`(진주 · 경상대 오늘의 부동산 소식) 코너와 같은 내용의 구조화 데이터. 매일 아침 브리핑 갱신용 |
 | `preview.html` | CSS를 인라인한 **단일 파일 미리보기**. 이메일·카카오톡·드라이브 공유용 |
@@ -34,6 +34,16 @@
 - FAQ 문답을 바꿀 때는 본문 `<details>`와 JSON-LD `FAQPage`의 문구를 같게 유지합니다.
 - 공식 주소를 바꿀 때는 `index.html`의 canonical·`og:url`·JSON-LD(`@id`·`url`), `robots.txt`, `sitemap.xml`, `llms.txt`, `preview.html`을 함께 수정합니다.
 - Open Graph 이미지(`og:image`)는 현재 이미지 자산이 없어 넣지 않았습니다. 대표 이미지를 준비하면 절대 URL로 추가하는 것을 권장합니다.
+
+## 매물 접수 창구(`#listing-request`) 관리
+
+집주인·임대인을 위한 접수 코너입니다. 서버·유료 백엔드 없이 동작합니다.
+
+- **입력 항목**: 거래 유형(선택) · 매물 종류(선택) · 매물 위치(필수) · 희망 금액(필수) · 연락처(필수) · 간단 메모(선택) · 개인정보 수집·이용 동의(필수).
+- **제출 방법**: 「문자로 접수하기」(`sms:01035963787?body=…`), 「메일로 접수하기」(`mailto:tooga79@naver.com?subject=…&body=…`), 「내용 복사하기」(클립보드 복사), 「전화 접수」( `tel:01035963787`). 입력 내용은 서버에 저장되지 않고 사용자의 문자·메일 앱으로만 전달됩니다.
+- 연락처·이메일 상수는 `index.html` 하단 스크립트의 `OFFICE_PHONE` / `OFFICE_EMAIL`에서 바꿉니다.
+- **구글 폼 버튼(3번 접수)**: `<!-- GOOGLE-FORM-CTA:START -->` ~ `<!-- GOOGLE-FORM-CTA:END -->` 사이의 버튼 하나만 관리합니다. 현재 공개 응답 링크는 `https://docs.google.com/forms/d/e/1FAIpQLSdK01pa8TEZz_vQGN6uKrsovd94kgV-IcNyT7fhPvw9LDCl6w/viewform`입니다. 폼을 바꾸면 이 `href`와 `llms.txt`의 매물 접수 절을 함께 고칩니다.
+- 문의 항목·문구를 바꿨다면 `llms.txt`의 “매물 접수” 절과 `preview.html`도 같이 갱신합니다.
 
 ## 매일 아침 브리핑(`#jinju-brief`) 갱신하기
 

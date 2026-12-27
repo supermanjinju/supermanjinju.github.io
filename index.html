@@ -163,6 +163,7 @@
       <nav class="desktop-nav" aria-label="주요 메뉴">
         <a href="#services">원룸·투룸</a>
         <a href="#services">상가·점포</a>
+        <a class="nav-emphasis" href="#listing-request">매물 접수</a>
         <a href="#jinju-brief">오늘의 소식</a>
         <a href="#gajwa-guide">경상대 가이드</a>
         <a href="#faq">FAQ</a>
@@ -181,6 +182,7 @@
             <span class="menu-bars" aria-hidden="true"><i></i><i></i><i></i></span>
           </summary>
           <nav class="mobile-panel" aria-label="모바일 메뉴">
+            <a class="mobile-panel-highlight" href="#listing-request">매물 접수</a>
             <a href="#services">원룸·투룸 · 상가·점포</a>
             <a href="#jinju-brief">오늘의 소식</a>
             <a href="#gajwa-guide">경상대 가이드</a>
@@ -209,6 +211,10 @@
             예산과 생활 조건부터 차분히 확인해 드립니다.
           </p>
           <div class="hero-actions">
+            <a class="btn btn-gold" href="#listing-request">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25Zm17.71-10.21a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83Z"/></svg>
+              <span>매물 접수</span>
+            </a>
             <a class="btn btn-light" href="tel:010-3596-3787">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2Z"/></svg>
               <span>010-3596-3787 전화 상담</span>
@@ -326,6 +332,159 @@
             <a class="text-link" href="tel:010-3596-3787">010-3596-3787 <span aria-hidden="true">→</span></a>
             <a class="text-link muted" href="https://blog.naver.com/tooga79" target="_blank" rel="noopener noreferrer">네이버 블로그 <span aria-hidden="true">↗</span></a>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 매물 접수 (집주인·임대인 창구 · 서버 저장 없이 문자/메일 앱으로 전달) -->
+    <section class="section listing" id="listing-request" aria-labelledby="listing-title">
+      <div class="container">
+        <div class="section-heading split-heading">
+          <div>
+            <p class="eyebrow">매물 접수</p>
+            <h2 id="listing-title">내놓으실 매물,<br>여기에 적어 접수하세요</h2>
+          </div>
+          <p class="section-desc">임대·매도하실 원룸·투룸·상가(점포)를 간단히 적어 주시면 확인 후 연락드립니다. 적어 주신 내용은 서버에 저장되지 않고, 지금 사용 중인 문자 또는 메일 앱으로만 전달됩니다.</p>
+        </div>
+
+        <div class="listing-layout">
+          <form class="listing-form" id="listing-form" novalidate>
+            <div class="listing-form-head">
+              <h3>매물 접수 내용</h3>
+              <p><span class="field-tag is-required">필수</span> 표시는 꼭 적어 주셔야 하는 항목입니다.</p>
+            </div>
+
+            <fieldset class="field choice-field">
+              <legend class="field-label">거래 유형 <span class="field-tag">선택</span></legend>
+              <div class="choice-group">
+                <label class="choice-chip"><input type="radio" name="tradeType" value="월세"><span>월세</span></label>
+                <label class="choice-chip"><input type="radio" name="tradeType" value="전세"><span>전세</span></label>
+                <label class="choice-chip"><input type="radio" name="tradeType" value="매매"><span>매매</span></label>
+                <label class="choice-chip"><input type="radio" name="tradeType" value="임대·양도"><span>임대·양도</span></label>
+              </div>
+            </fieldset>
+
+            <fieldset class="field choice-field">
+              <legend class="field-label">매물 종류 <span class="field-tag">선택</span></legend>
+              <div class="choice-group">
+                <label class="choice-chip"><input type="radio" name="propertyType" value="원룸"><span>원룸</span></label>
+                <label class="choice-chip"><input type="radio" name="propertyType" value="투룸"><span>투룸</span></label>
+                <label class="choice-chip"><input type="radio" name="propertyType" value="쓰리룸"><span>쓰리룸</span></label>
+                <label class="choice-chip"><input type="radio" name="propertyType" value="상가(점포)"><span>상가(점포)</span></label>
+                <label class="choice-chip"><input type="radio" name="propertyType" value="오피스텔"><span>오피스텔</span></label>
+                <label class="choice-chip"><input type="radio" name="propertyType" value="주택·건물"><span>주택·건물</span></label>
+                <label class="choice-chip"><input type="radio" name="propertyType" value="기타"><span>기타</span></label>
+              </div>
+            </fieldset>
+
+            <div class="field" data-field="location">
+              <label class="field-label" for="listing-location">매물 위치 <span class="field-tag is-required">필수</span></label>
+              <input class="field-input" id="listing-location" name="location" type="text" placeholder="예: 진주시 가좌동 경상대 정문 인근" autocomplete="off" required aria-describedby="hint-location err-location">
+              <p class="field-hint" id="hint-location">건물명·동·호수를 함께 적어 주시면 확인에 도움이 됩니다.</p>
+              <p class="field-error" id="err-location" role="alert" hidden></p>
+            </div>
+
+            <div class="field" data-field="price">
+              <label class="field-label" for="listing-price">희망 금액 <span class="field-tag is-required">필수</span></label>
+              <input class="field-input" id="listing-price" name="price" type="text" placeholder="예: 보증금 300 / 월세 35 (관리비 포함)" autocomplete="off" required aria-describedby="err-price">
+              <p class="field-error" id="err-price" role="alert" hidden></p>
+            </div>
+
+            <div class="field" data-field="phone">
+              <label class="field-label" for="listing-phone">연락처 <span class="field-tag is-required">필수</span></label>
+              <input class="field-input" id="listing-phone" name="phone" type="tel" inputmode="tel" placeholder="예: 010-1234-5678" autocomplete="tel" required aria-describedby="err-phone">
+              <p class="field-error" id="err-phone" role="alert" hidden></p>
+            </div>
+
+            <div class="field" data-field="memo">
+              <label class="field-label" for="listing-memo">간단 메모 <span class="field-tag">선택</span></label>
+              <textarea class="field-textarea" id="listing-memo" name="memo" rows="3" placeholder="예: 입주 가능일, 옵션, 주차, 권리금 등"></textarea>
+            </div>
+
+            <div class="field consent-field" data-field="agree">
+              <div class="consent-box">
+                <p class="consent-title" id="consent-title">개인정보 수집·이용 동의 <span class="field-tag is-required">필수</span></p>
+                <ul class="consent-list" aria-labelledby="consent-title">
+                  <li><strong>수집 항목</strong><span>연락처, 매물 정보(위치·종류·금액·메모)</span></li>
+                  <li><strong>이용 목적</strong><span>매물 접수 확인 및 중개 상담 연락</span></li>
+                  <li><strong>보유·이용 기간</strong><span>상담 완료 또는 삭제 요청 시까지</span></li>
+                </ul>
+                <p class="consent-note">동의를 거부할 권리가 있으며, 거부하시면 매물 접수 문자가 열리지 않습니다.</p>
+                <p class="consent-note consent-note-em">이 페이지는 제출 내용을 서버에 저장하지 않습니다. 적어 주신 내용은 지금 사용 중인 문자 또는 메일 앱으로 전달되어 발송됩니다.</p>
+                <label class="consent-check" for="listing-agree">
+                  <input type="checkbox" id="listing-agree" name="agree" required aria-describedby="err-agree">
+                  <span>위 개인정보 수집·이용에 동의합니다. <em>(필수)</em></span>
+                </label>
+              </div>
+              <p class="field-error" id="err-agree" role="alert" hidden></p>
+            </div>
+
+            <div class="listing-actions">
+              <button type="submit" class="btn btn-navy listing-submit" id="listing-sms">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2Z"/></svg>
+                <span>문자로 접수하기</span>
+              </button>
+              <button type="button" class="btn btn-outline-navy" id="listing-mail">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2Zm0 4-8 5-8-5V6l8 5 8-5v2Z"/></svg>
+                <span>메일로 접수하기</span>
+              </button>
+              <button type="button" class="btn btn-soft" id="listing-copy">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1Zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2Zm0 16H8V7h11v14Z"/></svg>
+                <span>내용 복사하기</span>
+              </button>
+              <a class="btn btn-soft listing-call" href="tel:01035963787" id="listing-call">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2Z"/></svg>
+                <span>전화 접수 (010-3596-3787)</span>
+              </a>
+            </div>
+            <p class="listing-status" id="listing-status" role="status" aria-live="polite"></p>
+            <p class="listing-action-note">문자·메일 버튼을 누르면 휴대폰의 문자·메일 앱이 열립니다. PC처럼 앱이 열리지 않으면 「내용 복사하기」로 복사해 문자·메신저·메일에 붙여넣어 보내 주세요.</p>
+          </form>
+
+          <aside class="listing-aside" aria-label="매물 접수 안내">
+            <!-- GOOGLE-FORM-CTA:START -->
+            <div class="listing-googleform">
+              <p class="card-kicker">GOOGLE FORM</p>
+              <h3>구글 폼으로 온라인 접수</h3>
+              <a class="btn btn-gold listing-googleform-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSdK01pa8TEZz_vQGN6uKrsovd94kgV-IcNyT7fhPvw9LDCl6w/viewform" target="_blank" rel="noopener" aria-label="구글 폼으로 온라인 접수 (새 창에서 열림)">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6Zm2 16H8v-2h8v2Zm0-4H8v-2h8v2Zm-3-5V3.5L18.5 9H13Z"/></svg>
+                <span>구글 폼으로 온라인 접수</span>
+                <svg class="icon-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6-6-6Z"/></svg>
+              </a>
+              <p class="listing-googleform-note">별도 앱 없이 바로 접수 · 입력 내역 자동 기록</p>
+            </div>
+            <!-- GOOGLE-FORM-CTA:END -->
+
+            <div class="listing-guide">
+              <p class="card-kicker">HOW IT WORKS</p>
+              <h3>접수는 이렇게 진행됩니다</h3>
+              <ol class="listing-steps">
+                <li>
+                  <span class="listing-step-num" aria-hidden="true">1</span>
+                  <div><strong>내용을 적습니다</strong><p>거래 유형과 매물 종류는 고르지 않아도 접수할 수 있습니다.</p></div>
+                </li>
+                <li>
+                  <span class="listing-step-num" aria-hidden="true">2</span>
+                  <div><strong>문자·메일·전화 중 편한 방법으로</strong><p>문자는 010-3596-3787, 메일은 tooga79@naver.com으로 열립니다.</p></div>
+                </li>
+                <li>
+                  <span class="listing-step-num" aria-hidden="true">3</span>
+                  <div><strong>확인 후 연락드립니다</strong><p>접수 내용을 확인하고 중개 상담을 위해 연락드립니다.</p></div>
+                </li>
+              </ol>
+            </div>
+
+            <div class="listing-contact">
+              <p class="card-kicker">CONTACT</p>
+              <h3>전화 접수가 더 편하시면</h3>
+              <a class="listing-contact-phone" href="tel:01035963787">010-3596-3787</a>
+              <p class="listing-contact-sub">통화가 어려우시면 문자로 남겨 주셔도 됩니다.</p>
+              <ul class="listing-contact-list">
+                <li><span>이메일</span><a href="mailto:tooga79@naver.com">tooga79@naver.com</a></li>
+                <li><span>사무소</span><span>경상남도 진주시 가좌길 82 (1층)</span></li>
+              </ul>
+            </div>
+          </aside>
         </div>
       </div>
     </section>
@@ -651,6 +810,7 @@
       </div>
       <nav class="footer-nav" aria-label="하단 메뉴">
         <a href="#services">전문 분야</a>
+        <a href="#listing-request">매물 접수</a>
         <a href="#jinju-brief">오늘의 소식</a>
         <a href="#gajwa-guide">시세·일정 가이드</a>
         <a href="#faq">FAQ</a>
@@ -684,6 +844,211 @@
           summary.focus();
         }
       });
+    })();
+
+    // 매물 접수: 서버 없이 입력 내용을 문자(sms:)·메일(mailto:)로 전달합니다.
+    (function () {
+      var form = document.getElementById('listing-form');
+      if (!form) return;
+
+      var OFFICE_PHONE = '01035963787';
+      var OFFICE_EMAIL = 'tooga79@naver.com';
+      var statusEl = document.getElementById('listing-status');
+      var mailBtn = document.getElementById('listing-mail');
+      var copyBtn = document.getElementById('listing-copy');
+
+      function radioValue(name) {
+        var checked = form.querySelector('input[name="' + name + '"]:checked');
+        return checked ? checked.value : '';
+      }
+
+      function oneLine(value) {
+        return value.replace(/\s+/g, ' ').trim();
+      }
+
+      function phoneDigits(value) {
+        return value.replace(/\D/g, '');
+      }
+
+      function readForm() {
+        return {
+          tradeType: radioValue('tradeType'),
+          propertyType: radioValue('propertyType'),
+          location: oneLine(form.elements.location.value),
+          price: oneLine(form.elements.price.value),
+          phone: oneLine(form.elements.phone.value),
+          memo: form.elements.memo.value.replace(/\r\n/g, '\n').trim(),
+          agree: form.elements.agree.checked
+        };
+      }
+
+      function buildMessage(d) {
+        var lines = ['[매물 접수] 슈퍼맨 공인중개사 사무소'];
+        if (d.tradeType) lines.push('- 거래 유형: ' + d.tradeType);
+        if (d.propertyType) lines.push('- 매물 종류: ' + d.propertyType);
+        lines.push('- 매물 위치: ' + d.location);
+        lines.push('- 희망 금액: ' + d.price);
+        lines.push('- 연락처: ' + d.phone);
+        if (d.memo) lines.push('- 간단 메모: ' + d.memo.replace(/\n/g, '\n  '));
+        return lines.join('\n');
+      }
+
+      function buildSubject(d) {
+        var parts = ['[매물 접수]'];
+        var kind = [d.tradeType, d.propertyType].filter(Boolean).join(' · ');
+        if (kind) parts.push(kind);
+        if (d.location) parts.push(d.location.length > 30 ? d.location.slice(0, 30) + '…' : d.location);
+        return parts.join(' ');
+      }
+
+      function buildSmsUrl(d) {
+        return 'sms:' + OFFICE_PHONE + '?body=' + encodeURIComponent(buildMessage(d));
+      }
+
+      function buildMailtoUrl(d) {
+        return 'mailto:' + OFFICE_EMAIL + '?subject=' + encodeURIComponent(buildSubject(d)) + '&body=' + encodeURIComponent(buildMessage(d));
+      }
+
+      var rules = {
+        location: function (d) {
+          return d.location ? '' : '매물 위치를 입력해 주세요. 예: 진주시 가좌동 경상대 정문 인근';
+        },
+        price: function (d) {
+          return d.price ? '' : '희망 금액을 입력해 주세요. 예: 보증금 300 / 월세 35';
+        },
+        phone: function (d) {
+          if (!d.phone) return '연락처를 입력해 주세요.';
+          var digits = phoneDigits(d.phone);
+          if (digits.indexOf('82') === 0 && digits.length >= 11) digits = '0' + digits.slice(2);
+          if (!/^0\d{8,10}$/.test(digits)) return '연락처를 010-1234-5678 형식으로 입력해 주세요.';
+          return '';
+        },
+        agree: function (d) {
+          return d.agree ? '' : '개인정보 수집·이용에 동의해 주셔야 접수할 수 있습니다.';
+        }
+      };
+
+      function fieldWrap(name) {
+        return form.querySelector('.field[data-field="' + name + '"]');
+      }
+
+      function focusControl(name) {
+        var wrap = fieldWrap(name);
+        if (!wrap) return;
+        var control = wrap.querySelector('.field-input, .field-textarea, input[type="checkbox"]');
+        if (control) control.focus();
+      }
+
+      function setError(name, message) {
+        var wrap = fieldWrap(name);
+        var err = document.getElementById('err-' + name);
+        if (!wrap || !err) return;
+        var controls = wrap.querySelectorAll('.field-input, .field-textarea, input[type="checkbox"]');
+        var i;
+        if (message) {
+          wrap.classList.add('is-invalid');
+          err.textContent = message;
+          err.hidden = false;
+          for (i = 0; i < controls.length; i++) controls[i].setAttribute('aria-invalid', 'true');
+        } else {
+          wrap.classList.remove('is-invalid');
+          err.textContent = '';
+          err.hidden = true;
+          for (i = 0; i < controls.length; i++) controls[i].removeAttribute('aria-invalid');
+        }
+      }
+
+      function validate(d) {
+        var firstInvalid = '';
+        var names = ['location', 'price', 'phone', 'agree'];
+        for (var i = 0; i < names.length; i++) {
+          var message = rules[names[i]](d);
+          setError(names[i], message);
+          if (message && !firstInvalid) firstInvalid = names[i];
+        }
+        return firstInvalid;
+      }
+
+      function setStatus(kind, text) {
+        if (!statusEl) return;
+        statusEl.classList.remove('is-success', 'is-error');
+        if (kind) statusEl.classList.add('is-' + kind);
+        statusEl.textContent = text || '';
+      }
+
+      function focusFirstInvalid(name) {
+        focusControl(name);
+        setStatus('error', '필수 항목을 확인해 주세요. 빨간색으로 표시된 칸을 고쳐 주시면 접수할 수 있습니다.');
+      }
+
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+        var data = readForm();
+        var invalid = validate(data);
+        if (invalid) { focusFirstInvalid(invalid); return; }
+        setStatus('success', '문자 앱을 여는 중입니다. 앱이 열리지 않거나 PC라면 「내용 복사하기」로 복사해 문자에 붙여넣어 보내 주세요.');
+        window.location.href = buildSmsUrl(data);
+      });
+
+      if (mailBtn) {
+        mailBtn.addEventListener('click', function () {
+          var data = readForm();
+          var invalid = validate(data);
+          if (invalid) { focusFirstInvalid(invalid); return; }
+          setStatus('success', '메일 앱을 여는 중입니다. 앱이 열리지 않으면 「내용 복사하기」로 복사해 ' + OFFICE_EMAIL + '으로 보내 주세요.');
+          window.location.href = buildMailtoUrl(data);
+        });
+      }
+
+      function copyText(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+          return navigator.clipboard.writeText(text);
+        }
+        return new Promise(function (resolve, reject) {
+          var area = document.createElement('textarea');
+          area.value = text;
+          area.setAttribute('readonly', '');
+          area.style.position = 'fixed';
+          area.style.top = '-1000px';
+          area.style.opacity = '0';
+          document.body.appendChild(area);
+          area.select();
+          var ok = false;
+          try { ok = document.execCommand('copy'); } catch (error) { ok = false; }
+          document.body.removeChild(area);
+          if (ok) resolve(); else reject(new Error('copy-failed'));
+        });
+      }
+
+      if (copyBtn) {
+        copyBtn.addEventListener('click', function () {
+          var data = readForm();
+          var invalid = validate(data);
+          if (invalid) { focusFirstInvalid(invalid); return; }
+          copyText(buildMessage(data)).then(function () {
+            setStatus('success', '복사되었습니다. 문자·카카오톡·메일에 붙여넣어 보내 주세요.');
+          }).catch(function () {
+            setStatus('error', '복사가 되지 않았습니다. 입력한 내용을 길게 눌러 직접 복사해 주세요.');
+          });
+        });
+      }
+
+      function handleEdit(event) {
+        var wrap = event.target.closest ? event.target.closest('.field[data-field]') : null;
+        if (wrap && wrap.classList.contains('is-invalid')) setError(wrap.getAttribute('data-field'), '');
+        if (statusEl && statusEl.classList.contains('is-error')) setStatus('', '');
+      }
+      form.addEventListener('input', handleEdit);
+      form.addEventListener('change', handleEdit);
+
+      // 검증·링크 형식 확인용 읽기 전용 도우미
+      window.supermanListing = {
+        readForm: readForm,
+        buildMessage: buildMessage,
+        buildSubject: buildSubject,
+        buildSmsUrl: buildSmsUrl,
+        buildMailtoUrl: buildMailtoUrl
+      };
     })();
   </script>
 </body>
