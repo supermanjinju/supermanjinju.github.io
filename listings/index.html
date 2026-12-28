@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>매물판 | 슈퍼맨 공인중개사 사무소 · 진주 경상대 원룸·상가·토지</title>
+  <meta name="description" content="슈퍼맨 공인중개사 사무소 매물판 — 진주 경상국립대 가좌동 원룸·상가·건물·토지 매물을 간편검색으로 빠르게 찾아보세요. 경남 진주시 가좌길 82 (1층) · 010-3596-3787">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0B2545">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="assets/common.css">
+  <link rel="stylesheet" href="assets/listings.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B2545'/%3E%3Crect x='16.64' y='30.08' width='30.72' height='21.12' rx='2.24' fill='%23FFFFFF'/%3E%3Cpath d='M32 12.16 54.4 31.36 48 35.2 32 21.12 16 35.2 9.6 31.36Z' fill='%23C8A24A'/%3E%3Crect x='25.6' y='35.2' width='5.63' height='5.63' rx='0.77' fill='%230B2545'/%3E%3Crect x='32.77' y='35.2' width='5.63' height='5.63' rx='0.77' fill='%230B2545'/%3E%3Crect x='25.6' y='42.37' width='5.63' height='5.63' rx='0.77' fill='%230B2545'/%3E%3Crect x='32.77' y='42.37' width='5.63' height='5.63' rx='0.77' fill='%230B2545'/%3E%3C/svg%3E">
+</head>
+<body>
+
+  <!-- 딥네이비 헤더 -->
+  <header class="site-head">
+    <div class="site-head-inner">
+      <a class="brand" href="../" aria-label="슈퍼맨 공인중개사 홈페이지로">
+        <span class="brand-mark" aria-hidden="true">S</span>
+        <span class="brand-text">
+          <strong>슈퍼맨 공인중개사</strong>
+          <small>진주 경상국립대 · 가좌동</small>
+        </span>
+      </a>
+      <nav class="head-actions" aria-label="바로가기">
+        <a class="btn-ghost" href="../">홈</a>
+        <a class="btn-gold" href="admin.html">매물 등록</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 매거진 표지형 히어로 -->
+    <section class="hero" aria-label="슈퍼맨 공인중개사 매물판 소개">
+      <div class="hero-media">
+        <img src="assets/hero-jinju.jpg" alt="맑은 가을 하늘과 황금빛 햇살이 비치는 진주 신도시의 현대식 건물과 가로수 산책로" fetchpriority="high">
+      </div>
+      <div class="hero-tint" aria-hidden="true"></div>
+      <p class="hero-word" aria-hidden="true">JINJU</p>
+      <div class="hero-inner">
+        <p class="hero-eyebrow">JINJU · 경상국립대 가좌캠퍼스</p>
+        <p class="hero-sub">진주 원룸 · 상가 · 토지</p>
+        <h1>믿고 맡기는 슈퍼맨 부동산</h1>
+        <p class="hero-desc">경상국립대 · 가좌동 · 혁신도시 실매물 상담</p>
+        <div class="hero-cta">
+          <a class="cta-main" href="#listings">매물 전체 보기</a>
+          <a class="cta-call" href="tel:01035963787">전화 상담 010-3596-3787</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1차 시범 버전 안내 -->
+    <div class="wrap notice-wrap">
+      <p class="preview-note" role="note">
+        <strong>1차 시범 버전</strong>
+        <span>현재는 1차 시범 버전(이 기기 저장)이며, 디자인 확정 후 구글 시트 DB로 모든 고객 폰에 실시간 연동됩니다.</span>
+      </p>
+    </div>
+
+    <!-- 슈퍼맨 간편검색 -->
+    <section class="search-sec wrap" aria-labelledby="searchTitle">
+      <h2 id="searchTitle">슈퍼맨 간편검색</h2>
+      <p class="search-en" aria-hidden="true">SUPERMAN SEARCH</p>
+      <form class="search-box" id="searchForm" role="search" autocomplete="off">
+        <label class="sr-only" for="q">매물 검색 — 지역, 매물번호, 제목, 가격 키워드</label>
+        <input id="q" name="q" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" placeholder="지역, 매물번호, 월세, 상가 키워드…">
+        <button type="submit" aria-label="검색">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.4"/><path d="M15.8 15.8 20.4 20.4"/></svg>
+        </button>
+      </form>
+      <p class="search-status" id="searchStatus" aria-live="polite" hidden></p>
+    </section>
+
+    <!-- 2×2 컬러 타일 -->
+    <section class="tiles-wrap" aria-label="카테고리 바로가기">
+      <div class="tiles" id="tiles">
+        <button type="button" class="tile tile-room" data-cat="room" aria-label="경상대 원룸 매물 보기">
+          <span class="tile-title">경상대 원룸</span>
+          <span class="tile-line" aria-hidden="true"></span>
+          <span class="tile-sub">원룸 · 1.5룸 · 투룸</span>
+          <span class="tile-more">자세히보기</span>
+        </button>
+        <button type="button" class="tile tile-shop" data-cat="shop" aria-label="상가 · 점포 매물 보기">
+          <span class="tile-title">상가 · 점포</span>
+          <span class="tile-line" aria-hidden="true"></span>
+          <span class="tile-sub">1층 상가 · 카페 · 사무실</span>
+          <span class="tile-more">자세히보기</span>
+        </button>
+        <button type="button" class="tile tile-building" data-cat="building" aria-label="건물 · 다가구 매물 보기">
+          <span class="tile-title">건물 · 다가구</span>
+          <span class="tile-line" aria-hidden="true"></span>
+          <span class="tile-sub">원룸건물 · 상가주택</span>
+          <span class="tile-more">자세히보기</span>
+        </button>
+        <button type="button" class="tile tile-land" data-cat="land" aria-label="토지 · 공장 매물 보기">
+          <span class="tile-title">토지 · 공장</span>
+          <span class="tile-line" aria-hidden="true"></span>
+          <span class="tile-sub">토지 · 창고 · 특수물건</span>
+          <span class="tile-more">자세히보기</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 매물 목록 -->
+    <section class="listings" id="listings" aria-labelledby="listTitle">
+      <div class="wrap">
+        <div class="list-head">
+          <div>
+            <h2 id="listTitle">매물 목록</h2>
+            <p class="list-summary" id="listSummary" aria-live="polite">총 0건</p>
+          </div>
+          <div class="sort-wrap">
+            <label for="sort">정렬</label>
+            <select id="sort" aria-label="매물 정렬">
+              <option value="new">등록순</option>
+              <option value="low">가격 낮은순</option>
+            </select>
+          </div>
+        </div>
+
+        <p class="sample-note" id="sampleNote" role="note" hidden></p>
+
+        <div class="filter-row" id="filterRow" role="group" aria-label="매물 분류 필터">
+          <button type="button" class="chip is-active" data-filter="all" aria-pressed="true">전체</button>
+          <button type="button" class="chip" data-filter="room" aria-pressed="false">원룸</button>
+          <button type="button" class="chip" data-filter="shop" aria-pressed="false">상가</button>
+          <button type="button" class="chip" data-filter="building" aria-pressed="false">건물</button>
+          <button type="button" class="chip" data-filter="land" aria-pressed="false">토지</button>
+        </div>
+
+        <div class="grid" id="grid"></div>
+        <div class="empty" id="empty" hidden></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 상세 보기 모달 -->
+  <div class="modal" id="modal" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-panel" id="modalPanel" role="dialog" aria-modal="true" aria-labelledby="mTitle" tabindex="-1">
+      <button type="button" class="modal-close" id="modalClose" data-close aria-label="상세 보기 닫기">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+      <div class="modal-media" id="mMedia"></div>
+      <div class="modal-body">
+        <div class="modal-badges" id="mBadges"></div>
+        <h2 id="mTitle"></h2>
+        <p class="modal-region" id="mRegion"></p>
+        <div class="modal-price" id="mPrice"></div>
+        <table class="spec" id="mSpec"><tbody></tbody></table>
+        <div class="modal-desc" id="mDesc" hidden></div>
+        <p class="modal-sample" id="mSample" hidden>이 매물은 디자인 확인용 [예시] 매물입니다. 실제 매물이 아닙니다.</p>
+        <div class="modal-actions">
+          <a class="btn-call" href="tel:01035963787">전화 문의</a>
+          <a class="btn-sms" href="sms:01035963787">문자 문의</a>
+        </div>
+        <p class="modal-legal">슈퍼맨 공인중개사 사무소 · 대표 최상진 · 등록번호 제48170-2026-00034호 · 경남 진주시 가좌길 82 (1층) · 010-3596-3787</p>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-foot">
+    <div class="wrap foot-inner">
+      <div class="foot-top">
+        <a class="brand" href="../" aria-label="슈퍼맨 공인중개사 홈페이지로">
+          <span class="brand-mark" aria-hidden="true">S</span>
+          <span class="brand-text">
+            <strong>슈퍼맨 공인중개사 사무소</strong>
+            <small>진주 경상국립대 원룸 · 상가 · 토지</small>
+          </span>
+        </a>
+        <nav class="foot-links" aria-label="푸터 바로가기">
+          <a href="../">홈페이지</a>
+          <a href="./">매물판</a>
+          <a href="admin.html">매물 등록</a>
+        </nav>
+      </div>
+      <p class="foot-legal">슈퍼맨 공인중개사 사무소 · 대표 최상진 · 등록번호 제48170-2026-00034호 · 경남 진주시 가좌길 82 (1층) · 010-3596-3787</p>
+      <p class="foot-note">현재는 1차 시범 버전(이 기기 저장)이며, 디자인 확정 후 구글 시트 DB로 모든 고객 폰에 실시간 연동됩니다.</p>
+    </div>
+  </footer>
+
+  <script src="assets/store.js"></script>
+  <script src="assets/listings.js"></script>
+</body>
+</html>

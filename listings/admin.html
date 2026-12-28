@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>매물 등록 | 슈퍼맨 공인중개사 사무소 대표님 전용</title>
+  <meta name="description" content="슈퍼맨 공인중개사 사무소 대표님 전용 매물 등록 창 — 한 손으로 매물을 등록하면 매물판에 바로 반영됩니다.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0B2545">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="assets/common.css">
+  <link rel="stylesheet" href="assets/admin.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B2545'/%3E%3Crect x='16.64' y='30.08' width='30.72' height='21.12' rx='2.24' fill='%23FFFFFF'/%3E%3Cpath d='M32 12.16 54.4 31.36 48 35.2 32 21.12 16 35.2 9.6 31.36Z' fill='%23C8A24A'/%3E%3Crect x='25.6' y='35.2' width='5.63' height='5.63' rx='0.77' fill='%230B2545'/%3E%3Crect x='32.77' y='35.2' width='5.63' height='5.63' rx='0.77' fill='%230B2545'/%3E%3Crect x='25.6' y='42.37' width='5.63' height='5.63' rx='0.77' fill='%230B2545'/%3E%3Crect x='32.77' y='42.37' width='5.63' height='5.63' rx='0.77' fill='%230B2545'/%3E%3C/svg%3E">
+</head>
+<body>
+
+  <header class="site-head">
+    <div class="site-head-inner">
+      <a class="brand" href="index.html" aria-label="슈퍼맨 매물판으로">
+        <span class="brand-mark" aria-hidden="true">S</span>
+        <span class="brand-text">
+          <strong>슈퍼맨 매물 등록</strong>
+          <small>대표님 전용 · 유지비 0원</small>
+        </span>
+      </a>
+      <div class="head-actions">
+        <span class="count-pill" id="countPill">매물 0건</span>
+        <a class="btn-ghost" href="index.html">매물판</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="admin-main">
+
+    <!-- 매물 등록/수정 카드 -->
+    <form class="form-card" id="listingForm" novalidate autocomplete="off">
+      <div class="edit-banner" id="editBanner" hidden>
+        <span>수정 중 · <b id="editIdText"></b></span>
+        <span>수정을 마치고 ‘수정 내용 저장하기’를 눌러 주세요.</span>
+      </div>
+
+      <!-- 1. 대표 사진 -->
+      <div class="field">
+        <span class="flabel" id="photoLabel">1. 대표 사진 <small>(터치해서 앨범에서 선택)</small></span>
+        <div class="photo-drop">
+          <input type="file" id="photoInput" accept="image/*" hidden>
+          <button type="button" class="photo-add" id="photoAddBtn" aria-labelledby="photoLabel">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg>
+            <span>매물 사진 추가하기 (최대 1장)</span>
+            <small>사진이 없으면 분류별 컬러 썸네일이 자동으로 들어가요</small>
+          </button>
+          <div class="photo-preview" id="photoPreview" hidden>
+            <img id="photoImg" alt="대표 사진 미리보기">
+            <div class="photo-tools">
+              <button type="button" id="photoChange">사진 바꾸기</button>
+              <button type="button" id="photoRemove" class="danger">사진 삭제</button>
+            </div>
+          </div>
+        </div>
+        <p class="hint">올린 사진은 폰에서 자동으로 줄여 압축 저장됩니다. (이 기기 저장 · 1차 시범 버전)</p>
+      </div>
+
+      <!-- 2. 매물 분류 -->
+      <div class="field">
+        <span class="flabel" id="catLabel">2. 매물 분류</span>
+        <div class="chips" id="catChips" role="radiogroup" aria-labelledby="catLabel">
+          <button type="button" class="pick is-active" data-cat="room" role="radio" aria-checked="true">경상대 원룸</button>
+          <button type="button" class="pick" data-cat="shop" role="radio" aria-checked="false">상가 · 점포</button>
+          <button type="button" class="pick" data-cat="building" role="radio" aria-checked="false">건물 · 다가구</button>
+          <button type="button" class="pick" data-cat="land" role="radio" aria-checked="false">토지 · 공장</button>
+        </div>
+      </div>
+
+      <!-- 3. 제목 -->
+      <div class="field">
+        <label class="flabel" for="fTitle">3. 제목 <small>(홈페이지 카드에 크게 뜸)</small></label>
+        <input class="in" id="fTitle" type="text" maxlength="60" placeholder="예) 경상대 정문 도보 3분 신축 풀옵션">
+      </div>
+
+      <!-- 4. 지역 / 5. 매물번호 -->
+      <div class="row2">
+        <div class="field">
+          <label class="flabel" for="fRegion">4. 지역 / 동</label>
+          <input class="in" id="fRegion" type="text" maxlength="30" placeholder="진주시 가좌동">
+        </div>
+        <div class="field">
+          <label class="flabel" for="fId">5. 매물번호 <small>(자동)</small></label>
+          <input class="in" id="fId" type="text" readonly tabindex="-1" aria-describedby="fIdHint">
+        </div>
+      </div>
+
+      <!-- 6. 보증금 / 매매가, 7. 월세 / 관리비 -->
+      <div class="row2">
+        <div class="field">
+          <label class="flabel" for="fPriceTop">6. 보증금 / 매매가</label>
+          <input class="in" id="fPriceTop" type="text" maxlength="30" inputmode="text" placeholder="300만원">
+        </div>
+        <div class="field">
+          <label class="flabel" for="fPriceSub">7. 월세 / 관리비</label>
+          <input class="in" id="fPriceSub" type="text" maxlength="30" inputmode="text" placeholder="38만원 / 5만원">
+        </div>
+      </div>
+
+      <!-- 8. 전용면적, 9. 층수 / 방향 -->
+      <div class="row2">
+        <div class="field">
+          <label class="flabel" for="fArea">8. 전용면적</label>
+          <input class="in" id="fArea" type="text" maxlength="30" placeholder="23㎡ (7평)">
+        </div>
+        <div class="field">
+          <label class="flabel" for="fFloor">9. 층수 / 방향</label>
+          <input class="in" id="fFloor" type="text" maxlength="30" placeholder="3층 / 남향">
+        </div>
+      </div>
+
+      <!-- 10. 상태 표시 -->
+      <div class="field">
+        <span class="flabel" id="statusLabel">10. 상태 표시</span>
+        <div class="chips chips-status" id="statusChips" role="radiogroup" aria-labelledby="statusLabel">
+          <button type="button" class="pick is-active" data-status="new" role="radio" aria-checked="true">신규 등록</button>
+          <button type="button" class="pick" data-status="hot" role="radio" aria-checked="false">급매 · 추천</button>
+          <button type="button" class="pick" data-status="done" role="radio" aria-checked="false">거래완료</button>
+        </div>
+      </div>
+
+      <!-- 11. 한 줄 특징 / 상세 설명 -->
+      <div class="field">
+        <label class="flabel" for="fDesc">11. 한 줄 특징 / 상세 설명</label>
+        <textarea class="in" id="fDesc" rows="4" maxlength="600" placeholder="예) 채광 좋고 조용한 골목, 에어컨·세탁기·냉장고·침대 풀옵션, 즉시 입주 가능"></textarea>
+      </div>
+
+      <div class="field">
+        <button type="submit" class="submit-btn" id="submitBtn">홈페이지에 바로 등록하기</button>
+      </div>
+      <div class="field" id="cancelWrap" hidden>
+        <button type="button" class="cancel-edit" id="cancelEditBtn">수정 취소</button>
+      </div>
+    </form>
+
+    <!-- 등록된 내 매물 목록 -->
+    <section class="my-list" id="myList" aria-labelledby="myListTitle">
+      <div class="my-head">
+        <h2 id="myListTitle">등록된 내 매물 목록 <span id="myCount"></span></h2>
+        <button type="button" class="btn-reset" id="resetBtn">예시 초기화</button>
+      </div>
+      <div class="admin-list" id="adminList"></div>
+    </section>
+
+    <p class="admin-foot">
+      등록 즉시 홈페이지 매물판에 반영 · 1차 시범 버전(이 기기 저장)
+      <small>디자인 확정 후 구글 시트 DB로 모든 고객 폰에 실시간 연동됩니다.</small>
+    </p>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap foot-inner">
+      <div class="foot-top">
+        <a class="brand" href="index.html" aria-label="슈퍼맨 매물판으로">
+          <span class="brand-mark" aria-hidden="true">S</span>
+          <span class="brand-text">
+            <strong>슈퍼맨 공인중개사 사무소</strong>
+            <small>대표님 전용 매물 등록</small>
+          </span>
+        </a>
+        <nav class="foot-links" aria-label="푸터 바로가기">
+          <a href="../">홈페이지</a>
+          <a href="index.html">매물판</a>
+          <a href="admin.html">매물 등록</a>
+        </nav>
+      </div>
+      <p class="foot-legal">슈퍼맨 공인중개사 사무소 · 대표 최상진 · 등록번호 제48170-2026-00034호 · 경남 진주시 가좌길 82 (1층) · 010-3596-3787</p>
+      <p class="foot-note">현재는 1차 시범 버전(이 기기 저장)이며, 디자인 확정 후 구글 시트 DB로 모든 고객 폰에 실시간 연동됩니다.</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="assets/store.js"></script>
+  <script src="assets/admin.js"></script>
+</body>
+</html>

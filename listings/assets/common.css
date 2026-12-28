@@ -1,0 +1,324 @@
+/* 슈퍼맨 매물판 · 공통 스타일 (헤더/푸터/배지/버튼) */
+:root {
+  --navy-950: #071a33;
+  --navy-900: #0b2545;
+  --navy-800: #12335f;
+  --blue-700: #1b499b;
+  --blue-600: #2459b4;
+  --blue-50: #edf3fc;
+  --gold: #c8a24a;
+  --gold-bright: #ffd23f;
+  --gold-soft: #e4ca8c;
+  --ink: #12233a;
+  --body: #43566d;
+  --muted: #627389;
+  --line: #dfe6ef;
+  --surface: #f5f7fa;
+  --white: #ffffff;
+  --shadow-sm: 0 10px 30px rgba(11, 37, 69, 0.06);
+  --shadow-md: 0 24px 55px rgba(11, 37, 69, 0.12);
+  --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+    system-ui, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Nanum Gothic", sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 76px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--ink);
+  background: var(--white);
+  line-height: 1.55;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+img {
+  max-width: 100%;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.wrap {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+@media (min-width: 768px) {
+  .wrap {
+    padding: 0 40px;
+  }
+}
+
+.ic {
+  display: inline-block;
+  flex: none;
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.14em;
+}
+
+/* ---------- 헤더 ---------- */
+.site-head {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: rgba(11, 37, 69, 0.97);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: #fff;
+  box-shadow: 0 4px 18px rgba(7, 26, 51, 0.28);
+}
+
+.site-head-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 9px 16px;
+  min-height: 62px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+@media (min-width: 768px) {
+  .site-head-inner {
+    padding: 10px 40px;
+  }
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  text-decoration: none;
+  color: #fff;
+  min-width: 0;
+}
+
+.brand-mark {
+  flex: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  background: linear-gradient(145deg, #e0bd63 0%, var(--gold) 100%);
+  color: var(--navy-900);
+  display: grid;
+  place-items: center;
+  font-weight: 900;
+  font-size: 21px;
+  font-family: "Arial Black", var(--font-sans);
+  line-height: 1;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.22);
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.brand-text strong {
+  font-size: 15.5px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.brand-text small {
+  font-size: 10.5px;
+  color: rgba(255, 255, 255, 0.72);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.head-actions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex: none;
+}
+
+.btn-ghost,
+.btn-gold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 48px;
+  padding: 0 14px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-weight: 800;
+  font-size: 13.5px;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  border: 0;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.btn-ghost {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.34);
+}
+
+.btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.btn-gold {
+  background: var(--gold);
+  color: var(--navy-900);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.btn-gold:hover {
+  background: #d8b45c;
+}
+
+/* ---------- 배지 ---------- */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  border-radius: 8px;
+  font-size: 11.5px;
+  font-weight: 800;
+  line-height: 1.45;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.st-new {
+  background: #1f5fbf;
+  color: #fff;
+}
+
+.st-hot {
+  background: #d64545;
+  color: #fff;
+}
+
+.st-done {
+  background: #55657a;
+  color: #fff;
+}
+
+.bd-sample {
+  background: #fff6dc;
+  color: #7a5a10;
+  border: 1px solid #e3c578;
+}
+
+/* ---------- 푸터 ---------- */
+.site-foot {
+  background: var(--navy-950);
+  color: rgba(255, 255, 255, 0.78);
+  padding: 26px 0 30px;
+}
+
+.foot-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.foot-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+}
+
+.foot-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.foot-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 999px;
+  color: rgba(255, 255, 255, 0.88);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.foot-links a:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.foot-legal {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.72);
+  word-break: keep-all;
+}
+
+.foot-note {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+@media (max-width: 400px) {
+  .brand-text strong {
+    font-size: 14.5px;
+  }
+  .brand-mark {
+    width: 36px;
+    height: 36px;
+    font-size: 19px;
+  }
+  .btn-ghost,
+  .btn-gold {
+    padding: 0 12px;
+    font-size: 13px;
+  }
+}

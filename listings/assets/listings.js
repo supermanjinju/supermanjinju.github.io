@@ -1,0 +1,409 @@
+/* 슈퍼맨 매물판 · 손님용 화면 동작 */
+(function () {
+  'use strict';
+
+  var S = window.SupermanStore;
+  var state = { filter: 'all', sort: 'new', query: '' };
+  var listings = [];
+  var lastFocus = null;
+
+  var els = {};
+
+  function $(id) { return document.getElementById(id); }
+
+  function init() {
+    els = {
+      q: $('q'),
+      searchForm: $('searchForm'),
+      searchStatus: $('searchStatus'),
+      grid: $('grid'),
+      empty: $('empty'),
+      listSummary: $('listSummary'),
+      sort: $('sort'),
+      filterRow: $('filterRow'),
+      sampleNote: $('sampleNote'),
+      tiles: $('tiles'),
+      modal: $('modal'),
+      panel: $('modalPanel'),
+      closeBtn: $('modalClose'),
+      mMedia: $('mMedia'),
+      mBadges: $('mBadges'),
+      mTitle: $('mTitle'),
+      mRegion: $('mRegion'),
+      mPrice: $('mPrice'),
+      mSpec: $('mSpec'),
+      mDesc: $('mDesc'),
+      mSample: $('mSample')
+    };
+
+    // 필터 칩
+    els.filterRow.addEventListener('click', function (e) {
+      var btn = e.target.closest('.chip');
+      if (!btn) return;
+      state.filter = btn.getAttribute('data-filter') || 'all';
+      state.query = '';
+      els.q.value = '';
+      render();
+    });
+
+    // 2×2 타일 → 해당 카테고리 필터 + 목록으로 스크롤
+    els.tiles.addEventListener('click', function (e) {
+      var tile = e.target.closest('.tile');
+      if (!tile) return;
+      var cat = tile.getAttribute('data-cat');
+      if (!S.CATS[cat]) return;
+      state.filter = cat;
+      state.query = '';
+      els.q.value = '';
+      render();
+      scrollToList();
+    });
+
+    // 정렬
+    els.sort.addEventListener('change', function () {
+      state.sort = els.sort.value;
+      renderGrid();
+    });
+
+    // 실시간 검색
+    els.q.addEventListener('input', function () {
+      state.query = els.q.value;
+      if (state.query.trim() && state.filter !== 'all') state.filter = 'all';
+      render();
+    });
+
+    // 엔터 / 검색 버튼
+    els.searchForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      state.query = els.q.value;
+      if (state.query.trim()) state.filter = 'all';
+      render();
+      els.q.blur();
+      scrollToList();
+    });
+
+    // 검색어 지우기
+    els.searchStatus.addEventListener('click', function (e) {
+      if (e.target.closest('.clear-q')) clearQuery();
+    });
+
+    // 빈 결과 안내 버튼
+    els.empty.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-empty-act]');
+      if (!b) return;
+      var act = b.getAttribute('data-empty-act');
+      if (act === 'clear-q') clearQuery();
+      else if (act === 'show-all') {
+        state.filter = 'all';
+        state.query = '';
+        els.q.value = '';
+        render();
+      }
+    });
+
+    // 카드 클릭 → 상세 모달
+    els.grid.addEventListener('click', function (e) {
+      var hit = e.target.closest('[data-open]');
+      if (!hit) return;
+      openModal(hit.getAttribute('data-open'));
+    });
+
+    // 모달 닫기
+    els.modal.addEventListener('click', function (e) {
+      if (e.target.closest('[data-close]')) closeModal();
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (els.modal.hidden) return;
+      if (e.key === 'Escape') {
+        closeModal();
+        return;
+      }
+      if (e.key === 'Tab') trapFocus(e);
+    });
+
+    // 다른 탭에서 관리자 등록/수정 시 즉시 반영
+    window.addEventListener('storage', function (e) {
+      if (e.key === S.KEY) refresh();
+    });
+    // 뒤로 가기(bfcache) · 탭 복귀 시 최신 저장본 반영
+    window.addEventListener('pageshow', function (e) {
+      if (e.persisted) refresh();
+    });
+    document.addEventListener('visibilitychange', function () {
+      if (!document.hidden) refresh();
+    });
+
+    refresh();
+
+    // admin.html의 "매물판에서 보기" → index.html?open=ID
+    var openId = '';
+    try {
+      openId = new URLSearchParams(window.location.search).get('open') || '';
+    } catch (e) { /* ignore */ }
+    if (openId && listings.some(function (l) { return l.id === openId; })) {
+      openModal(openId);
+    }
+  }
+
+  function scrollToList() {
+    var el = $('listings');
+    if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function clearQuery() {
+    state.query = '';
+    els.q.value = '';
+    render();
+    if (els.q.focus) els.q.focus();
+  }
+
+  function refresh() {
+    listings = S.load();
+    render();
+  }
+
+  function render() {
+    renderSampleNote();
+    renderChips();
+    renderSearchStatus();
+    renderGrid();
+  }
+
+  function renderSampleNote() {
+    var n = listings.filter(function (l) { return l.sample; }).length;
+    if (n > 0) {
+      els.sampleNote.hidden = false;
+      els.sampleNote.textContent = '지금 보이는 [예시] 매물 ' + n + '건은 실제 매물이 아닌 디자인 확인용 샘플입니다. 대표님이 새로 등록한 매물에는 [예시] 표시가 붙지 않습니다.';
+    } else {
+      els.sampleNote.hidden = true;
+    }
+  }
+
+  function renderChips() {
+    var chips = els.filterRow.querySelectorAll('.chip');
+    for (var i = 0; i < chips.length; i++) {
+      var on = chips[i].getAttribute('data-filter') === state.filter;
+      chips[i].classList.toggle('is-active', on);
+      chips[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+  }
+
+  function matchesQuery(l, q) {
+    if (!q) return true;
+    var hay = [
+      l.id, l.title, l.region, l.priceTop, l.priceSub, l.area, l.floorDir, l.desc,
+      S.catMeta(l.category).label, S.catMeta(l.category).short, S.statusMeta(l.status).label
+    ].join(' ').toLowerCase();
+    var terms = q.toLowerCase().trim().split(/\s+/).filter(Boolean);
+    for (var i = 0; i < terms.length; i++) {
+      if (hay.indexOf(terms[i]) === -1) return false;
+    }
+    return true;
+  }
+
+  function visible() {
+    var q = state.query.trim();
+    var arr = listings.filter(function (l) {
+      return state.filter === 'all' || l.category === state.filter;
+    }).filter(function (l) {
+      return matchesQuery(l, q);
+    });
+    if (state.sort === 'low') {
+      arr.sort(function (a, b) {
+        return S.priceKey(a) - S.priceKey(b) || S.byNewest(a, b);
+      });
+    } else {
+      arr.sort(S.byNewest);
+    }
+    return arr;
+  }
+
+  function renderSearchStatus() {
+    var q = state.query.trim();
+    if (!q) {
+      els.searchStatus.hidden = true;
+      els.searchStatus.innerHTML = '';
+      return;
+    }
+    var n = visible().length;
+    els.searchStatus.hidden = false;
+    els.searchStatus.innerHTML =
+      '<span>‘<b>' + S.esc(q) + '</b>’ 검색 결과 <b>' + n + '건</b></span>' +
+      '<button type="button" class="clear-q">검색어 지우기</button>';
+  }
+
+  function cardHTML(l) {
+    var c = S.catMeta(l.category);
+    var st = S.statusMeta(l.status);
+    var photo = S.safePhoto(l.photo);
+    var title = S.esc(l.title || '제목 없음');
+    var region = S.esc(l.region || '');
+    var catLabel = S.esc(c.label);
+
+    var meta = '';
+    if (region) meta += '<li class="m-region">' + region + '</li>';
+    meta += '<li class="m-cat">' + catLabel + '</li>';
+
+    var area = '';
+    if (l.area) area = /^전용/.test(l.area) ? l.area : '전용 ' + l.area;
+    var specParts = [];
+    if (area) specParts.push(S.esc(area));
+    if (l.floorDir) specParts.push(S.esc(l.floorDir));
+
+    var price = '';
+    if (l.priceTop) price += '<span class="price-top">' + S.esc(l.priceTop) + '</span>';
+    if (l.priceSub) price += '<span class="price-sub">' + S.esc(l.priceSub) + '</span>';
+    if (!price) price = '<span class="price-top">가격 문의</span>';
+
+    return '' +
+      '<article class="card' + (l.status === 'done' ? ' is-done' : '') + '" data-id="' + S.esc(l.id) + '">' +
+        '<div class="card-media" style="--c1:' + c.c1 + ';--c2:' + c.c2 + '">' +
+          (photo
+            ? '<img src="' + photo + '" alt="" loading="lazy">'
+            : '<span class="card-icon">' + S.icon(c.icon) + '</span>') +
+          '<div class="card-scrim"></div>' +
+          '<div class="card-badges">' +
+            '<span class="badge ' + st.cls + '">' + st.label + '</span>' +
+            (l.sample ? '<span class="badge bd-sample">[예시]</span>' : '') +
+          '</div>' +
+          '<h3 class="card-title">' + title + '</h3>' +
+        '</div>' +
+        '<div class="card-body">' +
+          '<ul class="card-meta">' + meta + '</ul>' +
+          (specParts.length ? '<p class="card-area">' + specParts.join(' · ') + '</p>' : '') +
+          '<div class="card-price">' + price + '</div>' +
+          '<a class="card-call" href="tel:' + S.PHONE + '" aria-label="' + title + ' 전화 상담 ' + S.PHONE_TEXT + '">' +
+            S.icon('phone') + '<span>전화 상담</span>' +
+          '</a>' +
+        '</div>' +
+        '<button type="button" class="card-hit" data-open="' + S.esc(l.id) + '" aria-label="' + title + ' 상세 보기"></button>' +
+      '</article>';
+  }
+
+  function renderGrid() {
+    var arr = visible();
+    var q = state.query.trim();
+
+    var summary = '총 ' + arr.length + '건';
+    if (state.filter !== 'all') summary += ' · ' + S.catMeta(state.filter).short;
+    if (q) summary += ' · ‘' + q + '’ 검색';
+    els.listSummary.textContent = summary;
+
+    if (!arr.length) {
+      els.grid.innerHTML = '';
+      els.empty.hidden = false;
+      if (q) {
+        els.empty.innerHTML =
+          '<strong>‘' + S.esc(q) + '’에 맞는 매물이 없어요</strong>' +
+          '<p>다른 키워드로 검색하거나 검색어를 지워 보세요.<br>예) 가좌동, SM-2026, 원룸, 상가, 월세</p>' +
+          '<button type="button" data-empty-act="clear-q">검색어 지우기</button>';
+      } else if (state.filter !== 'all') {
+        els.empty.innerHTML =
+          '<strong>등록된 ' + S.catMeta(state.filter).short + ' 매물이 아직 없어요</strong>' +
+          '<p>대표님이 매물을 등록하면 이곳에 바로 보입니다.</p>' +
+          '<button type="button" data-empty-act="show-all">전체 매물 보기</button>';
+      } else {
+        els.empty.innerHTML =
+          '<strong>등록된 매물이 아직 없어요</strong>' +
+          '<p>대표님이 매물 등록 창에서 매물을 올리면<br>이 매물판에 바로 보입니다.</p>' +
+          '<a href="admin.html">매물 등록하러 가기</a>';
+      }
+      return;
+    }
+
+    els.empty.hidden = true;
+    els.grid.innerHTML = arr.map(cardHTML).join('');
+  }
+
+  function openModal(id) {
+    var l = null;
+    for (var i = 0; i < listings.length; i++) {
+      if (listings[i].id === id) { l = listings[i]; break; }
+    }
+    if (!l) return;
+
+    lastFocus = document.activeElement;
+    var c = S.catMeta(l.category);
+    var st = S.statusMeta(l.status);
+    var photo = S.safePhoto(l.photo);
+
+    els.mMedia.style.setProperty('--c1', c.c1);
+    els.mMedia.style.setProperty('--c2', c.c2);
+    els.mMedia.innerHTML = (photo
+      ? '<img src="' + photo + '" alt="' + S.esc(l.title || '매물 사진') + '">'
+      : '<span class="m-icon">' + S.icon(c.icon) + '</span>') +
+      '<div class="card-scrim"></div>';
+
+    els.mBadges.innerHTML =
+      '<span class="badge ' + st.cls + '">' + st.label + '</span>' +
+      (l.sample ? '<span class="badge bd-sample">[예시]</span>' : '');
+
+    els.mTitle.textContent = l.title || '제목 없음';
+    els.mRegion.textContent = [c.label, l.region, l.id].filter(Boolean).join(' · ');
+
+    var priceHTML = '';
+    if (l.priceTop) priceHTML += '<span class="price-top">' + S.esc(l.priceTop) + '</span>';
+    if (l.priceSub) priceHTML += '<span class="price-sub">' + S.esc(l.priceSub) + '</span>';
+    if (!priceHTML) priceHTML = '<span class="price-top">가격 문의</span>';
+    els.mPrice.innerHTML = priceHTML;
+
+    var rows = [
+      ['매물번호', l.id],
+      ['분류', c.label],
+      ['지역', l.region || '—'],
+      ['보증금 · 매매가', l.priceTop || '—'],
+      ['월세 · 관리비', l.priceSub || '—'],
+      ['전용면적', l.area || '—'],
+      ['층수 · 방향', l.floorDir || '—'],
+      ['상태', st.label + (l.sample ? ' · [예시]' : '')]
+    ];
+    els.mSpec.innerHTML = rows.map(function (r) {
+      return '<tr><th scope="row">' + r[0] + '</th><td>' + S.esc(r[1]) + '</td></tr>';
+    }).join('');
+
+    if (l.desc) {
+      els.mDesc.hidden = false;
+      els.mDesc.textContent = l.desc;
+    } else {
+      els.mDesc.hidden = true;
+      els.mDesc.textContent = '';
+    }
+    els.mSample.hidden = !l.sample;
+
+    els.modal.hidden = false;
+    document.body.classList.add('modal-open');
+    els.panel.scrollTop = 0;
+    try { els.closeBtn.focus({ preventScroll: true }); } catch (e) { els.closeBtn.focus(); }
+  }
+
+  function closeModal() {
+    if (els.modal.hidden) return;
+    els.modal.hidden = true;
+    document.body.classList.remove('modal-open');
+    if (lastFocus && lastFocus.focus) {
+      try { lastFocus.focus({ preventScroll: true }); } catch (e) { lastFocus.focus(); }
+    }
+    lastFocus = null;
+  }
+
+  function trapFocus(e) {
+    var focusables = els.panel.querySelectorAll('button, a[href], [tabindex]:not([tabindex="-1"])');
+    if (!focusables.length) return;
+    var first = focusables[0];
+    var last = focusables[focusables.length - 1];
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();

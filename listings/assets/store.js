@@ -1,0 +1,258 @@
+/* 슈퍼맨 매물판 · 데이터 저장소 (localStorage 키: superman_listings_v1)
+   - 1차 시범 버전: 이 기기(같은 브라우저)에만 저장됩니다.
+   - 확정 후 구글 시트 DB로 교체할 때 이 파일의 load/save만 바꾸면 됩니다. */
+(function (global) {
+  'use strict';
+
+  var KEY = 'superman_listings_v1';
+
+  var CATS = {
+    room: {
+      key: 'room', label: '경상대 원룸', short: '원룸', tile: '경상대 원룸',
+      sub: '원룸 · 1.5룸 · 투룸', c1: '#0B2545', c2: '#1B3A66', icon: 'room'
+    },
+    shop: {
+      key: 'shop', label: '상가 · 점포', short: '상가', tile: '상가 · 점포',
+      sub: '1층 상가 · 카페 · 사무실', c1: '#0F4C81', c2: '#1D6BAA', icon: 'shop'
+    },
+    building: {
+      key: 'building', label: '건물 · 다가구', short: '건물', tile: '건물 · 다가구',
+      sub: '원룸건물 · 상가주택', c1: '#16697A', c2: '#2A93A6', icon: 'building'
+    },
+    land: {
+      key: 'land', label: '토지 · 공장', short: '토지', tile: '토지 · 공장',
+      sub: '토지 · 창고 · 특수물건', c1: '#B5892E', c2: '#D2A446', icon: 'land'
+    }
+  };
+  var ORDER = ['room', 'shop', 'building', 'land'];
+
+  var STATUS = {
+    new: { key: 'new', label: '신규', cls: 'st-new' },
+    hot: { key: 'hot', label: '급매', cls: 'st-hot' },
+    done: { key: 'done', label: '거래완료', cls: 'st-done' }
+  };
+
+  var ICONS = {
+    room: '<path d="M3 11.2 12 3.8l9 7.4"/><path d="M5.4 9.8v9.7h13.2V9.8"/><path d="M9.8 19.5v-5.2h4.4v5.2"/>',
+    shop: '<path d="M4 9.8 5.3 4.3h13.4L20 9.8"/><path d="M4 9.8c0 1.5 1.2 2.7 2.7 2.7s2.7-1.2 2.7-2.7c0 1.5 1.2 2.7 2.7 2.7s2.7-1.2 2.7-2.7c0 1.5 1.2 2.7 2.7 2.7S20 11.3 20 9.8"/><path d="M5.4 13.2v6.3h13.2v-6.3"/><path d="M9.6 19.5v-4h4.8v4"/>',
+    building: '<rect x="5" y="3.4" width="14" height="17.1" rx="1.4"/><path d="M8.8 7.4h2.2M13 7.4h2.2M8.8 11.2h2.2M13 11.2h2.2M8.8 15h2.2M13 15h2.2"/><path d="M10.4 20.5v-3h3.2v3"/>',
+    land: '<path d="M2.8 19.6 8.6 12.8l4.2 3.8L16.6 11l4.6 8.6Z"/><path d="M17 3.8v6.4"/><path d="M14.3 6.3 17 3.8l2.7 2.5"/>',
+    phone: '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>',
+    sms: '<path d="M4 5.2h16v11.2H9.4L4.8 19.8v-3.4H4Z"/><path d="M8 9.6h8M8 12.4h5.5"/>',
+    search: '<circle cx="11" cy="11" r="6.4"/><path d="M15.8 15.8 20.4 20.4"/>',
+    close: '<path d="M6 6l12 12M18 6 6 18"/>',
+    plus: '<path d="M12 5v14M5 12h14"/>'
+  };
+
+  function esc(v) {
+    return String(v == null ? '' : v).replace(/[&<>"']/g, function (ch) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
+    });
+  }
+
+  function icon(name) {
+    var body = ICONS[name] || '';
+    return '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + body + '</svg>';
+  }
+
+  function catMeta(key) {
+    return CATS[key] || CATS.room;
+  }
+
+  function statusMeta(key) {
+    return STATUS[key] || STATUS.new;
+  }
+
+  function safePhoto(p) {
+    return (typeof p === 'string' && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(p)) ? p : null;
+  }
+
+  /* 초기 예시 6건 (원룸 2 · 상가 2 · 건물 1 · 토지 1) — 모두 sample:true 로 [예시] 배지 표시 */
+  function seeds() {
+    return [
+      {
+        id: 'SM-2026-001', category: 'room', title: '경상대 정문 도보 3분 신축 풀옵션 원룸',
+        region: '진주시 가좌동', priceTop: '보증금 300만원', priceSub: '월세 38만원 / 관리비 5만원',
+        area: '23㎡ (7평)', floorDir: '3층 / 남향', status: 'new',
+        desc: '경상대 정문까지 도보 3분 거리의 신축 원룸입니다.\n에어컨·세탁기·냉장고·인덕션·붙박이장 풀옵션이며, 채광이 좋고 조용한 골목 안쪽입니다. 즉시 입주 가능합니다.',
+        photo: null, sample: true,
+        createdAt: '2026-12-28T11:40:00+09:00', updatedAt: '2026-12-28T11:40:00+09:00'
+      },
+      {
+        id: 'SM-2026-002', category: 'room', title: '가좌동 조용한 골목 1.5룸 · 투룸',
+        region: '진주시 가좌동', priceTop: '보증금 500만원', priceSub: '월세 45만원 / 관리비 5만원',
+        area: '33㎡ (10평)', floorDir: '2층 / 동향', status: 'hot',
+        desc: '가좌동 주택가 조용한 골목의 1.5룸(투룸형)입니다.\n주방이 분리되어 있고 수납이 넉넉해 1인~2인 거주에 좋습니다. 경상대까지 도보 6분 거리입니다.',
+        photo: null, sample: true,
+        createdAt: '2026-12-28T10:15:00+09:00', updatedAt: '2026-12-28T10:15:00+09:00'
+      },
+      {
+        id: 'SM-2026-003', category: 'shop', title: '가좌동 대학가 1층 코너 상가 점포',
+        region: '진주시 가좌동', priceTop: '보증금 2,000만원', priceSub: '월세 120만원 / 관리비 10만원',
+        area: '40㎡ (12평)', floorDir: '1층 / 남서향', status: 'new',
+        desc: '경상대 정문 대로변 1층 코너 자리의 상가 점포입니다.\n유동인구가 많고 간판 노출이 좋아 카페·분식·편의점 등 다양한 업종에 적합합니다. 주차 1대 협의 가능합니다.',
+        photo: null, sample: true,
+        createdAt: '2026-12-28T09:30:00+09:00', updatedAt: '2026-12-28T09:30:00+09:00'
+      },
+      {
+        id: 'SM-2026-004', category: 'shop', title: '경상대 인근 카페 · 사무실 승계 점포',
+        region: '진주시 가좌동', priceTop: '보증금 1,000만원', priceSub: '월세 85만원 / 관리비 8만원',
+        area: '30㎡ (9평)', floorDir: '2층 / 남향', status: 'hot',
+        desc: '경상대 인근 2층 점포로 카페·스터디카페·사무실 등으로 이용하기 좋습니다.\n기존 시설 일부 승계가 가능하며, 임대인과 조건 조정이 가능합니다.',
+        photo: null, sample: true,
+        createdAt: '2026-12-27T16:20:00+09:00', updatedAt: '2026-12-27T16:20:00+09:00'
+      },
+      {
+        id: 'SM-2026-005', category: 'building', title: '가좌동 원룸형 다가구 건물 매매',
+        region: '진주시 가좌동', priceTop: '매매 18억 5,000만원', priceSub: '월세 수입 월 420만원',
+        area: '280㎡ (85평)', floorDir: '지하 1층~4층 / 남향', status: 'new',
+        desc: '경상대 인근 원룸형 다가구 건물 매매 물건입니다.\n총 12실(원룸 10실·주인세대 2실)로 공실이 적어 수익률이 안정적입니다. 대학가 임대 수요가 꾸준한 자리입니다.',
+        photo: null, sample: true,
+        createdAt: '2026-12-27T11:05:00+09:00', updatedAt: '2026-12-27T11:05:00+09:00'
+      },
+      {
+        id: 'SM-2026-006', category: 'land', title: '진주 혁신도시 인근 창고 · 공장 부지 토지',
+        region: '진주시 충무공동 인근', priceTop: '매매 6억 2,000만원', priceSub: '',
+        area: '660㎡ (200평)', floorDir: '대지 / 도로 접함', status: 'new',
+        desc: '진주 혁신도시 인근 창고·공장 부지로 활용하기 좋은 토지입니다.\n도로와 접해 차량 진출입이 편리하고, 지목 변경 및 건축 상담이 가능합니다.',
+        photo: null, sample: true,
+        createdAt: '2026-12-26T15:45:00+09:00', updatedAt: '2026-12-26T15:45:00+09:00'
+      }
+    ];
+  }
+
+  function sanitize(l) {
+    if (!l || typeof l !== 'object') return null;
+    var id = String(l.id || '').trim();
+    if (!id) return null;
+    return {
+      id: id,
+      category: CATS[l.category] ? l.category : 'room',
+      title: String(l.title || ''),
+      region: String(l.region || ''),
+      priceTop: String(l.priceTop || ''),
+      priceSub: String(l.priceSub || ''),
+      area: String(l.area || ''),
+      floorDir: String(l.floorDir || ''),
+      status: STATUS[l.status] ? l.status : 'new',
+      desc: String(l.desc || ''),
+      photo: safePhoto(l.photo),
+      sample: !!l.sample,
+      createdAt: String(l.createdAt || ''),
+      updatedAt: String(l.updatedAt || l.createdAt || '')
+    };
+  }
+
+  function readRaw() {
+    try {
+      return global.localStorage.getItem(KEY);
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function writeRaw(str) {
+    try {
+      global.localStorage.setItem(KEY, str);
+    } catch (e) {
+      var quota = e && (e.name === 'QuotaExceededError' || e.name === 'NS_ERROR_DOM_QUOTA_REACHED' || e.code === 22 || e.code === 1014);
+      var err = new Error(quota ? 'STORAGE_FULL' : 'STORAGE_FAIL');
+      err.code = quota ? 'STORAGE_FULL' : 'STORAGE_FAIL';
+      throw err;
+    }
+  }
+
+  function load() {
+    var raw = readRaw();
+    if (raw != null) {
+      try {
+        var arr = JSON.parse(raw);
+        if (Array.isArray(arr)) {
+          return arr.map(sanitize).filter(Boolean);
+        }
+      } catch (e) { /* 손상된 값은 예시로 복구 */ }
+    }
+    var s = seeds();
+    try { writeRaw(JSON.stringify(s)); } catch (e) { /* 저장 불가해도 화면은 예시로 표시 */ }
+    return s;
+  }
+
+  function save(arr) {
+    writeRaw(JSON.stringify(arr));
+  }
+
+  function resetSamples() {
+    var s = seeds();
+    save(s);
+    return s;
+  }
+
+  function nextId(list) {
+    var year = String(new Date().getFullYear());
+    var max = 0;
+    (list || []).forEach(function (l) {
+      var m = new RegExp('^SM-' + year + '-(\\d+)$').exec(String(l && l.id || ''));
+      if (m) max = Math.max(max, parseInt(m[1], 10) || 0);
+    });
+    return 'SM-' + year + '-' + String(max + 1).padStart(3, '0');
+  }
+
+  /* "3,000만원" / "1억 2,000만원" / "3천만원" / "5000" → 만원 단위 숫자 */
+  function parseWon(text) {
+    if (text == null) return 0;
+    var s = String(text).replace(/\s+/g, '');
+    if (!s) return 0;
+    var total = 0;
+    var m;
+    if ((m = s.match(/([\d,.]+)억/))) total += parseFloat(m[1].replace(/,/g, '')) * 10000;
+    s = s.replace(/[\d,.]+억/, '');
+    if ((m = s.match(/([\d,.]+)천만/))) total += parseFloat(m[1].replace(/,/g, '')) * 1000;
+    s = s.replace(/[\d,.]+천만/, '');
+    if ((m = s.match(/([\d,.]+)만/))) {
+      total += parseFloat(m[1].replace(/,/g, ''));
+    } else if ((m = s.match(/([\d,.]+)천/))) {
+      total += parseFloat(m[1].replace(/,/g, '')) * 1000;
+    } else if (total === 0) {
+      m = s.match(/([\d,.]+)/);
+      if (m) total += parseFloat(m[1].replace(/,/g, ''));
+    }
+    return isNaN(total) ? 0 : total;
+  }
+
+  /* 정렬용 가격(만원): 매매·보증금 + 월세 × 100 (환산보증금) */
+  function priceKey(l) {
+    if (!l) return 0;
+    var top = parseWon(l.priceTop);
+    var sub = String(l.priceSub || '').split('/')[0] || '';
+    var monthly = parseWon(sub);
+    return top + monthly * 100;
+  }
+
+  function byNewest(a, b) {
+    if (a.createdAt === b.createdAt) return 0;
+    return a.createdAt < b.createdAt ? 1 : -1;
+  }
+
+  global.SupermanStore = {
+    KEY: KEY,
+    CATS: CATS,
+    ORDER: ORDER,
+    STATUS: STATUS,
+    PHONE: '01035963787',
+    PHONE_TEXT: '010-3596-3787',
+    LEGAL: '슈퍼맨 공인중개사 사무소 · 대표 최상진 · 등록번호 제48170-2026-00034호 · 경남 진주시 가좌길 82 (1층) · 010-3596-3787',
+    esc: esc,
+    icon: icon,
+    catMeta: catMeta,
+    statusMeta: statusMeta,
+    safePhoto: safePhoto,
+    seeds: seeds,
+    load: load,
+    save: save,
+    resetSamples: resetSamples,
+    nextId: nextId,
+    parseWon: parseWon,
+    priceKey: priceKey,
+    byNewest: byNewest
+  };
+})(window);
