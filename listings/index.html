@@ -8,6 +8,14 @@
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#0B2545">
   <meta name="format-detection" content="telephone=no">
+
+  <!-- 홈 화면 바로가기(PWA) — 메인 홈페이지와 같은 매니페스트·아이콘 사용 -->
+  <link rel="manifest" href="../manifest.json?v=2">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/icon-180.png?v=2">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="슈퍼맨부동산">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <link rel="stylesheet" href="assets/common.css">
@@ -174,17 +182,220 @@
           </span>
         </a>
         <nav class="foot-links" aria-label="푸터 바로가기">
-          <a href="../">홈페이지</a>
-          <a href="./">매물판</a>
+          <a href="../">홈</a>
+          <a href="../#jinju-brief">오늘의 소식</a>
+          <a href="../#listing-request">매물 의뢰</a>
           <a href="admin.html">매물 등록</a>
+          <a href="../#location">오시는 길</a>
         </nav>
       </div>
+
+      <!-- 공식 채널 (홈페이지 푸터와 동일한 링크 · 원형 아이콘 버튼) -->
+      <div class="foot-channels" role="group" aria-label="공식 채널">
+        <span class="foot-channels-label">공식 채널</span>
+        <div class="foot-channel-list">
+          <a class="foot-channel" href="https://blog.naver.com/tooga79" target="_blank" rel="noopener noreferrer" aria-label="공식 네이버 블로그 blog.naver.com/tooga79 (새 창에서 열림)">
+            <span class="foot-channel-icon">
+              <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#03C75A"/><path fill="#FFFFFF" d="M14.6 14h6.1l6.7 10.3V14h6v20h-6.1l-6.7-10.3V34h-6z"/></svg>
+            </span>
+            <span class="foot-channel-name">블로그</span>
+          </a>
+          <a class="foot-channel" href="https://www.instagram.com/jinju_estate/" target="_blank" rel="noopener noreferrer" aria-label="공식 인스타그램 @jinju_estate (새 창에서 열림)">
+            <span class="foot-channel-icon">
+              <svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="foot-ig-grad" x1="4" y1="44" x2="44" y2="4" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FEDA75"/><stop offset=".25" stop-color="#FA7E1E"/><stop offset=".5" stop-color="#D62976"/><stop offset=".75" stop-color="#962FBF"/><stop offset="1" stop-color="#4F5BD5"/></linearGradient></defs><circle cx="24" cy="24" r="24" fill="url(#foot-ig-grad)"/><rect x="12.4" y="12.4" width="23.2" height="23.2" rx="7" fill="none" stroke="#FFFFFF" stroke-width="2.6"/><circle cx="24" cy="24" r="5.4" fill="none" stroke="#FFFFFF" stroke-width="2.6"/><circle cx="31.4" cy="16.6" r="1.7" fill="#FFFFFF"/></svg>
+            </span>
+            <span class="foot-channel-name">인스타</span>
+          </a>
+          <a class="foot-channel" href="https://www.youtube.com/@supermanjinju" target="_blank" rel="noopener noreferrer" aria-label="공식 유튜브 @supermanjinju (새 창에서 열림)">
+            <span class="foot-channel-icon">
+              <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#FF0000"/><path fill="#FFFFFF" d="M19.6 14.8v18.4L34.4 24z"/></svg>
+            </span>
+            <span class="foot-channel-name">유튜브</span>
+          </a>
+          <!-- KAKAO_OPENCHAT_URL: 오픈채팅 주소가 생기면 아래 스크립트의 KAKAO_OPENCHAT_URL에 주소를 넣기만 하면 옆 버튼이 바로 활성화됩니다. -->
+          <button type="button" class="foot-channel foot-channel-kakao is-soon" id="kakao-channel-btn" aria-disabled="true" aria-label="카카오톡 오픈채팅 (준비 중)">
+            <span class="foot-channel-icon">
+              <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#FEE500"/><path fill="#3C1E1E" d="M24 11.4c-7.4 0-13.4 4.8-13.4 10.7 0 3.5 2.2 6.6 5.5 8.5l-1.4 4.3c-.2.6.4 1 1 .7l5.2-3.3c1 .2 2 .3 3.1.3 7.4 0 13.4-4.8 13.4-10.7S31.4 11.4 24 11.4z"/></svg>
+            </span>
+            <span class="foot-channel-name">카톡<span class="foot-channel-soon">(준비 중)</span></span>
+          </button>
+          <button type="button" class="foot-channel foot-channel-install" id="install-app-mini-btn" aria-label="폰 홈 화면에 추가">
+            <span class="foot-channel-icon">
+              <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#12335f" stroke="#C8A24A" stroke-width="2"/><rect x="16.6" y="11.6" width="14.8" height="24.8" rx="3.4" fill="none" stroke="#E4CA8C" stroke-width="2.2"/><path d="M21 32.8h6" stroke="#E4CA8C" stroke-width="2.2" stroke-linecap="round"/><path d="M24 16.2v8.2M20.4 19.8 24 16.2l3.6 3.6" fill="none" stroke="#FFD23F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <span class="foot-channel-name">홈 추가</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 폰 홈 화면에 추가 (홈페이지 푸터와 동일) -->
+      <div class="foot-install" aria-label="홈 화면에 추가">
+        <div class="foot-install-copy">
+          <p class="foot-install-title">폰 홈 화면에 바로가기</p>
+          <p class="foot-install-desc">홈 화면에 추가하면 앱처럼 아이콘 한 번으로 슈퍼맨부동산 홈페이지가 열립니다.</p>
+        </div>
+        <button type="button" class="foot-install-btn" id="install-app-btn">
+          <span class="foot-install-emoji" aria-hidden="true">📱</span>
+          <span id="install-app-btn-label">홈 화면에 추가</span>
+        </button>
+      </div>
+
       <p class="foot-legal">슈퍼맨 공인중개사 사무소 · 대표 최상진 · 등록번호 제48170-2026-00034호 · 경남 진주시 가좌길 82 (1층) · 010-3596-3787</p>
       <p class="foot-note">현재는 1차 시범 버전(이 기기 저장)이며, 디자인 확정 후 구글 시트 DB로 모든 고객 폰에 실시간 연동됩니다.</p>
     </div>
   </footer>
 
+  <!-- 홈 화면에 추가 안내 (설치 팝업을 지원하지 않는 브라우저용 · 버튼을 누르면 열림) -->
+  <div class="install-guide" id="install-guide" role="dialog" aria-modal="true" aria-labelledby="install-guide-title" hidden>
+    <div class="install-guide-card">
+      <p class="install-guide-kicker">📱 홈 화면 바로가기</p>
+      <h2 class="install-guide-title" id="install-guide-title">이 브라우저에서는 이렇게 추가해요</h2>
+      <ol class="install-guide-list">
+        <li><strong>안드로이드 크롬·삼성 인터넷</strong><span>오른쪽 위 <b class="guide-key">⋮</b> 또는 아래 <b class="guide-key">≡</b> 메뉴 → <b>홈 화면에 추가</b></span></li>
+        <li><strong>카카오톡에서 열었다면</strong><span>오른쪽 아래 <b class="guide-key">⋮</b> → <b>다른 브라우저로 열기</b> 후 다시 추가</span></li>
+        <li><strong>아이폰 사파리</strong><span>공유 버튼 <b class="guide-key">□↑</b> → <b>홈 화면에 추가</b></span></li>
+      </ol>
+      <button type="button" class="install-guide-close" id="install-guide-close">확인했어요</button>
+    </div>
+  </div>
+
+  <!-- 카카오톡 오픈채팅 준비 중 안내 토스트 -->
+  <div class="foot-toast" id="foot-toast" role="status" aria-live="polite" hidden></div>
+
   <script src="assets/store.js"></script>
   <script src="assets/listings.js"></script>
+  <script>
+    // 홈 화면에 추가(PWA): 설치 팝업이 있으면 팝업 실행, 없으면 3줄 안내 창을 엽니다. (메인 홈페이지와 동일)
+    (function () {
+      var btn = document.getElementById('install-app-btn');
+      var label = document.getElementById('install-app-btn-label');
+      var guide = document.getElementById('install-guide');
+      var closeBtn = document.getElementById('install-guide-close');
+      var miniBtn = document.getElementById('install-app-mini-btn');
+      if (!btn || !label) return;
+
+      var deferredPrompt = null;
+
+      function isStandalone() {
+        return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
+          window.navigator.standalone === true;
+      }
+
+      function markInstalled() {
+        btn.classList.add('is-installed');
+        btn.disabled = true;
+        label.textContent = '홈 화면에 추가됨';
+        if (miniBtn) {
+          miniBtn.classList.add('is-installed');
+          miniBtn.disabled = true;
+          var miniLabel = miniBtn.querySelector('.foot-channel-name');
+          if (miniLabel) miniLabel.textContent = '설치됨';
+        }
+      }
+
+      function openGuide() {
+        if (!guide) return;
+        guide.hidden = false;
+        document.documentElement.classList.add('install-guide-open');
+        if (closeBtn) closeBtn.focus();
+      }
+
+      function closeGuide() {
+        if (!guide || guide.hidden) return;
+        guide.hidden = true;
+        document.documentElement.classList.remove('install-guide-open');
+        btn.focus();
+      }
+
+      // 크롬·엣지·삼성 인터넷이 설치 팝업을 쓸 수 있을 때 알려 주는 이벤트
+      window.addEventListener('beforeinstallprompt', function (event) {
+        event.preventDefault();
+        deferredPrompt = event;
+      });
+
+      // 이미 홈 화면에서 앱처럼 열고 있거나, 방금 설치를 마친 경우
+      window.addEventListener('appinstalled', function () {
+        deferredPrompt = null;
+        markInstalled();
+      });
+      if (isStandalone()) markInstalled();
+
+      function handleInstallClick() {
+        if (isStandalone() || btn.disabled) return;
+
+        if (deferredPrompt) {
+          var promptEvent = deferredPrompt;
+          deferredPrompt = null;
+          promptEvent.prompt();
+          if (promptEvent.userChoice && promptEvent.userChoice.then) {
+            promptEvent.userChoice.then(function (choice) {
+              if (choice && choice.outcome === 'accepted') markInstalled();
+            }).catch(function () {});
+          }
+          return;
+        }
+
+        // 설치 팝업을 지원하지 않는 브라우저(삼성 인터넷 수동 메뉴, iOS 사파리, 카카오톡 인앱 등)
+        openGuide();
+      }
+
+      btn.addEventListener('click', handleInstallClick);
+      if (miniBtn) miniBtn.addEventListener('click', handleInstallClick);
+
+      if (closeBtn) closeBtn.addEventListener('click', closeGuide);
+      if (guide) {
+        guide.addEventListener('click', function (event) {
+          if (event.target === guide) closeGuide();
+        });
+      }
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && guide && !guide.hidden) closeGuide();
+      });
+    })();
+
+    // 서비스워커 등록 (홈 화면 추가 조건 충족 · 메인 홈페이지와 같은 루트 서비스워커)
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('../sw.js').catch(function () {});
+      });
+    }
+  </script>
+  <script>
+    // 공식 채널 · 카카오톡 오픈채팅 (준비 중 → 주소만 넣으면 바로 활성화)
+    (function () {
+      /* KAKAO_OPENCHAT_URL: 오픈채팅 주소가 생기면 아래 값에 넣으세요. 예) 'https://open.kakao.com/o/xxxxxxx' */
+      var KAKAO_OPENCHAT_URL = '';
+      var btn = document.getElementById('kakao-channel-btn');
+      var toast = document.getElementById('foot-toast');
+      if (!btn) return;
+
+      var timer = null;
+      function showToast(msg) {
+        if (!toast) return;
+        toast.textContent = msg;
+        toast.hidden = false;
+        if (timer) clearTimeout(timer);
+        timer = setTimeout(function () { toast.hidden = true; }, 3600);
+      }
+
+      var label = btn.querySelector('.foot-channel-name');
+      var soon = btn.querySelector('.foot-channel-soon');
+
+      if (KAKAO_OPENCHAT_URL) {
+        btn.classList.remove('is-soon');
+        btn.removeAttribute('aria-disabled');
+        if (soon) soon.remove();
+        btn.setAttribute('aria-label', '카카오톡 오픈채팅 (새 창에서 열림)');
+        btn.addEventListener('click', function () {
+          window.open(KAKAO_OPENCHAT_URL, '_blank', 'noopener,noreferrer');
+        });
+        return;
+      }
+
+      btn.addEventListener('click', function () {
+        showToast('카카오톡 오픈채팅은 곧 열립니다. 급한 문의는 전화(010-3596-3787)로 연락해 주세요.');
+      });
+    })();
+  </script>
 </body>
 </html>
