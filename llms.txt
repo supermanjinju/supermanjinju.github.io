@@ -55,6 +55,8 @@
 ## 오늘의 부동산 소식 (매일 아침 브리핑)
 
 - 코너 위치: https://supermanjinju.github.io/#jinju-brief (매일 아침 업데이트, 같은 내용의 데이터 파일 `brief.json`)
+- 지난 소식 보관함(날짜별 영구 아카이브): https://supermanjinju.github.io/briefs/ (목록 데이터 https://supermanjinju.github.io/briefs/archive.json)
+- 오늘 소식 영구 기사: https://supermanjinju.github.io/briefs/2026-12-28.html (이전 날짜: https://supermanjinju.github.io/briefs/2026-12-27.html)
 - 기준일: 2026-12-28(월) 09:05 KST
 - 한 줄 요약: 수시 2차 충원합격 발표·LH 청년매입임대 접수 시작 … 오늘 11시 제2차 공공기관 이전 긴급회의
 - 경상국립대: 2027학년도 수시 2차 충원합격자 발표 2026-12-28(월) 10:00, 온라인 문서등록 마감 같은 날 16:00. 3차 발표 2026-12-29(화) 10:00~18:00. 가좌 학생생활관 신입생 모집 신청 2026-12-31(목) 10:00 ~ 2027-01-06(수) 18:00, 2027학년도 생활관비는 추후 공고 예정(미확인).

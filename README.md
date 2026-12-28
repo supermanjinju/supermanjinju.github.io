@@ -12,6 +12,9 @@
 | `index.html` | 메인 페이지. 시맨틱 HTML5, 메타·Open Graph·canonical, JSON-LD(`RealEstateAgent` + `FAQPage`), 매물 접수 창구(`#listing-request`) 포함 |
 | `styles.css` | 반응형 스타일시트. 외부 CSS 의존성 없음 (Pretendard 웹폰트는 HTML에서 선택 로드) |
 | `brief.json` | `#jinju-brief`(진주 · 경상대 오늘의 부동산 소식) 코너와 같은 내용의 구조화 데이터. 매일 아침 브리핑 갱신용 |
+| `briefs/index.html` | **지난 소식 보관함** 목록 페이지 (`https://supermanjinju.github.io/briefs/`). 날짜별 카드 최신순, `CollectionPage` JSON-LD |
+| `briefs/YYYY-MM-DD.html` | 날짜별 **영구 보관 기사** 페이지. `NewsArticle` JSON-LD, 출처 원문 링크, 보관함·홈 링크, 법정 5종 표시 |
+| `briefs/archive.json` | 보관함 목록 JSON (`schema`, `site`, `archiveUrl`, 최신순 `items`: `date`·`title`·`headline`·`url`·`sources`) |
 | `preview.html` | CSS를 인라인한 **단일 파일 미리보기**. 이메일·카카오톡·드라이브 공유용 |
 | `robots.txt` | 검색엔진·AI 크롤러 허용 및 사이트맵 위치 |
 | `sitemap.xml` | 사이트맵 (`https://supermanjinju.github.io/`) |
@@ -59,6 +62,7 @@
 2. `<!-- DAILY-BRIEF:START -->` ~ `<!-- DAILY-BRIEF:END -->` 사이를 같은 구조(`brief-heading` → `brief-grid` → `brief-weather` → `brief-foot`)로 다시 씁니다. `<h2 id="brief-title">`의 `id`와 섹션의 `id="jinju-brief"`, `class`는 바꾸지 않습니다.
 3. `llms.txt`의 “오늘의 부동산 소식” 절과 `preview.html`을 같이 갱신합니다.
 4. 카드의 `brief-source`에는 출처 링크와 조회 시점을, 맨 아래 `brief-foot`에는 기준일과 참고 자료 안내를 남깁니다.
+5. **보관함 갱신**: 그날의 `briefs/YYYY-MM-DD.html`을 앞선 날짜 파일(예: `briefs/2026-12-28.html`)을 본떠 새로 만들고(그날 `brief.json`에 있는 검증된 내용만 사용), `briefs/archive.json`의 `items` 맨 앞과 `briefs/index.html`의 카드 목록 맨 앞에 새 날짜를 추가합니다. `sitemap.xml`에 새 URL과 `<lastmod>`를 추가하고, `llms.txt`의 보관함·오늘 소식 영구 기사 주소도 그날 날짜로 바꿉니다. `#jinju-brief` 안의 「지난 소식 보관함 보기 →」 링크(`briefs/`)는 지우지 말고 그대로 둡니다.
 
 - 확인되지 않은 수치·일정은 넣지 말고 “미확인”으로 남깁니다.
 - 날짜 배지의 `aria-label`과 `brief-badge-sub`의 기준일도 그날 날짜로 같이 바꿉니다.
