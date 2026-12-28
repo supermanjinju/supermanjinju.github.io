@@ -2,7 +2,7 @@
    - 매일 바뀌는 index.html · brief.json · briefs/* 가 옛 캐시에 갇히지 않도록
      항상 네트워크를 먼저 확인하는 network-first 방식만 사용합니다.
    - 오프라인일 때만 마지막으로 받아 둔 같은 주소의 응답을 보여 줍니다. */
-const CACHE_NAME = 'superman-home-v1';
+const CACHE_NAME = 'superman-home-v2';
 
 self.addEventListener('install', function () {
   self.skipWaiting();
