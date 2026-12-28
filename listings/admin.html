@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <link rel="stylesheet" href="assets/common.css?v=3">
-  <link rel="stylesheet" href="assets/admin.css?v=3">
+  <link rel="stylesheet" href="assets/admin.css?v=4">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B2545'/%3E%3Crect x='16.64' y='30.08' width='30.72' height='21.12' rx='2.24' fill='%23FFFFFF'/%3E%3Cpath d='M32 12.16 54.4 31.36 48 35.2 32 21.12 16 35.2 9.6 31.36Z' fill='%23C8A24A'/%3E%3Crect x='25.6' y='35.2' width='5.63' height='5.63' rx='0.77' fill='%230B2545'/%3E%3Crect x='32.77' y='35.2' width='5.63' height='5.63' rx='0.77' fill='%230B2545'/%3E%3Crect x='25.6' y='42.37' width='5.63' height='5.63' rx='0.77' fill='%230B2545'/%3E%3Crect x='32.77' y='42.37' width='5.63' height='5.63' rx='0.77' fill='%230B2545'/%3E%3C/svg%3E">
 </head>
 <body data-page="admin">
@@ -66,6 +66,20 @@
       <span class="count-pill" id="countPill">매물 0건</span>
     </div>
 
+    <!-- 구글 시트 DB 연결 상태 (db-config.js 에 URL을 넣으면 나타남 · assets/db-config.js) -->
+    <section class="db-box" id="dbBox" aria-label="구글 시트 DB 연결" hidden>
+      <div class="db-box-head">
+        <span class="db-dot" aria-hidden="true"></span>
+        <strong>구글 시트 DB 연결됨</strong>
+        <span class="db-box-sub">등록·수정한 매물이 모든 손님 매물판에 바로 반영됩니다.</span>
+      </div>
+      <label class="db-key-label" for="adminKeyInput">관리자 키 (이 기기에만 저장 · Apps Script의 ADMIN_KEY 값)</label>
+      <div class="db-key-row">
+        <input class="in" id="adminKeyInput" type="password" autocomplete="off" placeholder="관리자 키 입력">
+        <button type="button" class="db-key-save" id="adminKeySave">저장</button>
+      </div>
+    </section>
+
     <!-- 매물 등록/수정 카드 -->
     <form class="form-card" id="listingForm" novalidate autocomplete="off">
       <div class="edit-banner" id="editBanner" hidden>
@@ -91,7 +105,7 @@
             </div>
           </div>
         </div>
-        <p class="hint">올린 사진은 폰에서 자동으로 줄여 압축 저장됩니다. (이 기기 저장 · 1차 시범 버전)</p>
+        <p class="hint" id="photoHint">올린 사진은 폰에서 자동으로 줄여 압축 저장됩니다. (이 기기 저장 · 1차 시범 버전)</p>
       </div>
 
       <!-- 2. 매물 분류 -->
@@ -180,7 +194,7 @@
       <div class="admin-list" id="adminList"></div>
     </section>
 
-    <p class="admin-foot">
+    <p class="admin-foot" id="adminFoot">
       등록 즉시 홈페이지 매물판에 반영 · 1차 시범 버전(이 기기 저장)
       <small>디자인 확정 후 구글 시트 DB로 모든 고객 폰에 실시간 연동됩니다.</small>
     </p>
@@ -204,7 +218,7 @@
         </nav>
       </div>
       <p class="foot-legal">슈퍼맨 공인중개사 사무소 · 대표 최상진 · 등록번호 제48170-2026-00034호 · 경남 진주시 가좌길 82 (1층) · 010-3596-3787</p>
-      <p class="foot-note">현재는 1차 시범 버전(이 기기 저장)이며, 디자인 확정 후 구글 시트 DB로 모든 고객 폰에 실시간 연동됩니다.</p>
+      <p class="foot-note" id="footNote">현재는 1차 시범 버전(이 기기 저장)이며, 디자인 확정 후 구글 시트 DB로 모든 고객 폰에 실시간 연동됩니다.</p>
     </div>
   </footer>
 
@@ -263,8 +277,9 @@
     </aside>
   </div>
 
-  <script src="assets/store.js"></script>
-  <script src="assets/admin.js?v=3"></script>
+  <script src="assets/db-config.js?v=1"></script>
+  <script src="assets/store.js?v=2"></script>
+  <script src="assets/admin.js?v=4"></script>
   <script src="assets/nav.js?v=1"></script>
 </body>
 </html>

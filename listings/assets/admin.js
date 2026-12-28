@@ -38,8 +38,13 @@
       adminList: $('adminList'),
       resetBtn: $('resetBtn'),
       countPill: $('countPill'),
-      toast: $('toast')
+      toast: $('toast'),
+      dbBox: $('dbBox'),
+      adminKeyInput: $('adminKeyInput'),
+      adminKeySave: $('adminKeySave')
     };
+
+    initDbUi();
 
     // 분류 칩
     els.catChips.addEventListener('click', function (e) {
@@ -114,6 +119,10 @@
 
     // 예시 초기화
     els.resetBtn.addEventListener('click', function () {
+      if (S.dbEnabled && S.dbEnabled()) {
+        showToast('구글 시트 DB 연결 중에는 ‘예시 초기화’를 쓸 수 없어요. 매물은 아래 목록이나 구글 시트에서 직접 지워 주세요.');
+        return;
+      }
       if (!window.confirm('등록한 매물을 모두 지우고 예시 6건으로 되돌릴까요?\n이 작업은 되돌릴 수 없어요.')) return;
       try {
         S.resetSamples();
@@ -145,6 +154,28 @@
     return '저장하지 못했어요. 브라우저 저장 공간을 확인해 주세요.';
   }
 
+  /* 구글 시트 DB가 연결됐을 때만 나타나는 관리자 키 칸 (db-config.js) */
+  function initDbUi() {
+    if (!els.dbBox) return;
+    if (!S.dbEnabled || !S.dbEnabled()) { els.dbBox.hidden = true; return; }
+    els.dbBox.hidden = false;
+    if (els.adminKeyInput) els.adminKeyInput.value = S.getAdminKey();
+    if (els.adminKeySave) {
+      els.adminKeySave.addEventListener('click', function () {
+        var k = els.adminKeyInput ? els.adminKeyInput.value.trim() : '';
+        if (!k) { showToast('관리자 키를 입력해 주세요.'); return; }
+        S.setAdminKey(k);
+        showToast('관리자 키를 이 기기에 저장했어요.');
+      });
+    }
+    var hint = $('photoHint');
+    if (hint) hint.textContent = '올린 사진은 폰에서 자동으로 줄여 압축되어 구글 시트에 저장됩니다.';
+    var foot = $('adminFoot');
+    if (foot) foot.innerHTML = '등록 즉시 홈페이지 매물판에 반영 · 구글 시트 DB 연결됨 <small>모든 고객 폰에 실시간 연동됩니다.</small>';
+    var footNote = $('footNote');
+    if (footNote) footNote.textContent = '구글 시트 DB 연결됨 · 등록한 매물은 모든 고객에게 실시간으로 보입니다.';
+  }
+
   function scrollToForm() {
     var el = document.querySelector('.form-card');
     if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -172,7 +203,9 @@
     }
   }
 
-  /* 사진 리사이즈·압축 → DataURL (최대 1000px, JPEG, 약 260KB 이하로 반복 압축) */
+  /* 사진 리사이즈·압축 → DataURL
+     - localStorage 모드: 최대 1000px, JPEG, 약 260KB 이하로 반복 압축
+     - 구글 시트 DB 모드: 시트 셀 한도(50,000자)에 맞춰 44,000자 이하가 될 때까지 해상도·품질을 줄임 */
   function compressImage(file) {
     return new Promise(function (resolve, reject) {
       if (!file || !/^image\//.test(file.type || '')) {
@@ -183,25 +216,13 @@
       var img = new Image();
       img.onload = function () {
         try {
-          var MAX = 1000;
-          var w = img.naturalWidth || img.width;
-          var h = img.naturalHeight || img.height;
-          if (!w || !h) throw new Error('사진 크기를 읽지 못했어요.');
-          var scale = Math.min(1, MAX / w, MAX / h);
-          w = Math.max(1, Math.round(w * scale));
-          h = Math.max(1, Math.round(h * scale));
-          var canvas = document.createElement('canvas');
-          canvas.width = w;
-          canvas.height = h;
-          var ctx = canvas.getContext('2d');
-          ctx.fillStyle = '#ffffff';
-          ctx.fillRect(0, 0, w, h);
-          ctx.drawImage(img, 0, 0, w, h);
-          var q = 0.78;
-          var data = canvas.toDataURL('image/jpeg', q);
-          while (data.length > 260000 && q > 0.42) {
-            q -= 0.08;
-            data = canvas.toDataURL('image/jpeg', q);
+          var dbMode = !!(S.dbEnabled && S.dbEnabled());
+          var limit = dbMode ? 44000 : 260000;
+          var maxDim = 1000;
+          var data = encodeImage(img, maxDim, limit);
+          while (dbMode && data.length > limit && maxDim > 320) {
+            maxDim = Math.max(320, Math.round(maxDim * 0.82));
+            data = encodeImage(img, maxDim, limit);
           }
           URL.revokeObjectURL(url);
           resolve(data);
@@ -216,6 +237,29 @@
       };
       img.src = url;
     });
+  }
+
+  function encodeImage(img, maxDim, limit) {
+    var w = img.naturalWidth || img.width;
+    var h = img.naturalHeight || img.height;
+    if (!w || !h) throw new Error('사진 크기를 읽지 못했어요.');
+    var scale = Math.min(1, maxDim / w, maxDim / h);
+    var cw = Math.max(1, Math.round(w * scale));
+    var ch = Math.max(1, Math.round(h * scale));
+    var canvas = document.createElement('canvas');
+    canvas.width = cw;
+    canvas.height = ch;
+    var ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, cw, ch);
+    ctx.drawImage(img, 0, 0, cw, ch);
+    var q = 0.78;
+    var data = canvas.toDataURL('image/jpeg', q);
+    while (data.length > limit && q > 0.42) {
+      q -= 0.08;
+      data = canvas.toDataURL('image/jpeg', q);
+    }
+    return data;
   }
 
   function fieldError(el, msg) {
@@ -252,7 +296,9 @@
     };
 
     var savedId = '';
-    if (state.editingId) {
+    var editing = !!state.editingId;
+    var prevItem = null;
+    if (editing) {
       var idx = -1;
       for (var i = 0; i < data.length; i++) {
         if (data[i].id === state.editingId) { idx = i; break; }
@@ -263,13 +309,47 @@
         refreshAdmin();
         return;
       }
-      var prev = data[idx];
-      var merged = Object.assign({}, prev, payload);
+      prevItem = data[idx];
+    }
+
+    /* 구글 시트 DB 모드: 시트에 저장 → 성공하면 이 기기 캐시도 갱신 */
+    if (S.dbEnabled && S.dbEnabled()) {
+      var key = S.getAdminKey();
+      if (!key) {
+        showToast('관리자 키를 먼저 입력해 주세요. (등록 창 위 “관리자 키” 칸)');
+        if (els.adminKeyInput) { try { els.adminKeyInput.focus(); } catch (e) { /* ignore */ } }
+        return;
+      }
+      var dbItem = editing
+        ? Object.assign({}, prevItem, payload, { id: prevItem.id })
+        : Object.assign({ id: S.nextId(data), sample: false, createdAt: now }, payload);
+      els.submitBtn.disabled = true;
+      S.dbSaveListing(dbItem, key).then(function (saved) {
+        var list = S.load();
+        var at = -1;
+        for (var k = 0; k < list.length; k++) { if (list[k].id === saved.id) { at = k; break; } }
+        if (at === -1) list.push(saved); else list[at] = saved;
+        try { S.save(list); } catch (e) { /* 캐시 저장 실패해도 시트에는 저장됨 */ }
+        resetForm();
+        refreshAdmin();
+        showToast(S.esc(saved.id) + (editing ? ' 매물 수정 내용을 구글 시트에 저장했어요.' : ' 매물을 구글 시트에 등록했어요!') +
+          ' <a href="index.html?open=' + encodeURIComponent(saved.id) + '">매물판에서 보기 →</a>', true);
+        scrollToList();
+      }).catch(function (err) {
+        showToast(S.esc(S.dbErrorText(err)));
+      }).then(function () {
+        els.submitBtn.disabled = false;
+      });
+      return;
+    }
+
+    if (editing) {
+      var merged = Object.assign({}, prevItem, payload);
       data[idx] = merged;
       try {
         S.save(data);
       } catch (err) {
-        data[idx] = prev;
+        data[idx] = prevItem;
         showToast(quotaText(err));
         return;
       }
@@ -373,6 +453,25 @@
     }
     if (!item) return;
     var next = item.status === 'done' ? 'new' : 'done';
+
+    if (S.dbEnabled && S.dbEnabled()) {
+      var copy = Object.assign({}, item, { status: next, updatedAt: new Date().toISOString() });
+      S.dbSaveListing(copy).then(function (saved) {
+        var list = S.load();
+        for (var k = 0; k < list.length; k++) { if (list[k].id === id) { list[k] = saved; break; } }
+        try { S.save(list); } catch (e) { /* ignore */ }
+        if (state.editingId === id) {
+          state.status = next;
+          syncPicks(els.statusChips, 'data-status', state.status);
+        }
+        refreshAdmin();
+        showToast(next === 'done' ? '거래완료로 표시했어요. 매물판에도 바로 반영됩니다.' : '거래중(신규)으로 되돌렸어요.');
+      }).catch(function (err) {
+        showToast(S.esc(S.dbErrorText(err)));
+      });
+      return;
+    }
+
     var prev = item.status;
     item.status = next;
     item.updatedAt = new Date().toISOString();
@@ -399,6 +498,20 @@
     }
     if (!item) return;
     if (!window.confirm('‘' + item.title + '’ 매물을 삭제할까요?\n삭제한 매물은 되돌릴 수 없어요.')) return;
+
+    if (S.dbEnabled && S.dbEnabled()) {
+      S.dbDeleteListing(id).then(function () {
+        var list = S.load().filter(function (l) { return l.id !== id; });
+        try { S.save(list); } catch (e) { /* ignore */ }
+        if (state.editingId === id) resetForm();
+        refreshAdmin();
+        showToast('매물을 삭제했어요.');
+      }).catch(function (err) {
+        showToast(S.esc(S.dbErrorText(err)));
+      });
+      return;
+    }
+
     var next = data.filter(function (l) { return l.id !== id; });
     try {
       S.save(next);
@@ -414,6 +527,14 @@
   function refreshAdmin() {
     renderList();
     if (!state.editingId) els.fId.value = S.nextId(S.load());
+    // 구글 시트 DB가 연결돼 있으면 최신 매물을 받아 다시 그린다. 실패하면 이 기기 저장본 유지.
+    if (S.dbEnabled && S.dbEnabled()) {
+      S.syncListings().then(function (arr) {
+        if (arr === null) return;
+        renderList();
+        if (!state.editingId) els.fId.value = S.nextId(S.load());
+      }).catch(function () { /* ignore */ });
+    }
   }
 
   function itemHTML(l) {

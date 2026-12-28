@@ -290,11 +290,30 @@
   }
 
   /* ---------- 접수 제출 ---------- */
+  var lastDoneId = null;
+
+  function setDoneSub(text) {
+    var el = $('doneSub');
+    if (el) el.textContent = text;
+  }
+
   function submitRec(rec, saved) {
     var arr = loadReqs();
     arr.unshift(rec);
     saved = saveReqs(arr) && saved !== false;
+    lastDoneId = rec.id;
     showDone(rec, saved);
+    // 구글 시트 DB가 연결돼 있으면 대표님 시트로도 접수한다. (공개 접수 · db-config.js)
+    if (S.dbEnabled && S.dbEnabled()) {
+      setDoneSub('접수 내용을 대표님께 보내는 중입니다…');
+      S.dbSubmitRequest(rec).then(function () {
+        if (lastDoneId === rec.id) setDoneSub('접수 내용을 대표님께 전달했습니다. 지금 바로 전화·문자로도 연결해 보세요.');
+      }).catch(function (err) {
+        if (lastDoneId === rec.id) {
+          setDoneSub('온라인 전달에 실패해 이 기기에만 저장했습니다. 아래 전화·문자로 꼭 보내 주세요.');
+        }
+      });
+    }
   }
 
   function onSubmitSell(e) {
@@ -408,7 +427,25 @@
     });
 
     setKind('sell');
+    applyDbCopy();
     renderRecent();
+  }
+
+  /* 구글 시트 DB가 연결되면(SUPERMAN_DB_URL 입력) 안내·동의 문구의 저장 위치 설명을 바로잡는다. */
+  function applyDbCopy() {
+    if (!(S.dbEnabled && S.dbEnabled())) return;
+    var note = document.querySelector('.req-wrap .preview-note');
+    if (note) {
+      note.innerHTML = '<strong>구글 시트 실시간 연동</strong> <span>접수 내용은 대표님의 구글 시트로 바로 전달되며, 전화·문자로도 연결할 수 있습니다.</span>';
+    }
+    var foot = document.querySelector('.foot-note');
+    if (foot) foot.textContent = '접수 내용은 대표님의 구글 시트로 전달되어 상담에만 사용됩니다.';
+    var smalls = document.querySelectorAll('.rf-consent-text small');
+    for (var i = 0; i < smalls.length; i++) {
+      if (smalls[i].textContent.indexOf('구글 시트') === -1) {
+        smalls[i].textContent = smalls[i].textContent + ' · 전달·보관: 사무소 구글 스프레드시트';
+      }
+    }
   }
 
   if (document.readyState === 'loading') {

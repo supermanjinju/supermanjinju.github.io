@@ -255,6 +255,133 @@
     return a.createdAt < b.createdAt ? 1 : -1;
   }
 
+  /* ================= 구글 시트 실시간 DB (선택) =================
+     db-config.js 의 window.SUPERMAN_DB_URL 이 비어 있으면 아래 기능은 모두 꺼져 있고
+     지금까지처럼 localStorage만 씁니다. URL이 있으면 시트와 동기화합니다.
+     시트: 슈퍼맨부동산_매물판_DB / API: work/superman-listings-apps-script/Code.gs */
+
+  var ADMIN_KEY_LS = 'superman_admin_key_v1';
+  var DB_TIMEOUT = 15000;
+  var SYNC_GAP = 8000;
+  var lastSyncAt = 0;
+
+  function dbError(code, message) {
+    var e = new Error(message || code);
+    e.code = code;
+    return e;
+  }
+
+  function dbUrl() {
+    var u = (typeof global.SUPERMAN_DB_URL === 'string') ? global.SUPERMAN_DB_URL.trim() : '';
+    return /^https?:\/\/[^\s]+$/.test(u) ? u : '';
+  }
+
+  function dbEnabled() { return !!dbUrl(); }
+
+  /* 관리자 키는 이 기기의 브라우저에만 저장한다. (코드·저장소에 적지 않음) */
+  function getAdminKey() {
+    try { return global.localStorage.getItem(ADMIN_KEY_LS) || ''; } catch (e) { return ''; }
+  }
+
+  function setAdminKey(k) {
+    k = String(k == null ? '' : k).trim();
+    try {
+      if (k) global.localStorage.setItem(ADMIN_KEY_LS, k);
+      else global.localStorage.removeItem(ADMIN_KEY_LS);
+      return true;
+    } catch (e) { return false; }
+  }
+
+  /* GET은 쿼리로, POST는 본문 JSON(text/plain)으로 보낸다 → CORS 프리플라이트 없음 */
+  function dbRequest(method, action, params, payload) {
+    var base = dbUrl();
+    if (!base) return Promise.reject(dbError('NO_DB_URL', '구글 시트 DB 주소가 설정되지 않았습니다.'));
+    if (typeof global.fetch !== 'function') return Promise.reject(dbError('NO_FETCH', '이 브라우저에서는 구글 시트 DB를 쓸 수 없습니다.'));
+
+    var qs = ['action=' + encodeURIComponent(action)];
+    if (params) {
+      Object.keys(params).forEach(function (k) {
+        if (params[k] != null && params[k] !== '') qs.push(encodeURIComponent(k) + '=' + encodeURIComponent(params[k]));
+      });
+    }
+    var url = base + (base.indexOf('?') >= 0 ? '&' : '?') + qs.join('&');
+    var opts = { method: method, redirect: 'follow', cache: 'no-store' };
+    opts.headers = method === 'POST' ? { 'Content-Type': 'text/plain;charset=utf-8' } : {};
+    if (method === 'POST') opts.body = JSON.stringify(payload || {});
+
+    var timer = null;
+    if (global.AbortController) {
+      var ctrl = new global.AbortController();
+      opts.signal = ctrl.signal;
+      timer = setTimeout(function () { try { ctrl.abort(); } catch (e) { /* ignore */ } }, DB_TIMEOUT);
+    }
+    var done = function () { if (timer) { clearTimeout(timer); timer = null; } };
+
+    return global.fetch(url, opts).then(function (res) {
+      if (!res.ok) throw dbError('HTTP_' + res.status, '구글 시트 DB 응답 오류 (' + res.status + ')');
+      return res.text();
+    }, function (netErr) {
+      var aborted = netErr && netErr.name === 'AbortError';
+      throw dbError(aborted ? 'TIMEOUT' : 'NETWORK', aborted
+        ? '구글 시트 DB 응답이 늦어지고 있습니다. 잠시 후 다시 시도해 주세요.'
+        : '구글 시트 DB에 연결하지 못했습니다. 인터넷 연결을 확인해 주세요.');
+    }).then(function (text) {
+      done();
+      var data;
+      try { data = JSON.parse(text); } catch (e) { throw dbError('BAD_RESPONSE', '구글 시트 DB 응답을 읽지 못했습니다.'); }
+      if (!data || data.ok !== true) {
+        var code = (data && data.error) || 'DB_ERROR';
+        var err = dbError(code, (data && data.message) || '구글 시트 DB 요청이 실패했습니다.');
+        err.data = data;
+        throw err;
+      }
+      return data;
+    }, function (err) { done(); throw err; });
+  }
+
+  /* 시트의 매물 목록을 받아 이 기기 캐시(localStorage)에 저장하고 돌려준다. */
+  function syncListings(force) {
+    if (!dbEnabled()) return Promise.resolve(null);
+    var now = Date.now();
+    if (!force && lastSyncAt && now - lastSyncAt < SYNC_GAP) return Promise.resolve(load());
+    return dbRequest('GET', 'list', null).then(function (data) {
+      var arr = Array.isArray(data.listings) ? data.listings : [];
+      var clean = arr.map(sanitize).filter(Boolean);
+      try { writeRaw(JSON.stringify(clean)); } catch (e) { /* 저장 공간이 부족해도 화면 표시는 됨 */ }
+      lastSyncAt = Date.now();
+      return clean;
+    });
+  }
+
+  /* 매물 저장(없으면 추가, 있으면 수정) → 저장된 매물 반환 */
+  function dbSaveListing(listing, key) {
+    return dbRequest('POST', 'save_listing', null, {
+      action: 'save_listing', key: key != null ? key : getAdminKey(), listing: listing
+    }).then(function (data) { return data.listing; });
+  }
+
+  function dbDeleteListing(id, key) {
+    return dbRequest('POST', 'delete_listing', null, {
+      action: 'delete_listing', key: key != null ? key : getAdminKey(), id: id
+    }).then(function (data) { return data.deleted; });
+  }
+
+  /* 매물 의뢰 접수(공개) */
+  function dbSubmitRequest(rec) {
+    return dbRequest('POST', 'submit_request', null, { action: 'submit_request', request: rec });
+  }
+
+  /* 의뢰 목록(관리자 키 필요) */
+  function dbFetchRequests(key) {
+    return dbRequest('GET', 'requests', { key: key != null ? key : getAdminKey() })
+      .then(function (data) { return Array.isArray(data.requests) ? data.requests : []; });
+  }
+
+  function dbErrorText(err) {
+    if (err && err.message && err.message !== err.code) return err.message;
+    return '구글 시트 DB 요청을 처리하지 못했습니다. 잠시 후 다시 시도해 주세요.';
+  }
+
   global.SupermanStore = {
     KEY: KEY,
     CATS: CATS,
@@ -276,6 +403,19 @@
     nextId: nextId,
     parseWon: parseWon,
     priceKey: priceKey,
-    byNewest: byNewest
+    byNewest: byNewest,
+
+    /* 구글 시트 DB (db-config.js 의 SUPERMAN_DB_URL 이 있을 때만 동작) */
+    dbEnabled: dbEnabled,
+    dbUrl: dbUrl,
+    dbRequest: dbRequest,
+    dbErrorText: dbErrorText,
+    getAdminKey: getAdminKey,
+    setAdminKey: setAdminKey,
+    syncListings: syncListings,
+    dbSaveListing: dbSaveListing,
+    dbDeleteListing: dbDeleteListing,
+    dbSubmitRequest: dbSubmitRequest,
+    dbFetchRequests: dbFetchRequests
   };
 })(window);

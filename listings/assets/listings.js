@@ -134,6 +134,7 @@
       if (!document.hidden) refresh();
     });
 
+    initDbCopy();
     refresh();
 
     // 헤더 검색 드로어 · 다른 페이지에서 넘어온 검색어 (index.html?q=검색어) → 간편검색에 바로 반영
@@ -155,6 +156,17 @@
     }
   }
 
+  /* 구글 시트 DB가 연결되면(SUPERMAN_DB_URL 입력) 안내 문구를 그에 맞게 교체 */
+  function initDbCopy() {
+    if (!(S.dbEnabled && S.dbEnabled())) return;
+    var note = document.querySelector('.notice-wrap .preview-note');
+    if (note) {
+      note.innerHTML = '<strong>구글 시트 실시간 연동</strong> <span>이 매물판은 대표님의 구글 시트와 실시간으로 연동됩니다.</span>';
+    }
+    var foot = document.querySelector('.foot-note');
+    if (foot) foot.textContent = '이 매물판은 대표님의 구글 시트와 실시간으로 연동됩니다.';
+  }
+
   function scrollToList() {
     var el = $('listings');
     if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -170,6 +182,14 @@
   function refresh() {
     listings = S.load();
     render();
+    // 구글 시트 DB가 연결돼 있으면 최신 매물을 받아 다시 그린다. 실패하면 이 기기 저장본 유지.
+    if (S.dbEnabled && S.dbEnabled()) {
+      S.syncListings().then(function (arr) {
+        if (arr === null) return;
+        listings = S.load();
+        render();
+      }).catch(function () { /* 오프라인 · 일시 오류: 기존 목록 유지 */ });
+    }
   }
 
   function render() {

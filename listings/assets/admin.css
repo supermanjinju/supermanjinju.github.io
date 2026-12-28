@@ -624,3 +624,71 @@ textarea.in {
   border: 1.5px solid #d7e0ec;
   color: var(--navy-900);
 }
+
+/* ---------- 구글 시트 DB 연결 박스 (db-config.js에 URL을 넣으면 표시) ---------- */
+.db-box {
+  margin: 0 0 14px;
+  padding: 16px 18px;
+  border: 1.5px solid #d7e0ec;
+  border-radius: 16px;
+  background: #fff;
+}
+.db-box-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  margin-bottom: 12px;
+}
+.db-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #1f9d55;
+  box-shadow: 0 0 0 3px rgba(31, 157, 85, 0.16);
+}
+.db-box-head strong {
+  color: var(--navy-900);
+  font-size: 14.5px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.db-box-sub {
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.db-key-label {
+  display: block;
+  margin-bottom: 8px;
+  color: #2b3f58;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.db-key-row {
+  display: flex;
+  gap: 8px;
+}
+.db-key-row .in {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 44px;
+  font-size: 15px;
+}
+.db-key-save {
+  flex: 0 0 auto;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--navy-900);
+  color: #fff;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.db-key-save:active {
+  background: var(--navy-800);
+}
