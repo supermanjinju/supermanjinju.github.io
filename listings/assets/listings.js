@@ -136,11 +136,20 @@
 
     refresh();
 
+    // 헤더 검색 드로어 · 다른 페이지에서 넘어온 검색어 (index.html?q=검색어) → 간편검색에 바로 반영
+    var params = null;
+    try { params = new URLSearchParams(window.location.search); } catch (e) { params = null; }
+    var initQ = params ? (params.get('q') || '') : '';
+    if (initQ) {
+      els.q.value = initQ;
+      state.query = initQ;
+      state.filter = 'all';
+      render();
+      scrollToList();
+    }
+
     // admin.html의 "매물판에서 보기" → index.html?open=ID
-    var openId = '';
-    try {
-      openId = new URLSearchParams(window.location.search).get('open') || '';
-    } catch (e) { /* ignore */ }
+    var openId = params ? (params.get('open') || '') : '';
     if (openId && listings.some(function (l) { return l.id === openId; })) {
       openModal(openId);
     }

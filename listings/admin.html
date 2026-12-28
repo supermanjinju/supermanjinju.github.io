@@ -10,29 +10,61 @@
   <meta name="format-detection" content="telephone=no">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-  <link rel="stylesheet" href="assets/common.css">
-  <link rel="stylesheet" href="assets/admin.css">
+  <link rel="stylesheet" href="assets/common.css?v=3">
+  <link rel="stylesheet" href="assets/admin.css?v=3">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B2545'/%3E%3Crect x='16.64' y='30.08' width='30.72' height='21.12' rx='2.24' fill='%23FFFFFF'/%3E%3Cpath d='M32 12.16 54.4 31.36 48 35.2 32 21.12 16 35.2 9.6 31.36Z' fill='%23C8A24A'/%3E%3Crect x='25.6' y='35.2' width='5.63' height='5.63' rx='0.77' fill='%230B2545'/%3E%3Crect x='32.77' y='35.2' width='5.63' height='5.63' rx='0.77' fill='%230B2545'/%3E%3Crect x='25.6' y='42.37' width='5.63' height='5.63' rx='0.77' fill='%230B2545'/%3E%3Crect x='32.77' y='42.37' width='5.63' height='5.63' rx='0.77' fill='%230B2545'/%3E%3C/svg%3E">
 </head>
-<body>
+<body data-page="admin">
 
   <header class="site-head">
     <div class="site-head-inner">
       <a class="brand" href="index.html" aria-label="슈퍼맨 매물판으로">
         <img class="brand-mark" src="assets/logo-shield.png?v=1" alt="" width="240" height="204" aria-hidden="true">
         <span class="brand-text">
-          <strong>슈퍼맨 매물 등록</strong>
-          <small>대표님 전용 · 유지비 0원</small>
+          <strong>슈퍼맨 공인중개사</strong>
+          <small>진주 경상국립대 · 가좌동</small>
         </span>
       </a>
-      <div class="head-actions">
-        <span class="count-pill" id="countPill">매물 0건</span>
-        <a class="btn-ghost" href="index.html">매물판</a>
+      <div class="head-tools">
+        <button type="button" class="head-icon-btn" id="searchToggleBtn" aria-label="매물 검색 열기" aria-expanded="false" aria-controls="searchDrawer">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.4"/><path d="M15.8 15.8 20.4 20.4"/></svg>
+        </button>
+        <button type="button" class="head-icon-btn" id="menuToggleBtn" aria-label="메뉴 열기" aria-expanded="false" aria-controls="navDrawer">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6.5h16M4 12h16M4 17.5h16"/></svg>
+        </button>
       </div>
+    </div>
+
+    <!-- 돋보기 클릭 → 검색 드로어 -->
+    <div class="search-drawer" id="searchDrawer" hidden>
+      <form class="sd-form" id="searchDrawerForm" role="search" autocomplete="off">
+        <label class="sr-only" for="sdq">키워드 · 지역 · 매물번호로 매물 검색</label>
+        <div class="sd-box">
+          <svg class="ic sd-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.4"/><path d="M15.8 15.8 20.4 20.4"/></svg>
+          <input id="sdq" name="sdq" type="search" inputmode="search" enterkeyhint="search" placeholder="키워드 · 지역 · 매물번호">
+          <button type="submit" class="sd-submit">검색</button>
+        </div>
+        <div class="sd-chips">
+          <span class="sd-chips-label">빠른 검색</span>
+          <button type="button" class="sd-chip" data-q="가좌동">가좌동</button>
+          <button type="button" class="sd-chip" data-q="원룸">원룸</button>
+          <button type="button" class="sd-chip" data-q="상가">상가</button>
+          <button type="button" class="sd-chip" data-q="SM-2026">매물번호 SM-2026</button>
+        </div>
+      </form>
     </div>
   </header>
 
   <main class="admin-main">
+
+    <div class="admin-top">
+      <div class="admin-top-title">
+        <p class="admin-kicker">OWNER ONLY</p>
+        <h1>매물 등록</h1>
+        <p class="admin-sub">대표님 전용 · 유지비 0원</p>
+      </div>
+      <span class="count-pill" id="countPill">매물 0건</span>
+    </div>
 
     <!-- 매물 등록/수정 카드 -->
     <form class="form-card" id="listingForm" novalidate autocomplete="off">
@@ -167,6 +199,7 @@
         <nav class="foot-links" aria-label="푸터 바로가기">
           <a href="../">홈페이지</a>
           <a href="index.html">매물판</a>
+          <a href="request.html">매물 의뢰</a>
           <a href="admin.html">매물 등록</a>
         </nav>
       </div>
@@ -177,7 +210,61 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
+  <!-- 삼선(≡) 클릭 → 우측 슬라이드 메뉴 드로어 -->
+  <div class="nav-drawer" id="navDrawer" hidden>
+    <div class="nav-backdrop" data-nav-close></div>
+    <aside class="nav-panel" id="navPanel" role="dialog" aria-modal="true" aria-label="사이트 메뉴" tabindex="-1">
+      <div class="nav-head">
+        <span class="nav-title">MENU</span>
+        <button type="button" class="nav-close" id="navCloseBtn" aria-label="메뉴 닫기">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <div class="nav-brand">
+        <img src="assets/logo-shield.png?v=1" alt="" width="240" height="204" aria-hidden="true">
+        <div>
+          <strong>슈퍼맨 공인중개사 사무소</strong>
+          <small>진주 경상국립대 · 가좌동</small>
+        </div>
+      </div>
+      <nav class="nav-list" aria-label="주요 메뉴">
+        <a class="nav-item" href="./">
+          <span class="nav-item-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.4"/><path d="M15.8 15.8 20.4 20.4"/></svg></span>
+          <span class="nav-item-text"><b>매물 검색</b><small>전체 매물 한눈에 보기</small></span>
+          <svg class="ic nav-item-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg>
+        </a>
+        <a class="nav-item is-gold" href="request.html">
+          <span class="nav-item-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></span>
+          <span class="nav-item-text"><b>매물 의뢰 (팝니다 · 삽니다)</b><small>내놓기 · 구하기 접수</small></span>
+          <svg class="ic nav-item-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg>
+        </a>
+        <a class="nav-item is-current" href="admin.html" aria-current="page">
+          <span class="nav-item-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg></span>
+          <span class="nav-item-text"><b>대표님 매물 등록</b><small>대표님 전용</small></span>
+          <svg class="ic nav-item-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg>
+        </a>
+        <a class="nav-item" href="../#jinju-brief">
+          <span class="nav-item-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M7.5 9.5h6M7.5 13h6M7.5 16.5h4M16.5 9.5h.01M16.5 13h.01"/></svg></span>
+          <span class="nav-item-text"><b>오늘의 진주 소식</b><small>매일 아침 진주 브리핑</small></span>
+          <svg class="ic nav-item-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg>
+        </a>
+        <a class="nav-item" href="../">
+          <span class="nav-item-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 11.2 12 3.8l9 7.4"/><path d="M5.4 9.8v9.7h13.2V9.8"/></svg></span>
+          <span class="nav-item-text"><b>공식 홈페이지</b><small>슈퍼맨 공인중개사 사무소</small></span>
+          <svg class="ic nav-item-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg>
+        </a>
+        <a class="nav-item nav-call" href="tel:01035963787">
+          <span class="nav-item-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+          <span class="nav-item-text"><b>전화 상담 010-3596-3787</b><small>바로 연결</small></span>
+          <svg class="ic nav-item-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg>
+        </a>
+      </nav>
+      <p class="nav-foot">슈퍼맨 공인중개사 사무소 · 대표 최상진<br>등록번호 제48170-2026-00034호 · 경남 진주시 가좌길 82 (1층)</p>
+    </aside>
+  </div>
+
   <script src="assets/store.js"></script>
-  <script src="assets/admin.js"></script>
+  <script src="assets/admin.js?v=3"></script>
+  <script src="assets/nav.js?v=1"></script>
 </body>
 </html>

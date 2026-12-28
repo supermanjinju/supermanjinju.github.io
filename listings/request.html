@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>매물 의뢰 (팝니다 · 삽니다) | 슈퍼맨 공인중개사 사무소</title>
+  <meta name="description" content="슈퍼맨 공인중개사 사무소 매물 의뢰 — 진주 경상국립대 인근 원룸·상가·건물·토지를 내놓거나 구할 때 간단히 접수하고 바로 상담받으세요. 경남 진주시 가좌길 82 (1층) · 010-3596-3787">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0B2545">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="manifest" href="../manifest.json?v=2">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/icon-180.png?v=2">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="슈퍼맨부동산">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="assets/common.css?v=3">
+  <link rel="stylesheet" href="assets/listings.css?v=3">
+  <link rel="stylesheet" href="assets/request.css?v=1">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B2545'/%3E%3Crect x='16.64' y='30.08' width='30.72' height='21.12' rx='2.24' fill='%23FFFFFF'/%3E%3Cpath d='M32 12.16 54.4 31.36 48 35.2 32 21.12 16 35.2 9.6 31.36Z' fill='%23C8A24A'/%3E%3Crect x='25.6' y='35.2' width='5.63' height='5.63' rx='0.77' fill='%230B2545'/%3E%3Crect x='32.77' y='35.2' width='5.63' height='5.63' rx='0.77' fill='%230B2545'/%3E%3Crect x='25.6' y='42.37' width='5.63' height='5.63' rx='0.77' fill='%230B2545'/%3E%3Crect x='32.77' y='42.37' width='5.63' height='5.63' rx='0.77' fill='%230B2545'/%3E%3C/svg%3E">
+</head>
+<body data-page="request" class="req-page">
+
+  <header class="site-head">
+    <div class="site-head-inner">
+      <a class="brand" href="../" aria-label="슈퍼맨 공인중개사 홈페이지로">
+        <img class="brand-mark" src="assets/logo-shield.png?v=1" alt="" width="240" height="204" aria-hidden="true">
+        <span class="brand-text">
+          <strong>슈퍼맨 공인중개사</strong>
+          <small>진주 경상국립대 · 가좌동</small>
+        </span>
+      </a>
+      <div class="head-tools">
+        <button type="button" class="head-icon-btn" id="searchToggleBtn" aria-label="매물 검색 열기" aria-expanded="false" aria-controls="searchDrawer">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.4"/><path d="M15.8 15.8 20.4 20.4"/></svg>
+        </button>
+        <button type="button" class="head-icon-btn" id="menuToggleBtn" aria-label="메뉴 열기" aria-expanded="false" aria-controls="navDrawer">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6.5h16M4 12h16M4 17.5h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- 돋보기 클릭 → 검색 드로어 -->
+    <div class="search-drawer" id="searchDrawer" hidden>
+      <form class="sd-form" id="searchDrawerForm" role="search" autocomplete="off">
+        <label class="sr-only" for="sdq">키워드 · 지역 · 매물번호로 매물 검색</label>
+        <div class="sd-box">
+          <svg class="ic sd-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.4"/><path d="M15.8 15.8 20.4 20.4"/></svg>
+          <input id="sdq" name="sdq" type="search" inputmode="search" enterkeyhint="search" placeholder="키워드 · 지역 · 매물번호">
+          <button type="submit" class="sd-submit">검색</button>
+        </div>
+        <div class="sd-chips">
+          <span class="sd-chips-label">빠른 검색</span>
+          <button type="button" class="sd-chip" data-q="가좌동">가좌동</button>
+          <button type="button" class="sd-chip" data-q="원룸">원룸</button>
+          <button type="button" class="sd-chip" data-q="상가">상가</button>
+          <button type="button" class="sd-chip" data-q="SM-2026">매물번호 SM-2026</button>
+        </div>
+      </form>
+    </div>
+  </header>
+
+  <main class="req-main">
+    <!-- 매물 의뢰 히어로 -->
+    <section class="req-hero" aria-labelledby="reqTitle">
+      <div class="wrap">
+        <p class="req-kicker">SUPERMAN REQUEST</p>
+        <h1 id="reqTitle">매물 의뢰</h1>
+        <p class="req-lead">팝니다 · 삽니다 — 아래 기재사항만 입력하시면 담당자가 확인하여 바로 연락드립니다.</p>
+      </div>
+    </section>
+
+    <div class="wrap req-wrap">
+
+      <!-- 1차 시범 버전 안내 -->
+      <p class="preview-note" role="note">
+        <strong>1차 시범 버전</strong>
+        <span>현재는 1차 시범 버전(이 기기 저장)이며, 추후 구글 시트/메일 실시간 알림과 연동됩니다.</span>
+      </p>
+
+      <!-- 큰 2탭 전환: 팝니다 | 삽니다 -->
+      <div class="req-tabs" role="tablist" aria-label="매물 의뢰 종류">
+        <button type="button" class="req-tab is-active" id="tab-sell" role="tab" aria-selected="true" aria-controls="formSell" data-kind="sell">
+          <span class="req-tab-ic" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m5.5 11.5 6.5-6.5 6.5 6.5"/></svg></span>
+          <span class="req-tab-text"><b>팝니다</b><small>내놓기</small></span>
+        </button>
+        <button type="button" class="req-tab" id="tab-buy" role="tab" aria-selected="false" aria-controls="formBuy" data-kind="buy" tabindex="-1">
+          <span class="req-tab-ic" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m5.5 12.5 6.5 6.5 6.5-6.5"/></svg></span>
+          <span class="req-tab-text"><b>삽니다</b><small>구하기</small></span>
+        </button>
+      </div>
+
+      <!-- 접수 완료 카드 -->
+      <section class="req-done" id="doneCard" tabindex="-1" aria-labelledby="doneTitle" hidden>
+        <div class="done-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
+        </div>
+        <p class="done-kicker" id="doneKicker">접수 완료</p>
+        <h2 id="doneTitle">매물 의뢰가 접수되었습니다</h2>
+        <p class="done-sub" id="doneSub">아래 내용으로 이 기기에 저장했습니다. 지금 바로 대표님께 전화·문자로 연결해 보세요.</p>
+        <dl class="done-summary" id="doneSummary"></dl>
+        <div class="done-actions">
+          <a class="done-call" id="doneCall" href="tel:01035963787">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <span>전화 바로 연결(010-3596-3787)</span>
+          </a>
+          <a class="done-sms" id="doneSms" href="sms:01035963787">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5.2h16v11.2H9.4L4.8 19.8v-3.4H4Z"/><path d="M8 9.6h8M8 12.4h5.5"/></svg>
+            <span>문자 보내기 (입력 내용 자동 정리)</span>
+          </a>
+        </div>
+        <button type="button" class="done-again" id="doneAgain">새 의뢰 작성하기</button>
+      </section>
+
+      <!-- 팝니다 (내놓기) -->
+      <form class="req-card" id="formSell" role="tabpanel" aria-labelledby="tab-sell" novalidate autocomplete="off">
+        <div class="req-card-head">
+          <span class="req-tag">팝니다 · 내놓기</span>
+          <h2>내 매물 내놓기</h2>
+          <p>임대·매매 매물의 기본 정보만 적어 주세요. 확인 후 바로 연락드립니다.</p>
+        </div>
+
+        <fieldset class="rf-group" data-group="sellDeal">
+          <legend class="rf-label">구분 <em>*</em></legend>
+          <div class="rf-radios">
+            <label class="pill-radio"><input type="radio" name="sellDeal" value="임대"><span>임대</span></label>
+            <label class="pill-radio"><input type="radio" name="sellDeal" value="매매"><span>매매</span></label>
+          </div>
+          <p class="rf-err" id="err-sellDeal" role="alert" hidden></p>
+        </fieldset>
+
+        <div class="rf-row">
+          <div class="rf">
+            <label class="rf-label" for="sellName">의뢰인명 <em>*</em></label>
+            <input class="rf-in" id="sellName" name="sellName" type="text" maxlength="30" placeholder="성함" required aria-describedby="err-sellName">
+            <p class="rf-err" id="err-sellName" role="alert" hidden></p>
+          </div>
+          <div class="rf">
+            <label class="rf-label" for="sellPhone">연락처 <em>*</em></label>
+            <input class="rf-in" id="sellPhone" name="sellPhone" type="tel" inputmode="tel" maxlength="20" placeholder="010-0000-0000" required aria-describedby="err-sellPhone">
+            <p class="rf-err" id="err-sellPhone" role="alert" hidden></p>
+          </div>
+        </div>
+
+        <div class="rf">
+          <label class="rf-label" for="sellEmail">이메일 <small>선택</small></label>
+          <input class="rf-in" id="sellEmail" name="sellEmail" type="email" inputmode="email" maxlength="60" placeholder="예) name@naver.com" aria-describedby="err-sellEmail">
+          <p class="rf-err" id="err-sellEmail" role="alert" hidden></p>
+        </div>
+
+        <fieldset class="rf-group" data-group="sellType">
+          <legend class="rf-label">매물 종류 <em>*</em></legend>
+          <div class="rf-chips">
+            <label class="pill-check"><input type="radio" name="sellType" value="원룸"><span>원룸</span></label>
+            <label class="pill-check"><input type="radio" name="sellType" value="상가·점포"><span>상가·점포</span></label>
+            <label class="pill-check"><input type="radio" name="sellType" value="건물·다가구"><span>건물·다가구</span></label>
+            <label class="pill-check"><input type="radio" name="sellType" value="토지·공장"><span>토지·공장</span></label>
+          </div>
+          <p class="rf-err" id="err-sellType" role="alert" hidden></p>
+        </fieldset>
+
+        <div class="rf">
+          <label class="rf-label" for="sellPlace">소재지 / 동 <em>*</em></label>
+          <input class="rf-in" id="sellPlace" name="sellPlace" type="text" maxlength="60" placeholder="예) 진주시 가좌동 123-4" required aria-describedby="err-sellPlace">
+          <p class="rf-err" id="err-sellPlace" role="alert" hidden></p>
+        </div>
+
+        <div class="rf-row">
+          <div class="rf">
+            <label class="rf-label" for="sellFloor">층수</label>
+            <input class="rf-in" id="sellFloor" name="sellFloor" type="text" maxlength="30" placeholder="예) 2층 / 남향">
+          </div>
+          <div class="rf">
+            <label class="rf-label" for="sellPremium">권리금 <small>선택</small></label>
+            <input class="rf-in" id="sellPremium" name="sellPremium" type="text" maxlength="30" placeholder="예) 1,000만원">
+          </div>
+        </div>
+
+        <div class="rf-row">
+          <div class="rf">
+            <label class="rf-label" for="sellPriceTop">보증금 / 매매가 <em>*</em></label>
+            <input class="rf-in" id="sellPriceTop" name="sellPriceTop" type="text" maxlength="30" placeholder="예) 300만원" required aria-describedby="err-sellPriceTop">
+            <p class="rf-err" id="err-sellPriceTop" role="alert" hidden></p>
+          </div>
+          <div class="rf">
+            <label class="rf-label" for="sellPriceSub">월세 / 관리비</label>
+            <input class="rf-in" id="sellPriceSub" name="sellPriceSub" type="text" maxlength="30" placeholder="예) 38만원 / 5만원">
+          </div>
+        </div>
+
+        <div class="rf">
+          <label class="rf-label" for="sellMemo">기타 요청사항</label>
+          <textarea class="rf-in" id="sellMemo" name="sellMemo" rows="4" maxlength="600" placeholder="예) 즉시 입주 가능, 풀옵션, 반려동물 조건 등"></textarea>
+        </div>
+
+        <div class="rf rf-consent-wrap">
+          <label class="rf-consent">
+            <input type="checkbox" id="sellConsent" name="sellConsent" aria-describedby="err-sellConsent">
+            <span class="rf-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+            <span class="rf-consent-text">
+              <b>개인정보 수집·이용에 동의합니다. <em>*</em></b>
+              <small>수집 항목: 성함, 연락처, 이메일(선택), 의뢰 매물 정보 · 이용 목적: 매물 의뢰 접수 및 상담 연락 · 보유 기간: 상담 종료 후 3개월</small>
+            </span>
+          </label>
+          <p class="rf-err" id="err-sellConsent" role="alert" hidden></p>
+        </div>
+
+        <div class="rf-actions">
+          <button type="submit" class="rf-submit">의뢰 접수하기</button>
+          <button type="button" class="rf-cancel" data-reset="formSell">취소</button>
+        </div>
+      </form>
+
+      <!-- 삽니다 (구하기) -->
+      <form class="req-card" id="formBuy" role="tabpanel" aria-labelledby="tab-buy" novalidate autocomplete="off" hidden>
+        <div class="req-card-head">
+          <span class="req-tag req-tag-buy">삽니다 · 구하기</span>
+          <h2>원하는 매물 구하기</h2>
+          <p>찾고 계신 원룸·상가·건물·토지 조건을 적어 주세요. 조건에 맞는 매물을 확인 후 바로 연락드립니다.</p>
+        </div>
+
+        <fieldset class="rf-group" data-group="buyDeal">
+          <legend class="rf-label">희망 거래 <em>*</em></legend>
+          <div class="rf-radios">
+            <label class="pill-radio"><input type="radio" name="buyDeal" value="임차"><span>임차</span></label>
+            <label class="pill-radio"><input type="radio" name="buyDeal" value="매매"><span>매매</span></label>
+          </div>
+          <p class="rf-err" id="err-buyDeal" role="alert" hidden></p>
+        </fieldset>
+
+        <div class="rf-row">
+          <div class="rf">
+            <label class="rf-label" for="buyName">의뢰인명 <em>*</em></label>
+            <input class="rf-in" id="buyName" name="buyName" type="text" maxlength="30" placeholder="성함" required aria-describedby="err-buyName">
+            <p class="rf-err" id="err-buyName" role="alert" hidden></p>
+          </div>
+          <div class="rf">
+            <label class="rf-label" for="buyPhone">연락처 <em>*</em></label>
+            <input class="rf-in" id="buyPhone" name="buyPhone" type="tel" inputmode="tel" maxlength="20" placeholder="010-0000-0000" required aria-describedby="err-buyPhone">
+            <p class="rf-err" id="err-buyPhone" role="alert" hidden></p>
+          </div>
+        </div>
+
+        <fieldset class="rf-group" data-group="buyType">
+          <legend class="rf-label">희망 종류 <em>*</em></legend>
+          <div class="rf-chips">
+            <label class="pill-check"><input type="radio" name="buyType" value="원룸"><span>원룸</span></label>
+            <label class="pill-check"><input type="radio" name="buyType" value="상가·점포"><span>상가·점포</span></label>
+            <label class="pill-check"><input type="radio" name="buyType" value="건물·다가구"><span>건물·다가구</span></label>
+            <label class="pill-check"><input type="radio" name="buyType" value="토지·공장"><span>토지·공장</span></label>
+          </div>
+          <p class="rf-err" id="err-buyType" role="alert" hidden></p>
+        </fieldset>
+
+        <div class="rf">
+          <label class="rf-label" for="buyPlace">희망 지역 / 동 <em>*</em></label>
+          <input class="rf-in" id="buyPlace" name="buyPlace" type="text" maxlength="60" placeholder="예) 진주시 가좌동, 경상대 정문 인근" required aria-describedby="err-buyPlace">
+          <p class="rf-err" id="err-buyPlace" role="alert" hidden></p>
+        </div>
+
+        <div class="rf-row">
+          <div class="rf">
+            <label class="rf-label" for="buyBudgetTop">희망 보증금 / 매매가 <em>*</em></label>
+            <input class="rf-in" id="buyBudgetTop" name="buyBudgetTop" type="text" maxlength="30" placeholder="예) 보증금 500만원" required aria-describedby="err-buyBudgetTop">
+            <p class="rf-err" id="err-buyBudgetTop" role="alert" hidden></p>
+          </div>
+          <div class="rf">
+            <label class="rf-label" for="buyBudgetSub">희망 월세 / 관리비</label>
+            <input class="rf-in" id="buyBudgetSub" name="buyBudgetSub" type="text" maxlength="30" placeholder="예) 월 40만원">
+          </div>
+        </div>
+
+        <div class="rf-row">
+          <div class="rf">
+            <label class="rf-label" for="buyArea">희망 면적</label>
+            <input class="rf-in" id="buyArea" name="buyArea" type="text" maxlength="30" placeholder="예) 23㎡ (7평) 이상">
+          </div>
+          <div class="rf">
+            <label class="rf-label" for="buyMoveIn">입주 시기</label>
+            <input class="rf-in" id="buyMoveIn" name="buyMoveIn" type="text" maxlength="30" placeholder="예) 2027년 2월">
+          </div>
+        </div>
+
+        <div class="rf">
+          <label class="rf-label" for="buyMemo">기타 조건</label>
+          <textarea class="rf-in" id="buyMemo" name="buyMemo" rows="4" maxlength="600" placeholder="예) 풀옵션, 주차 가능, 반려동물 가능, 1층 상가 등"></textarea>
+        </div>
+
+        <div class="rf rf-consent-wrap">
+          <label class="rf-consent">
+            <input type="checkbox" id="buyConsent" name="buyConsent" aria-describedby="err-buyConsent">
+            <span class="rf-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+            <span class="rf-consent-text">
+              <b>개인정보 수집·이용에 동의합니다. <em>*</em></b>
+              <small>수집 항목: 성함, 연락처, 희망 매물 조건 · 이용 목적: 매물 의뢰 접수 및 상담 연락 · 보유 기간: 상담 종료 후 3개월</small>
+            </span>
+          </label>
+          <p class="rf-err" id="err-buyConsent" role="alert" hidden></p>
+        </div>
+
+        <div class="rf-actions">
+          <button type="submit" class="rf-submit">의뢰 접수하기</button>
+          <button type="button" class="rf-cancel" data-reset="formBuy">취소</button>
+        </div>
+      </form>
+
+      <!-- 최근 접수 내역 (이 기기) -->
+      <section class="req-recent" aria-labelledby="recentTitle">
+        <div class="recent-head">
+          <h2 id="recentTitle">최근 접수 내역 <small>(이 기기)</small></h2>
+          <span class="recent-count" id="recentCount">0건</span>
+        </div>
+        <div class="recent-list" id="recentList"></div>
+        <p class="recent-note">이 기기 브라우저에만 저장된 내역입니다. 접수 후 전화·문자로도 꼭 확인해 주세요.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap foot-inner">
+      <div class="foot-top">
+        <a class="brand" href="../" aria-label="슈퍼맨 공인중개사 홈페이지로">
+          <img class="brand-mark" src="assets/logo-shield.png?v=1" alt="" width="240" height="204" aria-hidden="true">
+          <span class="brand-text">
+            <strong>슈퍼맨 공인중개사 사무소</strong>
+            <small>진주 경상국립대 원룸 · 상가 · 토지</small>
+          </span>
+        </a>
+        <nav class="foot-links" aria-label="푸터 바로가기">
+          <a href="../">홈</a>
+          <a href="../#jinju-brief">오늘의 소식</a>
+          <a href="request.html" aria-current="page">매물 의뢰</a>
+          <a href="admin.html">매물 등록</a>
+          <a href="../#location">오시는 길</a>
+        </nav>
+      </div>
+
+      <!-- 공식 채널 (홈페이지 푸터와 동일한 링크 · 원형 아이콘 버튼) -->
+      <div class="foot-channels" role="group" aria-label="공식 채널">
+        <span class="foot-channels-label">공식 채널</span>
+        <div class="foot-channel-list">
+          <a class="foot-channel" href="https://blog.naver.com/tooga79" target="_blank" rel="noopener noreferrer" aria-label="공식 네이버 블로그 blog.naver.com/tooga79 (새 창에서 열림)">
+            <span class="foot-channel-icon">
+              <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#03C75A"/><path fill="#FFFFFF" d="M14.6 14h6.1l6.7 10.3V14h6v20h-6.1l-6.7-10.3V34h-6z"/></svg>
+            </span>
+            <span class="foot-channel-name">블로그</span>
+          </a>
+          <a class="foot-channel" href="https://www.instagram.com/jinju_estate/" target="_blank" rel="noopener noreferrer" aria-label="공식 인스타그램 @jinju_estate (새 창에서 열림)">
+            <span class="foot-channel-icon">
+              <svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="foot-ig-grad" x1="4" y1="44" x2="44" y2="4" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FEDA75"/><stop offset=".25" stop-color="#FA7E1E"/><stop offset=".5" stop-color="#D62976"/><stop offset=".75" stop-color="#962FBF"/><stop offset="1" stop-color="#4F5BD5"/></linearGradient></defs><circle cx="24" cy="24" r="24" fill="url(#foot-ig-grad)"/><rect x="12.4" y="12.4" width="23.2" height="23.2" rx="7" fill="none" stroke="#FFFFFF" stroke-width="2.6"/><circle cx="24" cy="24" r="5.4" fill="none" stroke="#FFFFFF" stroke-width="2.6"/><circle cx="31.4" cy="16.6" r="1.7" fill="#FFFFFF"/></svg>
+            </span>
+            <span class="foot-channel-name">인스타</span>
+          </a>
+          <a class="foot-channel" href="https://www.youtube.com/@supermanjinju" target="_blank" rel="noopener noreferrer" aria-label="공식 유튜브 @supermanjinju (새 창에서 열림)">
+            <span class="foot-channel-icon">
+              <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#FF0000"/><path fill="#FFFFFF" d="M19.6 14.8v18.4L34.4 24z"/></svg>
+            </span>
+            <span class="foot-channel-name">유튜브</span>
+          </a>
+          <!-- KAKAO_OPENCHAT_URL: 오픈채팅 주소가 생기면 아래 스크립트의 KAKAO_OPENCHAT_URL에 주소를 넣기만 하면 옆 버튼이 바로 활성화됩니다. -->
+          <button type="button" class="foot-channel foot-channel-kakao is-soon" id="kakao-channel-btn" aria-disabled="true" aria-label="카카오톡 오픈채팅 (준비 중)">
+            <span class="foot-channel-icon">
+              <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#FEE500"/><path fill="#3C1E1E" d="M24 11.4c-7.4 0-13.4 4.8-13.4 10.7 0 3.5 2.2 6.6 5.5 8.5l-1.4 4.3c-.2.6.4 1 1 .7l5.2-3.3c1 .2 2 .3 3.1.3 7.4 0 13.4-4.8 13.4-10.7S31.4 11.4 24 11.4z"/></svg>
+            </span>
+            <span class="foot-channel-name">카톡<span class="foot-channel-soon">(준비 중)</span></span>
+          </button>
+          <button type="button" class="foot-channel foot-channel-install" id="install-app-mini-btn" aria-label="폰 홈 화면에 추가">
+            <span class="foot-channel-icon">
+              <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#12335f" stroke="#C8A24A" stroke-width="2"/><rect x="16.6" y="11.6" width="14.8" height="24.8" rx="3.4" fill="none" stroke="#E4CA8C" stroke-width="2.2"/><path d="M21 32.8h6" stroke="#E4CA8C" stroke-width="2.2" stroke-linecap="round"/><path d="M24 16.2v8.2M20.4 19.8 24 16.2l3.6 3.6" fill="none" stroke="#FFD23F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <span class="foot-channel-name">홈 추가</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 폰 홈 화면에 추가 (홈페이지 푸터와 동일) -->
+      <div class="foot-install" aria-label="홈 화면에 추가">
+        <div class="foot-install-copy">
+          <p class="foot-install-title">폰 홈 화면에 바로가기</p>
+          <p class="foot-install-desc">홈 화면에 추가하면 앱처럼 아이콘 한 번으로 슈퍼맨부동산 홈페이지가 열립니다.</p>
+        </div>
+        <button type="button" class="foot-install-btn" id="install-app-btn">
+          <span class="foot-install-emoji" aria-hidden="true">📱</span>
+          <span id="install-app-btn-label">홈 화면에 추가</span>
+        </button>
+      </div>
+
+      <p class="foot-legal">슈퍼맨 공인중개사 사무소 · 대표 최상진 · 등록번호 제48170-2026-00034호 · 경남 진주시 가좌길 82 (1층) · 010-3596-3787</p>
+      <p class="foot-note">현재는 1차 시범 버전(이 기기 저장)이며, 디자인 확정 후 구글 시트 DB로 모든 고객 폰에 실시간 연동됩니다.</p>
+    </div>
+  </footer>
+
+  <!-- 홈 화면에 추가 안내 (설치 팝업을 지원하지 않는 브라우저용 · 버튼을 누르면 열림) -->
+  <div class="install-guide" id="install-guide" role="dialog" aria-modal="true" aria-labelledby="install-guide-title" hidden>
+    <div class="install-guide-card">
+      <p class="install-guide-kicker">📱 홈 화면 바로가기</p>
+      <h2 class="install-guide-title" id="install-guide-title">이 브라우저에서는 이렇게 추가해요</h2>
+      <ol class="install-guide-list">
+        <li><strong>안드로이드 크롬·삼성 인터넷</strong><span>오른쪽 위 <b class="guide-key">⋮</b> 또는 아래 <b class="guide-key">≡</b> 메뉴 → <b>홈 화면에 추가</b></span></li>
+        <li><strong>카카오톡에서 열었다면</strong><span>오른쪽 아래 <b class="guide-key">⋮</b> → <b>다른 브라우저로 열기</b> 후 다시 추가</span></li>
+        <li><strong>아이폰 사파리</strong><span>공유 버튼 <b class="guide-key">□↑</b> → <b>홈 화면에 추가</b></span></li>
+      </ol>
+      <button type="button" class="install-guide-close" id="install-guide-close">확인했어요</button>
+    </div>
+  </div>
+
+  <!-- 카카오톡 오픈채팅 준비 중 안내 토스트 -->
+  <div class="foot-toast" id="foot-toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- 삼선(≡) 클릭 → 우측 슬라이드 메뉴 드로어 -->
+  <div class="nav-drawer" id="navDrawer" hidden>
+    <div class="nav-backdrop" data-nav-close></div>
+    <aside class="nav-panel" id="navPanel" role="dialog" aria-modal="true" aria-label="사이트 메뉴" tabindex="-1">
+      <div class="nav-head">
+        <span class="nav-title">MENU</span>
+        <button type="button" class="nav-close" id="navCloseBtn" aria-label="메뉴 닫기">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <div class="nav-brand">
+        <img src="assets/logo-shield.png?v=1" alt="" width="240" height="204" aria-hidden="true">
+        <div>
+          <strong>슈퍼맨 공인중개사 사무소</strong>
+          <small>진주 경상국립대 · 가좌동</small>
+        </div>
+      </div>
+      <nav class="nav-list" aria-label="주요 메뉴">
+        <a class="nav-item" href="./">
+          <span class="nav-item-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.4"/><path d="M15.8 15.8 20.4 20.4"/></svg></span>
+          <span class="nav-item-text"><b>매물 검색</b><small>전체 매물 한눈에 보기</small></span>
+          <svg class="ic nav-item-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg>
+        </a>
+        <a class="nav-item is-gold is-current" href="request.html" aria-current="page">
+          <span class="nav-item-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></span>
+          <span class="nav-item-text"><b>매물 의뢰 (팝니다 · 삽니다)</b><small>내놓기 · 구하기 접수</small></span>
+          <svg class="ic nav-item-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg>
+        </a>
+        <a class="nav-item" href="admin.html">
+          <span class="nav-item-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg></span>
+          <span class="nav-item-text"><b>대표님 매물 등록</b><small>대표님 전용</small></span>
+          <svg class="ic nav-item-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg>
+        </a>
+        <a class="nav-item" href="../#jinju-brief">
+          <span class="nav-item-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M7.5 9.5h6M7.5 13h6M7.5 16.5h4M16.5 9.5h.01M16.5 13h.01"/></svg></span>
+          <span class="nav-item-text"><b>오늘의 진주 소식</b><small>매일 아침 진주 브리핑</small></span>
+          <svg class="ic nav-item-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg>
+        </a>
+        <a class="nav-item" href="../">
+          <span class="nav-item-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 11.2 12 3.8l9 7.4"/><path d="M5.4 9.8v9.7h13.2V9.8"/></svg></span>
+          <span class="nav-item-text"><b>공식 홈페이지</b><small>슈퍼맨 공인중개사 사무소</small></span>
+          <svg class="ic nav-item-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg>
+        </a>
+        <a class="nav-item nav-call" href="tel:01035963787">
+          <span class="nav-item-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+          <span class="nav-item-text"><b>전화 상담 010-3596-3787</b><small>바로 연결</small></span>
+          <svg class="ic nav-item-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg>
+        </a>
+      </nav>
+      <p class="nav-foot">슈퍼맨 공인중개사 사무소 · 대표 최상진<br>등록번호 제48170-2026-00034호 · 경남 진주시 가좌길 82 (1층)</p>
+    </aside>
+  </div>
+
+  <script src="assets/store.js"></script>
+  <script src="assets/request.js?v=1"></script>
+  <script src="assets/nav.js?v=1"></script>
+  <script>
+    // 홈 화면에 추가(PWA): 설치 팝업이 있으면 팝업 실행, 없으면 3줄 안내 창을 엽니다. (메인 홈페이지와 동일)
+    (function () {
+      var btn = document.getElementById('install-app-btn');
+      var label = document.getElementById('install-app-btn-label');
+      var guide = document.getElementById('install-guide');
+      var closeBtn = document.getElementById('install-guide-close');
+      var miniBtn = document.getElementById('install-app-mini-btn');
+      if (!btn || !label) return;
+
+      var deferredPrompt = null;
+
+      function isStandalone() {
+        return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
+          window.navigator.standalone === true;
+      }
+
+      function markInstalled() {
+        btn.classList.add('is-installed');
+        btn.disabled = true;
+        label.textContent = '홈 화면에 추가됨';
+        if (miniBtn) {
+          miniBtn.classList.add('is-installed');
+          miniBtn.disabled = true;
+          var miniLabel = miniBtn.querySelector('.foot-channel-name');
+          if (miniLabel) miniLabel.textContent = '설치됨';
+        }
+      }
+
+      function openGuide() {
+        if (!guide) return;
+        guide.hidden = false;
+        document.documentElement.classList.add('install-guide-open');
+        if (closeBtn) closeBtn.focus();
+      }
+
+      function closeGuide() {
+        if (!guide || guide.hidden) return;
+        guide.hidden = true;
+        document.documentElement.classList.remove('install-guide-open');
+        btn.focus();
+      }
+
+      // 크롬·엣지·삼성 인터넷이 설치 팝업을 쓸 수 있을 때 알려 주는 이벤트
+      window.addEventListener('beforeinstallprompt', function (event) {
+        event.preventDefault();
+        deferredPrompt = event;
+      });
+
+      // 이미 홈 화면에서 앱처럼 열고 있거나, 방금 설치를 마친 경우
+      window.addEventListener('appinstalled', function () {
+        deferredPrompt = null;
+        markInstalled();
+      });
+      if (isStandalone()) markInstalled();
+
+      function handleInstallClick() {
+        if (isStandalone() || btn.disabled) return;
+
+        if (deferredPrompt) {
+          var promptEvent = deferredPrompt;
+          deferredPrompt = null;
+          promptEvent.prompt();
+          if (promptEvent.userChoice && promptEvent.userChoice.then) {
+            promptEvent.userChoice.then(function (choice) {
+              if (choice && choice.outcome === 'accepted') markInstalled();
+            }).catch(function () {});
+          }
+          return;
+        }
+
+        // 설치 팝업을 지원하지 않는 브라우저(삼성 인터넷 수동 메뉴, iOS 사파리, 카카오톡 인앱 등)
+        openGuide();
+      }
+
+      btn.addEventListener('click', handleInstallClick);
+      if (miniBtn) miniBtn.addEventListener('click', handleInstallClick);
+
+      if (closeBtn) closeBtn.addEventListener('click', closeGuide);
+      if (guide) {
+        guide.addEventListener('click', function (event) {
+          if (event.target === guide) closeGuide();
+        });
+      }
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && guide && !guide.hidden) closeGuide();
+      });
+    })();
+
+    // 서비스워커 등록 (홈 화면 추가 조건 충족 · 메인 홈페이지와 같은 루트 서비스워커)
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('../sw.js').catch(function () {});
+      });
+    }
+  </script>
+  <script>
+    // 공식 채널 · 카카오톡 오픈채팅 (준비 중 → 주소만 넣으면 바로 활성화)
+    (function () {
+      /* KAKAO_OPENCHAT_URL: 오픈채팅 주소가 생기면 아래 값에 넣으세요. 예) 'https://open.kakao.com/o/xxxxxxx' */
+      var KAKAO_OPENCHAT_URL = '';
+      var btn = document.getElementById('kakao-channel-btn');
+      var toast = document.getElementById('foot-toast');
+      if (!btn) return;
+
+      var timer = null;
+      function showToast(msg) {
+        if (!toast) return;
+        toast.textContent = msg;
+        toast.hidden = false;
+        if (timer) clearTimeout(timer);
+        timer = setTimeout(function () { toast.hidden = true; }, 3600);
+      }
+
+      var label = btn.querySelector('.foot-channel-name');
+      var soon = btn.querySelector('.foot-channel-soon');
+
+      if (KAKAO_OPENCHAT_URL) {
+        btn.classList.remove('is-soon');
+        btn.removeAttribute('aria-disabled');
+        if (soon) soon.remove();
+        btn.setAttribute('aria-label', '카카오톡 오픈채팅 (새 창에서 열림)');
+        btn.addEventListener('click', function () {
+          window.open(KAKAO_OPENCHAT_URL, '_blank', 'noopener,noreferrer');
+        });
+        return;
+      }
+
+      btn.addEventListener('click', function () {
+        showToast('카카오톡 오픈채팅은 곧 열립니다. 급한 문의는 전화(010-3596-3787)로 연락해 주세요.');
+      });
+    })();
+  </script>
+</body>
+</html>
