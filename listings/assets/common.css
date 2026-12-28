@@ -130,18 +130,13 @@ a {
 
 .brand-mark {
   flex: none;
-  width: 38px;
+  width: auto;
   height: 38px;
-  border-radius: 11px;
-  background: linear-gradient(145deg, #e0bd63 0%, var(--gold) 100%);
-  color: var(--navy-900);
-  display: grid;
-  place-items: center;
-  font-weight: 900;
-  font-size: 21px;
-  font-family: "Arial Black", var(--font-sans);
-  line-height: 1;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.22);
+  display: block;
+  object-fit: contain;
+  background: transparent;
+  border-radius: 0;
+  box-shadow: none;
 }
 
 .brand-text {
@@ -268,6 +263,10 @@ a {
   gap: 10px 16px;
 }
 
+.site-foot .brand-mark {
+  height: 40px;
+}
+
 .foot-links {
   display: flex;
   flex-wrap: wrap;
@@ -312,9 +311,8 @@ a {
     font-size: 14.5px;
   }
   .brand-mark {
-    width: 36px;
+    width: auto;
     height: 36px;
-    font-size: 19px;
   }
   .btn-ghost,
   .btn-gold {
