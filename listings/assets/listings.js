@@ -1,4 +1,7 @@
-/* 슈퍼맨 매물판 · 손님용 화면 동작 */
+/* 슈퍼맨 매물판 · 손님용 화면 동작
+   🔒 비공개 관리 5필드(ownerName·ownerPhone·unitNo·addressDetail·ownerMemo)는
+   이 화면에서 절대 참조하지 않는다. 공개 API(action=list)와 공개 캐시(superman_listings_v1)에도
+   내려오지 않으며, sanitize()가 공개 15필드만 남긴다. */
 (function () {
   'use strict';
 

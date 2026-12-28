@@ -3,7 +3,7 @@
   'use strict';
 
   var S = window.SupermanStore;
-  var state = { category: 'room', status: 'new', photo: null, editingId: null };
+  var state = { category: 'room', status: 'new', photo: null, editingId: null, privateMap: {} };
   var els = {};
   var toastTimer = null;
 
@@ -30,6 +30,13 @@
       fArea: $('fArea'),
       fFloor: $('fFloor'),
       fDesc: $('fDesc'),
+      fOwnerName: $('fOwnerName'),
+      fOwnerPhone: $('fOwnerPhone'),
+      fUnitNo: $('fUnitNo'),
+      fAddressDetail: $('fAddressDetail'),
+      fOwnerMemo: $('fOwnerMemo'),
+      privateSyncBtn: $('privateSyncBtn'),
+      privateSyncStatus: $('privateSyncStatus'),
       submitBtn: $('submitBtn'),
       cancelWrap: $('cancelWrap'),
       cancelEditBtn: $('cancelEditBtn'),
@@ -43,6 +50,9 @@
       adminKeyInput: $('adminKeyInput'),
       adminKeySave: $('adminKeySave')
     };
+
+    // 🔒 비공개 관리 정보: 공개 캐시(superman_listings_v1)와 분리된 키에서 읽는다.
+    state.privateMap = (S.loadAdminPrivate && S.loadAdminPrivate()) || {};
 
     initDbUi();
 
@@ -130,6 +140,8 @@
         showToast(quotaText(err));
         return;
       }
+      state.privateMap = {};
+      S.saveAdminPrivate(state.privateMap);
       resetForm();
       refreshAdmin();
       showToast('예시 6건으로 초기화했어요.');
@@ -138,6 +150,10 @@
     // 다른 탭에서 바뀐 내용 반영
     window.addEventListener('storage', function (e) {
       if (e.key === S.KEY) refreshAdmin();
+      if (e.key === S.PRIVATE_KEY) {
+        state.privateMap = S.loadAdminPrivate();
+        renderList();
+      }
     });
     window.addEventListener('pageshow', function (e) {
       if (e.persisted) refreshAdmin();
@@ -166,14 +182,85 @@
         if (!k) { showToast('관리자 키를 입력해 주세요.'); return; }
         S.setAdminKey(k);
         showToast('관리자 키를 이 기기에 저장했어요.');
+        // 키가 맞으면 주인 연락처·층·호실·비밀 메모까지 바로 불러온다(틀리면 오류 안내).
+        refreshPrivate(true);
       });
     }
+    if (els.privateSyncBtn) {
+      els.privateSyncBtn.addEventListener('click', function () {
+        if (!S.getAdminKey()) {
+          showToast('관리자 키를 먼저 입력하고 저장해 주세요.');
+          if (els.adminKeyInput) { try { els.adminKeyInput.focus(); } catch (e) { /* ignore */ } }
+          return;
+        }
+        refreshPrivate(true);
+      });
+    }
+    updatePrivateStatus('관리자 키가 맞으면 주인 연락처·층·호실·비밀 메모까지 불러와요.');
     var hint = $('photoHint');
     if (hint) hint.textContent = '올린 사진은 폰에서 자동으로 줄여 압축되어 구글 시트에 저장됩니다.';
     var foot = $('adminFoot');
     if (foot) foot.innerHTML = '등록 즉시 홈페이지 매물판에 반영 · 구글 시트 DB 연결됨 <small>모든 고객 폰에 실시간 연동됩니다.</small>';
     var footNote = $('footNote');
     if (footNote) footNote.textContent = '구글 시트 DB 연결됨 · 등록한 매물은 모든 고객에게 실시간으로 보입니다.';
+  }
+
+  /* 🔒 비공개 관리 5필드(주인 성함·연락처·층·호실·상세·비밀 메모) — DB 모드에서는 admin_list 로만 불러온다.
+     공개 목록(action=list)·공개 캐시(superman_listings_v1)에는 절대 넣지 않는다. */
+  function updatePrivateStatus(text) {
+    if (els.privateSyncStatus) els.privateSyncStatus.textContent = text;
+  }
+
+  function countPrivateEntries() {
+    return Object.keys(state.privateMap).filter(function (id) { return S.hasPrivateInfo(state.privateMap[id]); }).length;
+  }
+
+  function refreshPrivate(announce) {
+    if (!(S.dbEnabled && S.dbEnabled())) return Promise.resolve();
+    var key = S.getAdminKey();
+    if (!key) {
+      updatePrivateStatus('관리자 키가 맞으면 주인 연락처·층·호실·비밀 메모까지 불러와요.');
+      return Promise.resolve();
+    }
+    updatePrivateStatus('🔒 비공개 목록 불러오는 중…');
+    if (els.privateSyncBtn) els.privateSyncBtn.disabled = true;
+    return S.dbFetchAdminListings(key).then(function (arr) {
+      var priv = {};
+      arr.forEach(function (it) {
+        if (!it) return;
+        var id = String(it.id || '').trim();
+        if (id) priv[id] = S.sanitizePrivate(it);
+      });
+      state.privateMap = priv;
+      S.saveAdminPrivate(priv);
+      renderList();
+      updatePrivateStatus('🔒 비공개 목록 ' + countPrivateEntries() + '건 불러옴 · 주인 연락처·층·호실·비밀 메모 표시 중');
+      if (announce) showToast('🔒 비공개 관리 정보를 ' + countPrivateEntries() + '건 불러왔어요.');
+    }).catch(function (err) {
+      updatePrivateStatus('🔒 비공개 목록을 불러오지 못했어요: ' + S.dbErrorText(err));
+      if (announce) showToast(S.esc(S.dbErrorText(err)));
+    }).then(function () {
+      if (els.privateSyncBtn) els.privateSyncBtn.disabled = false;
+    });
+  }
+
+  function collectPrivate() {
+    return S.sanitizePrivate({
+      ownerName: els.fOwnerName ? els.fOwnerName.value : '',
+      ownerPhone: els.fOwnerPhone ? els.fOwnerPhone.value : '',
+      unitNo: els.fUnitNo ? els.fUnitNo.value : '',
+      addressDetail: els.fAddressDetail ? els.fAddressDetail.value : '',
+      ownerMemo: els.fOwnerMemo ? els.fOwnerMemo.value : ''
+    });
+  }
+
+  /* tel: · sms: 링크에는 숫자만 남긴다(앞의 + 허용) */
+  function phoneHref(p) {
+    var s = String(p == null ? '' : p).trim();
+    if (!s) return '';
+    var plus = s.charAt(0) === '+' ? '+' : '';
+    var d = s.replace(/[^0-9]/g, '');
+    return d.length >= 7 ? plus + d : '';
   }
 
   function scrollToForm() {
@@ -294,8 +381,11 @@
       photo: state.photo,
       updatedAt: now
     };
+    // 🔒 비공개 관리 5필드 — 공개 payload(listing)에는 섞지 않고 따로 전달·보관한다.
+    var privPayload = collectPrivate();
 
     var savedId = '';
+    var savedPriv = {};
     var editing = !!state.editingId;
     var prevItem = null;
     if (editing) {
@@ -321,19 +411,24 @@
         return;
       }
       var dbItem = editing
-        ? Object.assign({}, prevItem, payload, { id: prevItem.id })
-        : Object.assign({ id: S.nextId(data), sample: false, createdAt: now }, payload);
+        ? Object.assign({}, prevItem, payload, privPayload, { id: prevItem.id })
+        : Object.assign({ id: S.nextId(data), sample: false, createdAt: now }, payload, privPayload);
       els.submitBtn.disabled = true;
-      S.dbSaveListing(dbItem, key).then(function (saved) {
+      S.dbSaveListing(dbItem, key).then(function (res) {
+        var saved = res && res.listing ? res.listing : res;
         var list = S.load();
         var at = -1;
         for (var k = 0; k < list.length; k++) { if (list[k].id === saved.id) { at = k; break; } }
-        if (at === -1) list.push(saved); else list[at] = saved;
+        // 공개 캐시에는 공개 필드만 저장(sanitize) — 비공개 5필드는 별도 키에만 넣는다.
+        var pubSaved = S.sanitize(saved);
+        if (at === -1) list.push(pubSaved); else list[at] = pubSaved;
         try { S.save(list); } catch (e) { /* 캐시 저장 실패해도 시트에는 저장됨 */ }
+        state.privateMap[pubSaved.id] = S.sanitizePrivate((res && res.private) || privPayload);
+        S.saveAdminPrivate(state.privateMap);
         resetForm();
         refreshAdmin();
-        showToast(S.esc(saved.id) + (editing ? ' 매물 수정 내용을 구글 시트에 저장했어요.' : ' 매물을 구글 시트에 등록했어요!') +
-          ' <a href="index.html?open=' + encodeURIComponent(saved.id) + '">매물판에서 보기 →</a>', true);
+        showToast(S.esc(pubSaved.id) + (editing ? ' 매물 수정 내용을 구글 시트에 저장했어요.' : ' 매물을 구글 시트에 등록했어요!') +
+          ' <a href="index.html?open=' + encodeURIComponent(pubSaved.id) + '">매물판에서 보기 →</a>', true);
         scrollToList();
       }).catch(function (err) {
         showToast(S.esc(S.dbErrorText(err)));
@@ -345,7 +440,7 @@
 
     if (editing) {
       var merged = Object.assign({}, prevItem, payload);
-      data[idx] = merged;
+      data[idx] = S.sanitize(merged);
       try {
         S.save(data);
       } catch (err) {
@@ -354,6 +449,9 @@
         return;
       }
       savedId = merged.id;
+      savedPriv = privPayload;
+      state.privateMap[savedId] = S.sanitizePrivate(savedPriv);
+      S.saveAdminPrivate(state.privateMap);
       resetForm();
       refreshAdmin();
       showToast('수정 내용을 저장했어요. 매물판에 바로 반영됩니다. <a href="index.html?open=' + encodeURIComponent(savedId) + '">매물판에서 보기 →</a>', true);
@@ -365,7 +463,7 @@
         sample: false,
         createdAt: now
       }, payload);
-      data.push(item);
+      data.push(S.sanitize(item));
       try {
         S.save(data);
       } catch (err) {
@@ -373,6 +471,9 @@
         return;
       }
       savedId = id;
+      savedPriv = privPayload;
+      state.privateMap[savedId] = S.sanitizePrivate(savedPriv);
+      S.saveAdminPrivate(state.privateMap);
       resetForm();
       refreshAdmin();
       showToast(S.esc(id) + ' 매물을 등록했어요! <a href="index.html?open=' + encodeURIComponent(savedId) + '">매물판에서 보기 →</a>', true);
@@ -433,6 +534,14 @@
     els.fFloor.value = item.floorDir;
     els.fDesc.value = item.desc;
 
+    // 🔒 비공개 관리 정보는 공개 캐시가 아닌 별도 키(state.privateMap)에서 폼에 채운다.
+    var p = state.privateMap[item.id] || S.sanitizePrivate(null);
+    els.fOwnerName.value = p.ownerName;
+    els.fOwnerPhone.value = p.ownerPhone;
+    els.fUnitNo.value = p.unitNo;
+    els.fAddressDetail.value = p.addressDetail;
+    els.fOwnerMemo.value = p.ownerMemo;
+
     syncPicks(els.catChips, 'data-cat', state.category);
     syncPicks(els.statusChips, 'data-status', state.status);
     renderPhoto();
@@ -455,11 +564,17 @@
     var next = item.status === 'done' ? 'new' : 'done';
 
     if (S.dbEnabled && S.dbEnabled()) {
+      // item 은 공개 캐시이므로 비공개 5필드는 보내지 않는다(서버가 기존 값 유지).
       var copy = Object.assign({}, item, { status: next, updatedAt: new Date().toISOString() });
-      S.dbSaveListing(copy).then(function (saved) {
+      S.dbSaveListing(copy).then(function (res) {
+        var saved = res && res.listing ? res.listing : res;
         var list = S.load();
-        for (var k = 0; k < list.length; k++) { if (list[k].id === id) { list[k] = saved; break; } }
+        for (var k = 0; k < list.length; k++) { if (list[k].id === id) { list[k] = S.sanitize(saved); break; } }
         try { S.save(list); } catch (e) { /* ignore */ }
+        if (res && res.private) {
+          state.privateMap[id] = S.sanitizePrivate(res.private);
+          S.saveAdminPrivate(state.privateMap);
+        }
         if (state.editingId === id) {
           state.status = next;
           syncPicks(els.statusChips, 'data-status', state.status);
@@ -503,6 +618,8 @@
       S.dbDeleteListing(id).then(function () {
         var list = S.load().filter(function (l) { return l.id !== id; });
         try { S.save(list); } catch (e) { /* ignore */ }
+        delete state.privateMap[id];
+        S.saveAdminPrivate(state.privateMap);
         if (state.editingId === id) resetForm();
         refreshAdmin();
         showToast('매물을 삭제했어요.');
@@ -519,6 +636,8 @@
       showToast(quotaText(err));
       return;
     }
+    delete state.privateMap[id];
+    S.saveAdminPrivate(state.privateMap);
     if (state.editingId === id) resetForm();
     refreshAdmin();
     showToast('매물을 삭제했어요.');
@@ -534,7 +653,33 @@
         renderList();
         if (!state.editingId) els.fId.value = S.nextId(S.load());
       }).catch(function () { /* ignore */ });
+      // 🔒 관리자 키가 이 기기에 있으면 비공개 목록(admin_list)도 자동으로 불러 다시 그린다.
+      if (S.getAdminKey()) refreshPrivate(false);
     }
+  }
+
+  /* 🔒 관리자 목록 카드의 비공개 요약 블록 — 비공개 정보가 있을 때만 그린다. */
+  function privCardHTML(id) {
+    var p = state.privateMap[id];
+    if (!p || !S.hasPrivateInfo(p)) return '';
+    var rows = [];
+    if (p.unitNo) rows.push('<li class="pv-row pv-row-unit"><span class="pv-k">층·호실</span><strong class="pv-unitno">' + S.esc(p.unitNo) + '</strong></li>');
+    if (p.ownerName) rows.push('<li class="pv-row"><span class="pv-k">주인</span><span class="pv-v">' + S.esc(p.ownerName) + '</span></li>');
+    if (p.ownerPhone) rows.push('<li class="pv-row"><span class="pv-k">주인 연락처</span><span class="pv-v">' + S.esc(p.ownerPhone) + '</span></li>');
+    if (p.addressDetail) rows.push('<li class="pv-row"><span class="pv-k">상세·비번</span><span class="pv-v">' + S.esc(p.addressDetail) + '</span></li>');
+    if (p.ownerMemo) rows.push('<li class="pv-row"><span class="pv-k">메모</span><span class="pv-v pv-memo">' + S.esc(p.ownerMemo) + '</span></li>');
+    var tel = phoneHref(p.ownerPhone);
+    var links = tel ? (
+      '<div class="pv-links">' +
+        '<a class="pv-link pv-tel" href="tel:' + tel + '" aria-label="' + S.esc((p.ownerName || '주인') + ' 전화 걸기') + '">' + S.icon('phone') + '<span>주인 전화</span></a>' +
+        '<a class="pv-link pv-sms" href="sms:' + tel + '" aria-label="' + S.esc((p.ownerName || '주인') + '에게 문자 보내기') + '">' + S.icon('sms') + '<span>주인 문자</span></a>' +
+      '</div>') : '';
+    return '' +
+      '<div class="a-priv">' +
+        '<div class="a-priv-head"><span class="a-lock">🔒 비공개</span><span class="a-lock-sub">손님 화면 비노출</span></div>' +
+        '<ul class="pv-list">' + rows.join('') + '</ul>' +
+        links +
+      '</div>';
   }
 
   function itemHTML(l) {
@@ -545,6 +690,8 @@
     var meta = [c.label, l.region, l.id].filter(Boolean).map(S.esc).join(' · ');
     var price = [l.priceTop, l.priceSub].filter(Boolean).map(S.esc).join(' · ') || '가격 문의';
     var isDone = l.status === 'done';
+    var priv = state.privateMap[l.id];
+    var unitNo = priv && priv.unitNo ? priv.unitNo : '';
 
     return '' +
       '<article class="a-item' + (state.editingId === l.id ? ' is-editing' : '') + '" data-id="' + S.esc(l.id) + '">' +
@@ -555,11 +702,13 @@
           '<div class="a-badges">' +
             '<span class="badge ' + st.cls + '">' + st.label + '</span>' +
             (l.sample ? '<span class="badge bd-sample">[예시]</span>' : '') +
+            (unitNo ? '<span class="badge bd-unit">📍 ' + S.esc(unitNo) + '</span>' : '') +
           '</div>' +
           '<h3 class="a-title">' + title + '</h3>' +
           '<p class="a-meta">' + meta + '</p>' +
           '<p class="a-price">' + price + '</p>' +
         '</div>' +
+        privCardHTML(l.id) +
         '<div class="a-actions">' +
           '<button type="button" data-act="edit">수정</button>' +
           '<button type="button" data-act="toggle-done" class="' + (isDone ? 'act-unhide' : '') + '">' + (isDone ? '거래중으로 되돌리기' : '거래완료 표시') + '</button>' +

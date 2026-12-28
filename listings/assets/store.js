@@ -1,10 +1,16 @@
 /* 슈퍼맨 매물판 · 데이터 저장소 (localStorage 키: superman_listings_v1)
    - 1차 시범 버전: 이 기기(같은 브라우저)에만 저장됩니다.
-   - 확정 후 구글 시트 DB로 교체할 때 이 파일의 load/save만 바꾸면 됩니다. */
+   - 확정 후 구글 시트 DB로 교체할 때 이 파일의 load/save만 바꾸면 됩니다.
+   - 🔒 비공개 관리 정보(ownerName·ownerPhone·unitNo·addressDetail·ownerMemo)는
+     공개 캐시(superman_listings_v1)에 절대 넣지 않고, 별도 키(superman_admin_private_v1)에만
+     보관합니다. 공개 API(action=list) 응답에도 이 5필드는 내려오지 않습니다. */
 (function (global) {
   'use strict';
 
   var KEY = 'superman_listings_v1';
+  var PRIVATE_KEY = 'superman_admin_private_v1';
+  /* 🔒 대표님 전용 비공개 관리 필드 5개 — 손님 화면·공개 캐시에서는 사용하지 않는다. */
+  var PRIVATE_FIELDS = ['ownerName', 'ownerPhone', 'unitNo', 'addressDetail', 'ownerMemo'];
 
   var CATS = {
     room: {
@@ -126,6 +132,7 @@
     ];
   }
 
+  /* 공개 매물 1건 정리 — 공개 필드만 남기고 비공개 5필드가 섞여 들어와도 버린다. */
   function sanitize(l) {
     if (!l || typeof l !== 'object') return null;
     var id = String(l.id || '').trim();
@@ -147,6 +154,24 @@
       createdAt: String(l.createdAt || ''),
       updatedAt: String(l.updatedAt || l.createdAt || '')
     };
+  }
+
+  /* 🔒 비공개 관리 정보 5필드만 정리(문자열로) — 관리자 화면 전용, 공개 캐시와 분리된 키에만 저장한다. */
+  function sanitizePrivate(v) {
+    var o = {};
+    for (var i = 0; i < PRIVATE_FIELDS.length; i++) {
+      var f = PRIVATE_FIELDS[i];
+      o[f] = String((v && v[f] != null) ? v[f] : '').trim();
+    }
+    return o;
+  }
+
+  function hasPrivateInfo(v) {
+    if (!v) return false;
+    for (var i = 0; i < PRIVATE_FIELDS.length; i++) {
+      if (String(v[PRIVATE_FIELDS[i]] == null ? '' : v[PRIVATE_FIELDS[i]]).trim()) return true;
+    }
+    return false;
   }
 
   function readRaw() {
@@ -207,6 +232,41 @@
     var s = seeds();
     save(s);
     return s;
+  }
+
+  /* ================= 🔒 비공개 관리 정보 전용 저장소 =================
+     공개 캐시(superman_listings_v1)와 완전히 분리된 키(superman_admin_private_v1)에만
+     매물번호 → { ownerName, ownerPhone, unitNo, addressDetail, ownerMemo } 를 보관한다.
+     손님용 매물판(index.html · listings.js)은 이 키를 읽지 않는다. */
+  function loadAdminPrivate() {
+    var raw = null;
+    try { raw = global.localStorage.getItem(PRIVATE_KEY); } catch (e) { raw = null; }
+    if (!raw) return {};
+    try {
+      var obj = JSON.parse(raw);
+      var out = {};
+      if (obj && typeof obj === 'object' && !Array.isArray(obj)) {
+        Object.keys(obj).forEach(function (id) {
+          var key = String(id || '').trim();
+          if (key) out[key] = sanitizePrivate(obj[id]);
+        });
+      }
+      return out;
+    } catch (e) { return {}; }
+  }
+
+  function saveAdminPrivate(map) {
+    var clean = {};
+    if (map && typeof map === 'object') {
+      Object.keys(map).forEach(function (id) {
+        var key = String(id || '').trim();
+        if (key) clean[key] = sanitizePrivate(map[key]);
+      });
+    }
+    try {
+      global.localStorage.setItem(PRIVATE_KEY, JSON.stringify(clean));
+      return true;
+    } catch (e) { return false; }
   }
 
   function nextId(list) {
@@ -353,11 +413,20 @@
     });
   }
 
-  /* 매물 저장(없으면 추가, 있으면 수정) → 저장된 매물 반환 */
+  /* 매물 저장(없으면 추가, 있으면 수정) → { listing: 공개 매물, private: 비공개 5필드 }
+     서버(save_listing)는 공개 필드만 listing 으로, 비공개 5필드는 private 으로 따로 돌려준다. */
   function dbSaveListing(listing, key) {
     return dbRequest('POST', 'save_listing', null, {
       action: 'save_listing', key: key != null ? key : getAdminKey(), listing: listing
-    }).then(function (data) { return data.listing; });
+    }).then(function (data) {
+      return { listing: data.listing, private: data.private ? sanitizePrivate(data.private) : null };
+    });
+  }
+
+  /* 🔒 관리자 키 필요: 비공개 5필드까지 포함한 전체 매물 목록 (action=admin_list) */
+  function dbFetchAdminListings(key) {
+    return dbRequest('GET', 'admin_list', { key: key != null ? key : getAdminKey() })
+      .then(function (data) { return Array.isArray(data.listings) ? data.listings : []; });
   }
 
   function dbDeleteListing(id, key) {
@@ -384,6 +453,8 @@
 
   global.SupermanStore = {
     KEY: KEY,
+    PRIVATE_KEY: PRIVATE_KEY,
+    PRIVATE_FIELDS: PRIVATE_FIELDS,
     CATS: CATS,
     ORDER: ORDER,
     STATUS: STATUS,
@@ -400,6 +471,11 @@
     load: load,
     save: save,
     resetSamples: resetSamples,
+    sanitize: sanitize,
+    sanitizePrivate: sanitizePrivate,
+    hasPrivateInfo: hasPrivateInfo,
+    loadAdminPrivate: loadAdminPrivate,
+    saveAdminPrivate: saveAdminPrivate,
     nextId: nextId,
     parseWon: parseWon,
     priceKey: priceKey,
@@ -413,6 +489,7 @@
     getAdminKey: getAdminKey,
     setAdminKey: setAdminKey,
     syncListings: syncListings,
+    dbFetchAdminListings: dbFetchAdminListings,
     dbSaveListing: dbSaveListing,
     dbDeleteListing: dbDeleteListing,
     dbSubmitRequest: dbSubmitRequest,
