@@ -236,7 +236,7 @@
   function cardHTML(l) {
     var c = S.catMeta(l.category);
     var st = S.statusMeta(l.status);
-    var photo = S.safePhoto(l.photo);
+    var photo = S.safePhoto(l.photo) || (l.sample ? S.safeImage(l.image) : '');
     var title = S.esc(l.title || '제목 없음');
     var region = S.esc(l.region || '');
     var catLabel = S.esc(c.label);
@@ -326,7 +326,7 @@
     lastFocus = document.activeElement;
     var c = S.catMeta(l.category);
     var st = S.statusMeta(l.status);
-    var photo = S.safePhoto(l.photo);
+    var photo = S.safePhoto(l.photo) || (l.sample ? S.safeImage(l.image) : '');
 
     els.mMedia.style.setProperty('--c1', c.c1);
     els.mMedia.style.setProperty('--c2', c.c2);

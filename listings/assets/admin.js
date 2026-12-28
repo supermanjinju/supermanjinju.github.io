@@ -419,7 +419,7 @@
   function itemHTML(l) {
     var c = S.catMeta(l.category);
     var st = S.statusMeta(l.status);
-    var photo = S.safePhoto(l.photo);
+    var photo = S.safePhoto(l.photo) || (l.sample ? S.safeImage(l.image) : '');
     var title = S.esc(l.title || '제목 없음');
     var meta = [c.label, l.region, l.id].filter(Boolean).map(S.esc).join(' · ');
     var price = [l.priceTop, l.priceSub].filter(Boolean).map(S.esc).join(' · ') || '가격 문의';

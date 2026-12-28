@@ -67,6 +67,11 @@
     return (typeof p === 'string' && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(p)) ? p : null;
   }
 
+  /* [예시] 매물 전용 샘플 사진 경로 (사이트 내부 상대경로만 허용) */
+  function safeImage(p) {
+    return (typeof p === 'string' && /^\.\/assets\/sample\/[a-z0-9._-]+\.(jpe?g|png|webp)$/i.test(p)) ? p : '';
+  }
+
   /* 초기 예시 6건 (원룸 2 · 상가 2 · 건물 1 · 토지 1) — 모두 sample:true 로 [예시] 배지 표시 */
   function seeds() {
     return [
@@ -75,7 +80,7 @@
         region: '진주시 가좌동', priceTop: '보증금 300만원', priceSub: '월세 38만원 / 관리비 5만원',
         area: '23㎡ (7평)', floorDir: '3층 / 남향', status: 'new',
         desc: '경상대 정문까지 도보 3분 거리의 신축 원룸입니다.\n에어컨·세탁기·냉장고·인덕션·붙박이장 풀옵션이며, 채광이 좋고 조용한 골목 안쪽입니다. 즉시 입주 가능합니다.',
-        photo: null, sample: true,
+        photo: null, image: './assets/sample/sample-01-room-studio.jpg', sample: true,
         createdAt: '2026-12-28T11:40:00+09:00', updatedAt: '2026-12-28T11:40:00+09:00'
       },
       {
@@ -83,7 +88,7 @@
         region: '진주시 가좌동', priceTop: '보증금 500만원', priceSub: '월세 45만원 / 관리비 5만원',
         area: '33㎡ (10평)', floorDir: '2층 / 동향', status: 'hot',
         desc: '가좌동 주택가 조용한 골목의 1.5룸(투룸형)입니다.\n주방이 분리되어 있고 수납이 넉넉해 1인~2인 거주에 좋습니다. 경상대까지 도보 6분 거리입니다.',
-        photo: null, sample: true,
+        photo: null, image: './assets/sample/sample-02-room-15room.jpg', sample: true,
         createdAt: '2026-12-28T10:15:00+09:00', updatedAt: '2026-12-28T10:15:00+09:00'
       },
       {
@@ -91,7 +96,7 @@
         region: '진주시 가좌동', priceTop: '보증금 2,000만원', priceSub: '월세 120만원 / 관리비 10만원',
         area: '40㎡ (12평)', floorDir: '1층 / 남서향', status: 'new',
         desc: '경상대 정문 대로변 1층 코너 자리의 상가 점포입니다.\n유동인구가 많고 간판 노출이 좋아 카페·분식·편의점 등 다양한 업종에 적합합니다. 주차 1대 협의 가능합니다.',
-        photo: null, sample: true,
+        photo: null, image: './assets/sample/sample-03-shop-corner.jpg', sample: true,
         createdAt: '2026-12-28T09:30:00+09:00', updatedAt: '2026-12-28T09:30:00+09:00'
       },
       {
@@ -99,7 +104,7 @@
         region: '진주시 가좌동', priceTop: '보증금 1,000만원', priceSub: '월세 85만원 / 관리비 8만원',
         area: '30㎡ (9평)', floorDir: '2층 / 남향', status: 'hot',
         desc: '경상대 인근 2층 점포로 카페·스터디카페·사무실 등으로 이용하기 좋습니다.\n기존 시설 일부 승계가 가능하며, 임대인과 조건 조정이 가능합니다.',
-        photo: null, sample: true,
+        photo: null, image: './assets/sample/sample-04-shop-cafe.jpg', sample: true,
         createdAt: '2026-12-27T16:20:00+09:00', updatedAt: '2026-12-27T16:20:00+09:00'
       },
       {
@@ -107,7 +112,7 @@
         region: '진주시 가좌동', priceTop: '매매 18억 5,000만원', priceSub: '월세 수입 월 420만원',
         area: '280㎡ (85평)', floorDir: '지하 1층~4층 / 남향', status: 'new',
         desc: '경상대 인근 원룸형 다가구 건물 매매 물건입니다.\n총 12실(원룸 10실·주인세대 2실)로 공실이 적어 수익률이 안정적입니다. 대학가 임대 수요가 꾸준한 자리입니다.',
-        photo: null, sample: true,
+        photo: null, image: './assets/sample/sample-05-building.jpg', sample: true,
         createdAt: '2026-12-27T11:05:00+09:00', updatedAt: '2026-12-27T11:05:00+09:00'
       },
       {
@@ -115,7 +120,7 @@
         region: '진주시 충무공동 인근', priceTop: '매매 6억 2,000만원', priceSub: '',
         area: '660㎡ (200평)', floorDir: '대지 / 도로 접함', status: 'new',
         desc: '진주 혁신도시 인근 창고·공장 부지로 활용하기 좋은 토지입니다.\n도로와 접해 차량 진출입이 편리하고, 지목 변경 및 건축 상담이 가능합니다.',
-        photo: null, sample: true,
+        photo: null, image: './assets/sample/sample-06-land.jpg', sample: true,
         createdAt: '2026-12-26T15:45:00+09:00', updatedAt: '2026-12-26T15:45:00+09:00'
       }
     ];
@@ -137,6 +142,7 @@
       status: STATUS[l.status] ? l.status : 'new',
       desc: String(l.desc || ''),
       photo: safePhoto(l.photo),
+      image: l.sample ? safeImage(l.image) : '',
       sample: !!l.sample,
       createdAt: String(l.createdAt || ''),
       updatedAt: String(l.updatedAt || l.createdAt || '')
@@ -162,13 +168,29 @@
     }
   }
 
+  /* 예전 저장본의 [예시] 매물(sample:true)에 새 샘플 사진 경로를 자동 보강.
+     직접 등록한 매물(sample:false)은 절대 건드리지 않는다. */
+  function fillSampleImages(list) {
+    var map = {};
+    seeds().forEach(function (s) { if (s.sample && s.image) map[s.id] = s.image; });
+    var changed = false;
+    list.forEach(function (l) {
+      if (l.sample && !l.image && map[l.id]) {
+        l.image = map[l.id];
+        changed = true;
+      }
+    });
+    if (changed) { try { writeRaw(JSON.stringify(list)); } catch (e) { /* 저장 불가해도 화면에는 표시 */ } }
+    return list;
+  }
+
   function load() {
     var raw = readRaw();
     if (raw != null) {
       try {
         var arr = JSON.parse(raw);
         if (Array.isArray(arr)) {
-          return arr.map(sanitize).filter(Boolean);
+          return fillSampleImages(arr.map(sanitize).filter(Boolean));
         }
       } catch (e) { /* 손상된 값은 예시로 복구 */ }
     }
@@ -246,6 +268,7 @@
     catMeta: catMeta,
     statusMeta: statusMeta,
     safePhoto: safePhoto,
+    safeImage: safeImage,
     seeds: seeds,
     load: load,
     save: save,
