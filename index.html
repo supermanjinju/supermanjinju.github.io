@@ -12,6 +12,14 @@
   <meta name="format-detection" content="telephone=no">
   <link rel="canonical" href="https://supermanjinju.github.io/">
 
+  <!-- 홈 화면 바로가기(PWA) -->
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/icon-180.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="슈퍼맨부동산">
+
   <!-- Open Graph / SNS 공유 -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://supermanjinju.github.io/">
@@ -28,6 +36,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <link rel="stylesheet" href="styles.css">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B2545'/%3E%3Cpath d='M20 42V22h24v20h-6V28H26v14z' fill='%23FFFFFF'/%3E%3Ccircle cx='32' cy='37' r='3' fill='%23C8A24A'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
 
   <script type="application/ld+json">
   {
@@ -855,12 +864,36 @@
           </a>
         </div>
       </div>
+      <div class="footer-install" aria-label="홈 화면에 추가">
+        <div class="footer-install-copy">
+          <p class="footer-install-title">폰 홈 화면에 바로가기</p>
+          <p class="footer-install-desc">홈 화면에 추가하면 앱처럼 아이콘 한 번으로 슈퍼맨부동산 홈페이지가 열립니다.</p>
+        </div>
+        <button type="button" class="footer-install-btn" id="install-app-btn">
+          <span class="footer-install-emoji" aria-hidden="true">📱</span>
+          <span id="install-app-btn-label">홈 화면에 추가</span>
+        </button>
+      </div>
       <div class="footer-bottom">
         <p>© 2026 슈퍼맨 공인중개사 사무소. All rights reserved.</p>
         <p class="footer-note">슈퍼맨 공인중개사 사무소 · 대표 최상진 · 중개사무소 등록번호 제48170-2026-00034호 · 경상남도 진주시 가좌길 82 (1층). 본 페이지의 시세 정보는 참고용이며 실제 거래 조건과 다를 수 있습니다.</p>
       </div>
     </div>
   </footer>
+
+  <!-- 홈 화면에 추가 안내 (설치 팝업을 지원하지 않는 브라우저용 · 버튼을 누르면 열림) -->
+  <div class="install-guide" id="install-guide" role="dialog" aria-modal="true" aria-labelledby="install-guide-title" hidden>
+    <div class="install-guide-card">
+      <p class="install-guide-kicker">📱 홈 화면 바로가기</p>
+      <h2 class="install-guide-title" id="install-guide-title">이 브라우저에서는 이렇게 추가해요</h2>
+      <ol class="install-guide-list">
+        <li><strong>안드로이드 크롬·삼성 인터넷</strong><span>오른쪽 위 <b class="guide-key">⋮</b> 또는 아래 <b class="guide-key">≡</b> 메뉴 → <b>홈 화면에 추가</b></span></li>
+        <li><strong>카카오톡에서 열었다면</strong><span>오른쪽 아래 <b class="guide-key">⋮</b> → <b>다른 브라우저로 열기</b> 후 다시 추가</span></li>
+        <li><strong>아이폰 사파리</strong><span>공유 버튼 <b class="guide-key">□↑</b> → <b>홈 화면에 추가</b></span></li>
+      </ol>
+      <button type="button" class="install-guide-close" id="install-guide-close">확인했어요</button>
+    </div>
+  </div>
 
   <script>
     // 모바일 메뉴: 항목 선택·바깥 영역 클릭·Esc 키로 닫히게 합니다. (없어도 메뉴는 정상 동작)
@@ -1089,6 +1122,93 @@
         buildMailtoUrl: buildMailtoUrl
       };
     })();
+  </script>
+
+  <script>
+    // 홈 화면에 추가(PWA): 설치 팝업이 있으면 팝업 실행, 없으면 3줄 안내 창을 엽니다.
+    (function () {
+      var btn = document.getElementById('install-app-btn');
+      var label = document.getElementById('install-app-btn-label');
+      var guide = document.getElementById('install-guide');
+      var closeBtn = document.getElementById('install-guide-close');
+      if (!btn || !label) return;
+
+      var deferredPrompt = null;
+
+      function isStandalone() {
+        return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
+          window.navigator.standalone === true;
+      }
+
+      function markInstalled() {
+        btn.classList.add('is-installed');
+        btn.disabled = true;
+        label.textContent = '홈 화면에 추가됨';
+      }
+
+      function openGuide() {
+        if (!guide) return;
+        guide.hidden = false;
+        document.documentElement.classList.add('install-guide-open');
+        if (closeBtn) closeBtn.focus();
+      }
+
+      function closeGuide() {
+        if (!guide || guide.hidden) return;
+        guide.hidden = true;
+        document.documentElement.classList.remove('install-guide-open');
+        btn.focus();
+      }
+
+      // 크롬·엣지·삼성 인터넷이 설치 팝업을 쓸 수 있을 때 알려 주는 이벤트
+      window.addEventListener('beforeinstallprompt', function (event) {
+        event.preventDefault();
+        deferredPrompt = event;
+      });
+
+      // 이미 홈 화면에서 앱처럼 열고 있거나, 방금 설치를 마친 경우
+      window.addEventListener('appinstalled', function () {
+        deferredPrompt = null;
+        markInstalled();
+      });
+      if (isStandalone()) markInstalled();
+
+      btn.addEventListener('click', function () {
+        if (isStandalone() || btn.disabled) return;
+
+        if (deferredPrompt) {
+          var promptEvent = deferredPrompt;
+          deferredPrompt = null;
+          promptEvent.prompt();
+          if (promptEvent.userChoice && promptEvent.userChoice.then) {
+            promptEvent.userChoice.then(function (choice) {
+              if (choice && choice.outcome === 'accepted') markInstalled();
+            }).catch(function () {});
+          }
+          return;
+        }
+
+        // 설치 팝업을 지원하지 않는 브라우저(삼성 인터넷 수동 메뉴, iOS 사파리, 카카오톡 인앱 등)
+        openGuide();
+      });
+
+      if (closeBtn) closeBtn.addEventListener('click', closeGuide);
+      if (guide) {
+        guide.addEventListener('click', function (event) {
+          if (event.target === guide) closeGuide();
+        });
+      }
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && guide && !guide.hidden) closeGuide();
+      });
+    })();
+
+    // 서비스워커 등록 (홈 화면 추가 조건 충족)
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('./sw.js').catch(function () {});
+      });
+    }
   </script>
 </body>
 </html>
