@@ -2,8 +2,20 @@
   "schema": "superman-realty-brief-archive/v1",
   "site": "https://supermanjinju.github.io/",
   "archiveUrl": "https://supermanjinju.github.io/briefs/",
-  "updatedAt": "2026-12-28T14:45:00+09:00",
+  "updatedAt": "2026-12-29T09:05:00+09:00",
   "items": [
+    {
+      "date": "2026-12-29",
+      "title": "진주 · 경상대 오늘의 생활꿀팁",
+      "headline": "소상공인 경영안정 바우처 25만 원 D-2 마감 … 겨울 원룸 결로·난방비, 수도계량기 동파, 연말 쓰레기 배출 총정리",
+      "url": "https://supermanjinju.github.io/briefs/2026-12-29.html",
+      "sources": [
+        "소상공인 경영안정 바우처 · 소상공인24 · 중소벤처기업부 수정 공고(2026-12-15)",
+        "한국에너지공단 · 한국소비자원",
+        "진주시 · 기상청 · AirKorea",
+        "행정안전부 생활쓰레기배출정보 표준데이터 · 진주시 자원순환과"
+      ]
+    },
     {
       "date": "2026-12-28",
       "title": "진주 · 경상대 오늘의 부동산 소식",
