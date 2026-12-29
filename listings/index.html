@@ -18,7 +18,7 @@
   <meta name="apple-mobile-web-app-title" content="슈퍼맨부동산">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-  <link rel="stylesheet" href="assets/common.css?v=4">
+  <link rel="stylesheet" href="assets/common.css?v=5">
   <link rel="stylesheet" href="assets/listings.css?v=4">
   <link rel="icon" type="image/png" sizes="192x192" href="../assets/icon-192.png?v=4">
   <link rel="icon" type="image/png" sizes="512x512" href="../assets/icon-512.png?v=4">
@@ -209,7 +209,6 @@
           <a href="../">홈</a>
           <a href="../#jinju-brief">오늘의 소식</a>
           <a href="request.html">매물 의뢰</a>
-          <a href="admin.html">매물 등록</a>
           <a href="../#location">오시는 길</a>
         </nav>
       </div>
@@ -314,11 +313,6 @@
           <span class="nav-item-text"><b>매물 의뢰 (팝니다 · 삽니다)</b><small>내놓기 · 구하기 접수</small></span>
           <svg class="ic nav-item-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg>
         </a>
-        <a class="nav-item" href="admin.html">
-          <span class="nav-item-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg></span>
-          <span class="nav-item-text"><b>대표님 매물 등록</b><small>대표님 전용</small></span>
-          <svg class="ic nav-item-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg>
-        </a>
         <a class="nav-item" href="../#jinju-brief">
           <span class="nav-item-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M7.5 9.5h6M7.5 13h6M7.5 16.5h4M16.5 9.5h.01M16.5 13h.01"/></svg></span>
           <span class="nav-item-text"><b>오늘의 진주 소식</b><small>매일 아침 진주 브리핑</small></span>
@@ -335,13 +329,14 @@
           <svg class="ic nav-item-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg>
         </a>
       </nav>
+      <a class="nav-admin" href="admin.html" aria-label="관리자 잠금 화면으로 이동"><span aria-hidden="true">🔒</span> 관리자</a>
       <p class="nav-foot">슈퍼맨 공인중개사 사무소 · 대표 최상진<br>등록번호 제48170-2026-00034호 · 경남 진주시 가좌길 82 (1층)</p>
     </aside>
   </div>
 
   <script src="assets/db-config.js?v=1"></script>
   <script src="assets/store.js?v=4"></script>
-  <script src="assets/listings.js?v=5"></script>
+  <script src="assets/listings.js?v=6"></script>
   <script src="assets/nav.js?v=1"></script>
   <script>
     // 홈 화면에 추가(PWA): 설치 팝업이 있으면 팝업 실행, 없으면 3줄 안내 창을 엽니다. (메인 홈페이지와 동일)

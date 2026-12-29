@@ -12,14 +12,65 @@
   <link rel="apple-touch-icon" sizes="180x180" href="../assets/icon-180.png?v=4">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-  <link rel="stylesheet" href="assets/common.css?v=4">
-  <link rel="stylesheet" href="assets/admin.css?v=5">
+  <link rel="stylesheet" href="assets/common.css?v=5">
+  <link rel="stylesheet" href="assets/admin.css?v=6">
   <link rel="icon" type="image/png" sizes="192x192" href="../assets/icon-192.png?v=4">
   <link rel="icon" type="image/png" sizes="512x512" href="../assets/icon-512.png?v=4">
 </head>
 <body data-page="admin">
 
-  <header class="site-head">
+  <!-- 🔒 관리자 잠금 화면 (기본 표시 · 인증 전에는 이 카드만 보입니다) -->
+  <section class="gate" id="adminGate" aria-labelledby="gateTitle">
+    <div class="gate-card">
+      <img class="gate-logo" src="assets/logo-shield.png?v=1" alt="슈퍼맨 공인중개사 방패 로고" width="240" height="204">
+      <p class="gate-kicker">OWNER ONLY</p>
+
+      <!-- 1단계 · 최초 기기 등록: 관리자 키(ADMIN_KEY) 인증 -->
+      <div class="gate-step" id="gateKeyStep">
+        <h1 class="gate-title" id="gateTitle">대표님 전용 · 관리자 인증</h1>
+        <p class="gate-sub">매물 등록 창은 대표님만 열 수 있습니다.<br>관리자 키를 입력해 주세요.</p>
+        <form class="gate-form" id="gateForm" novalidate autocomplete="off">
+          <label class="sr-only" for="gateKey">관리자 키</label>
+          <input class="gate-input" id="gateKey" name="gateKey" type="password" autocomplete="off" placeholder="관리자 키 입력" aria-describedby="gateError gateNote">
+          <p class="gate-error" id="gateError" role="alert" hidden></p>
+          <p class="gate-note" id="gateNote" hidden></p>
+          <button type="submit" class="gate-btn" id="gateSubmit">잠금 해제</button>
+        </form>
+      </div>
+
+      <!-- 2단계 · 재방문: 4자리 간편 PIN -->
+      <div class="gate-step" id="gatePinStep" hidden>
+        <h1 class="gate-title" id="gatePinTitle">간편 PIN 잠금</h1>
+        <p class="gate-sub">이 기기에 등록된 4자리 PIN을 입력해 주세요.</p>
+        <form class="gate-form" id="gatePinForm" novalidate autocomplete="off">
+          <label class="sr-only" for="gatePin">4자리 간편 PIN</label>
+          <input class="gate-input gate-pin-input" id="gatePin" name="gatePin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="••••" aria-describedby="gatePinError">
+          <p class="gate-error" id="gatePinError" role="alert" hidden></p>
+          <button type="submit" class="gate-btn" id="gatePinSubmit">잠금 해제</button>
+        </form>
+        <button type="button" class="gate-link" id="gatePinReset">PIN을 잊으셨나요? 기기 로그아웃</button>
+      </div>
+
+      <!-- 2단계 설정 · 관리자 키 인증 직후 4자리 간편 PIN 등록 -->
+      <div class="gate-step" id="gatePinSetStep" hidden>
+        <h1 class="gate-title" id="gatePinSetTitle">간편 PIN 설정</h1>
+        <p class="gate-sub">앞으로 이 기기에서는 4자리 PIN으로<br>빠르게 잠금을 풀 수 있어요.</p>
+        <form class="gate-form" id="gatePinSetForm" novalidate autocomplete="off">
+          <label class="sr-only" for="gatePinNew">새 4자리 PIN</label>
+          <input class="gate-input gate-pin-input" id="gatePinNew" name="gatePinNew" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="새 PIN 4자리" aria-describedby="gatePinSetError">
+          <label class="sr-only" for="gatePinConfirm">PIN 한 번 더 입력</label>
+          <input class="gate-input gate-pin-input" id="gatePinConfirm" name="gatePinConfirm" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="PIN 한 번 더 입력">
+          <p class="gate-error" id="gatePinSetError" role="alert" hidden></p>
+          <button type="submit" class="gate-btn" id="gatePinSetSubmit">PIN 저장하고 시작</button>
+        </form>
+        <button type="button" class="gate-link" id="gatePinSkip">건너뛰기 (다음에도 관리자 키로 인증)</button>
+      </div>
+
+      <p class="gate-foot">슈퍼맨 공인중개사 사무소 · 진주 경상국립대 가좌동</p>
+    </div>
+  </section>
+
+  <header class="site-head" id="siteHead" hidden>
     <div class="site-head-inner">
       <a class="brand" href="index.html" aria-label="슈퍼맨 매물판으로">
         <img class="brand-mark" src="assets/logo-shield.png?v=1" alt="" width="240" height="204" aria-hidden="true">
@@ -29,6 +80,10 @@
         </span>
       </a>
       <div class="head-tools">
+        <button type="button" class="head-lock-btn" id="adminLockBtn" aria-label="잠금 (PIN 잠금 · 기기 로그아웃)" aria-haspopup="dialog" aria-controls="lockSheet">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+          <span>잠금</span>
+        </button>
         <button type="button" class="head-icon-btn" id="searchToggleBtn" aria-label="매물 검색 열기" aria-expanded="false" aria-controls="searchDrawer">
           <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.4"/><path d="M15.8 15.8 20.4 20.4"/></svg>
         </button>
@@ -58,7 +113,7 @@
     </div>
   </header>
 
-  <main class="admin-main">
+  <main class="admin-main" id="adminApp" hidden>
 
     <div class="admin-top">
       <div class="admin-top-title">
@@ -76,14 +131,9 @@
         <strong>구글 시트 DB 연결됨</strong>
         <span class="db-box-sub">등록·수정한 매물이 모든 손님 매물판에 바로 반영됩니다.</span>
       </div>
-      <label class="db-key-label" for="adminKeyInput">관리자 키 (이 기기에만 저장 · Apps Script의 ADMIN_KEY 값)</label>
-      <div class="db-key-row">
-        <input class="in" id="adminKeyInput" type="password" autocomplete="off" placeholder="관리자 키 입력">
-        <button type="button" class="db-key-save" id="adminKeySave">저장</button>
-      </div>
       <div class="db-priv-row">
         <button type="button" class="db-priv-btn" id="privateSyncBtn">🔒 비공개 목록 불러오기</button>
-        <span class="db-priv-status" id="privateSyncStatus">관리자 키가 맞으면 관리자 연락처·층·호실·비밀 메모까지 불러와요.</span>
+        <span class="db-priv-status" id="privateSyncStatus">관리자 인증됨 · 버튼을 누르면 관리자 연락처·층·호실·비밀 메모를 다시 불러와요.</span>
       </div>
     </section>
 
@@ -247,7 +297,7 @@
     </p>
   </main>
 
-  <footer class="site-foot">
+  <footer class="site-foot" id="siteFoot" hidden>
     <div class="wrap foot-inner">
       <div class="foot-top">
         <a class="brand" href="index.html" aria-label="슈퍼맨 매물판으로">
@@ -270,6 +320,28 @@
   </footer>
 
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- 🔒 잠금 메뉴 (상단 ‘잠금’ 버튼 클릭 시) — PIN 잠금 / 기기 로그아웃 구분 -->
+  <div class="lock-sheet" id="lockSheet" hidden>
+    <div class="lock-sheet-backdrop" data-lock-close></div>
+    <div class="lock-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="lockSheetTitle">
+      <p class="lock-sheet-title" id="lockSheetTitle">잠금</p>
+      <p class="lock-sheet-sub">이 기기에서 관리자 화면을 어떻게 잠글까요?</p>
+      <button type="button" class="lock-opt lock-opt-pin" id="lockPinBtn">
+        <span class="lock-opt-ic" aria-hidden="true">🔒</span>
+        <span class="lock-opt-text"><b>PIN 잠금</b><small>관리자 키는 유지 · 다시 4자리 PIN만 입력하면 열립니다</small></span>
+      </button>
+      <button type="button" class="lock-opt" id="lockPinSetBtn" hidden>
+        <span class="lock-opt-ic" aria-hidden="true">🔢</span>
+        <span class="lock-opt-text"><b>간편 PIN 설정</b><small>4자리 PIN을 등록하면 다음부터 PIN으로 열 수 있어요</small></span>
+      </button>
+      <button type="button" class="lock-opt lock-opt-out" id="lockOutBtn">
+        <span class="lock-opt-ic" aria-hidden="true">🚪</span>
+        <span class="lock-opt-text"><b>기기 로그아웃</b><small>이 기기에서 관리자 키와 PIN을 모두 삭제합니다</small></span>
+      </button>
+      <button type="button" class="lock-cancel" id="lockCancelBtn">취소</button>
+    </div>
+  </div>
 
   <!-- 삼선(≡) 클릭 → 우측 슬라이드 메뉴 드로어 -->
   <div class="nav-drawer" id="navDrawer" hidden>
@@ -326,7 +398,7 @@
 
   <script src="assets/db-config.js?v=1"></script>
   <script src="assets/store.js?v=4"></script>
-  <script src="assets/admin.js?v=6"></script>
+  <script src="assets/admin.js?v=7"></script>
   <script src="assets/nav.js?v=1"></script>
 </body>
 </html>

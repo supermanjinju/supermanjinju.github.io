@@ -3,11 +3,62 @@
   'use strict';
 
   var S = window.SupermanStore;
-  var state = { category: 'room', status: 'new', photo: null, editingId: null, privateMap: {} };
+
+  /* 🔒 2단계 하이브리드 잠금
+     - 최초 기기 등록: 관리자 키(ADMIN_KEY) → Apps Script admin_list 검증 성공 시 기기에만 저장
+     - 재방문: 4자리 간편 PIN (Web Crypto SHA-256 해시만 localStorage에 저장 · 평문 PIN은 저장하지 않음)
+     - PIN 5회 연속 실패 시 기기 인증(키·PIN) 초기화 후 관리자 키 재입력 요구 */
+  var PIN_HASH_LS = 'superman_admin_pin_hash_v1';
+  var PIN_FAILS_LS = 'superman_admin_pin_fails_v1';
+  var PIN_MAX_FAILS = 5;
+  var PIN_SALT = 'superman-admin-pin-v1:';
+
+  var state = {
+    category: 'room', status: 'new', photo: null, editingId: null,
+    privateMap: {}, unlocked: false, uiReady: false, privateFresh: false
+  };
   var els = {};
   var toastTimer = null;
+  var pendingUnlock = null;
 
   function $(id) { return document.getElementById(id); }
+
+  function lsGet(k) { try { return window.localStorage.getItem(k) || ''; } catch (e) { return ''; } }
+
+  function lsSet(k, v) {
+    try {
+      if (v == null || v === '') window.localStorage.removeItem(k);
+      else window.localStorage.setItem(k, String(v));
+      return true;
+    } catch (e) { return false; }
+  }
+
+  /* Web Crypto SHA-256 → 16진수 문자열 (평문 PIN은 저장하지 않는다) */
+  function sha256Hex(text) {
+    return new Promise(function (resolve, reject) {
+      if (!(window.crypto && window.crypto.subtle && window.TextEncoder)) {
+        reject(new Error('이 브라우저에서는 PIN을 안전하게 저장할 수 없어요.'));
+        return;
+      }
+      var bytes = new window.TextEncoder().encode(text);
+      window.crypto.subtle.digest('SHA-256', bytes).then(function (buf) {
+        var arr = new Uint8Array(buf);
+        var hex = '';
+        for (var i = 0; i < arr.length; i++) hex += ('0' + arr[i].toString(16)).slice(-2);
+        resolve(hex);
+      }).catch(function () {
+        reject(new Error('PIN을 처리하지 못했어요. 다시 시도해 주세요.'));
+      });
+    });
+  }
+
+  function hashPin(pin) { return sha256Hex(PIN_SALT + pin); }
+  function getPinHash() { return lsGet(PIN_HASH_LS); }
+  function hasPinAuth() { return !!(S.getAdminKey() && getPinHash()); }
+  function getPinFails() { return parseInt(lsGet(PIN_FAILS_LS), 10) || 0; }
+  function setPinFails(n) { lsSet(PIN_FAILS_LS, n > 0 ? String(n) : null); }
+  function isFourDigits(v) { return /^[0-9]{4}$/.test(String(v || '')); }
+  function digitsOnly(v) { return String(v == null ? '' : v).replace(/[^0-9]/g, ''); }
 
   function init() {
     els = {
@@ -48,10 +99,389 @@
       toast: $('toast'),
       dbBox: $('dbBox'),
       adminKeyInput: $('adminKeyInput'),
-      adminKeySave: $('adminKeySave')
+      adminKeySave: $('adminKeySave'),
+
+      /* 🔒 잠금 화면 · 잠금 메뉴 */
+      gate: $('adminGate'),
+      gateKeyStep: $('gateKeyStep'),
+      gateForm: $('gateForm'),
+      gateKey: $('gateKey'),
+      gateError: $('gateError'),
+      gateNote: $('gateNote'),
+      gateSubmit: $('gateSubmit'),
+      gatePinStep: $('gatePinStep'),
+      gatePinForm: $('gatePinForm'),
+      gatePin: $('gatePin'),
+      gatePinError: $('gatePinError'),
+      gatePinSubmit: $('gatePinSubmit'),
+      gatePinReset: $('gatePinReset'),
+      gatePinSetStep: $('gatePinSetStep'),
+      gatePinSetForm: $('gatePinSetForm'),
+      gatePinNew: $('gatePinNew'),
+      gatePinConfirm: $('gatePinConfirm'),
+      gatePinSetError: $('gatePinSetError'),
+      gatePinSetSubmit: $('gatePinSetSubmit'),
+      gatePinSkip: $('gatePinSkip'),
+      header: $('siteHead'),
+      main: $('adminApp'),
+      footer: $('siteFoot'),
+      lockBtn: $('adminLockBtn'),
+      lockSheet: $('lockSheet'),
+      lockPinBtn: $('lockPinBtn'),
+      lockPinSetBtn: $('lockPinSetBtn'),
+      lockOutBtn: $('lockOutBtn'),
+      lockCancelBtn: $('lockCancelBtn'),
+      navDrawer: $('navDrawer')
     };
 
-    // 🔒 비공개 관리 정보: 공개 캐시(superman_listings_v1)와 분리된 키에서 읽는다.
+    bindGate();
+
+    if (hasPinAuth()) showGate('pin');
+    else showGate('key', S.getAdminKey());
+
+    if (!(S.dbEnabled && S.dbEnabled())) {
+      setGateNote('로컬 저장 모드(DB 미연결)에서는 서버 인증 없이 열립니다.');
+    }
+  }
+
+  function bindGate() {
+    if (els.gateForm) els.gateForm.addEventListener('submit', function (e) { e.preventDefault(); onKeySubmit(); });
+    if (els.gateKey) els.gateKey.addEventListener('input', function () { setGateError('gateError', ''); });
+
+    if (els.gatePinForm) els.gatePinForm.addEventListener('submit', function (e) { e.preventDefault(); onPinSubmit(); });
+    if (els.gatePin) els.gatePin.addEventListener('input', function () {
+      var v = digitsOnly(els.gatePin.value).slice(0, 4);
+      if (els.gatePin.value !== v) els.gatePin.value = v;
+      setGateError('gatePinError', '');
+      if (v.length === 4) onPinSubmit();   // 4자리를 다 채우면 바로 확인
+    });
+
+    if (els.gatePinSetForm) els.gatePinSetForm.addEventListener('submit', function (e) { e.preventDefault(); onPinSetSubmit(); });
+    [els.gatePinNew, els.gatePinConfirm].forEach(function (inp) {
+      if (!inp) return;
+      inp.addEventListener('input', function () {
+        var v = digitsOnly(inp.value).slice(0, 4);
+        if (inp.value !== v) inp.value = v;
+        setGateError('gatePinSetError', '');
+      });
+    });
+    if (els.gatePinSkip) els.gatePinSkip.addEventListener('click', function () { skipPinSetup(); });
+    if (els.gatePinReset) els.gatePinReset.addEventListener('click', function () {
+      resetDeviceAuth();
+      pendingUnlock = null;
+      showGate('key');
+      setGateNote('이 기기에서 로그아웃했습니다. 관리자 키를 다시 입력해 주세요.');
+    });
+
+    if (els.lockBtn) els.lockBtn.addEventListener('click', openLockSheet);
+    if (els.lockCancelBtn) els.lockCancelBtn.addEventListener('click', closeLockSheet);
+    if (els.lockSheet) els.lockSheet.addEventListener('click', function (e) {
+      if (e.target.closest('[data-lock-close]')) closeLockSheet();
+    });
+    if (els.lockPinBtn) els.lockPinBtn.addEventListener('click', function () { closeLockSheet(); lockAdmin('pin'); });
+    if (els.lockOutBtn) els.lockOutBtn.addEventListener('click', function () { closeLockSheet(); lockAdmin('logout'); });
+    if (els.lockPinSetBtn) els.lockPinSetBtn.addEventListener('click', function () {
+      closeLockSheet();
+      pendingUnlock = null;
+      showGate('pin-set');
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && els.lockSheet && !els.lockSheet.hidden) closeLockSheet();
+    });
+  }
+
+  /* ---------- 잠금 화면 표시/숨김 ---------- */
+  function showGate(mode, prefillKey) {
+    state.unlocked = false;
+    if (els.gate) els.gate.hidden = false;
+    if (els.header) els.header.hidden = true;
+    if (els.main) els.main.hidden = true;
+    if (els.footer) els.footer.hidden = true;
+    if (els.navDrawer) els.navDrawer.hidden = true;
+    if (els.lockSheet) els.lockSheet.hidden = true;
+    document.documentElement.classList.remove('nav-open', 'lock-sheet-open');
+    document.body.classList.add('is-admin-locked');
+
+    if (els.gateKeyStep) els.gateKeyStep.hidden = mode !== 'key';
+    if (els.gatePinStep) els.gatePinStep.hidden = mode !== 'pin';
+    if (els.gatePinSetStep) els.gatePinSetStep.hidden = mode !== 'pin-set';
+
+    clearAllGateErrors();
+    if (els.gateNote) { els.gateNote.textContent = ''; els.gateNote.hidden = true; }
+
+    if (mode === 'key') {
+      if (els.gateKey) { els.gateKey.value = prefillKey || ''; els.gateKey.disabled = false; }
+      if (els.gateSubmit) { els.gateSubmit.disabled = false; els.gateSubmit.textContent = '잠금 해제'; }
+      focusEl(els.gateKey);
+    } else if (mode === 'pin') {
+      if (els.gatePin) { els.gatePin.value = ''; els.gatePin.disabled = false; }
+      if (els.gatePinSubmit) { els.gatePinSubmit.disabled = false; els.gatePinSubmit.textContent = '잠금 해제'; }
+      focusEl(els.gatePin);
+    } else if (mode === 'pin-set') {
+      if (els.gatePinNew) { els.gatePinNew.value = ''; els.gatePinNew.disabled = false; }
+      if (els.gatePinConfirm) { els.gatePinConfirm.value = ''; els.gatePinConfirm.disabled = false; }
+      if (els.gatePinSetSubmit) { els.gatePinSetSubmit.disabled = false; els.gatePinSetSubmit.textContent = 'PIN 저장하고 시작'; }
+      focusEl(els.gatePinNew);
+    }
+  }
+
+  function hideGate() {
+    state.unlocked = true;
+    if (els.gate) els.gate.hidden = true;
+    if (els.header) els.header.hidden = false;
+    if (els.main) els.main.hidden = false;
+    if (els.footer) els.footer.hidden = false;
+    document.body.classList.remove('is-admin-locked');
+    clearAllGateErrors();
+  }
+
+  function focusEl(el) {
+    if (!el) return;
+    try { el.focus({ preventScroll: true }); } catch (e) { try { el.focus(); } catch (e2) { /* ignore */ } }
+  }
+
+  function setGateError(id, msg) {
+    var el = $(id);
+    if (!el) return;
+    el.textContent = msg || '';
+    el.hidden = !msg;
+    if (id === 'gateError' && els.gateKey) {
+      els.gateKey.classList.toggle('is-error', !!msg);
+      if (msg) els.gateKey.setAttribute('aria-invalid', 'true'); else els.gateKey.removeAttribute('aria-invalid');
+    }
+    if (id === 'gatePinError' && els.gatePin) {
+      els.gatePin.classList.toggle('is-error', !!msg);
+      if (msg) els.gatePin.setAttribute('aria-invalid', 'true'); else els.gatePin.removeAttribute('aria-invalid');
+    }
+  }
+
+  function setGateNote(text) {
+    if (!els.gateNote) return;
+    els.gateNote.textContent = text || '';
+    els.gateNote.hidden = !text;
+  }
+
+  function clearAllGateErrors() {
+    setGateError('gateError', '');
+    setGateError('gatePinError', '');
+    setGateError('gatePinSetError', '');
+  }
+
+  /* ---------- 1단계: 관리자 키(ADMIN_KEY) 인증 ---------- */
+  function onKeySubmit() {
+    var key = els.gateKey ? els.gateKey.value.trim() : '';
+    setGateError('gateError', '');
+    setGateNote('');
+
+    if (!(S.dbEnabled && S.dbEnabled())) {
+      // 로컬 저장 모드(DB 미연결)에서만 서버 인증 없이 열기
+      if (key) S.setAdminKey(key);
+      pendingUnlock = null;
+      unlockUi();
+      return;
+    }
+
+    if (!key) { setGateError('gateError', '관리자 키를 입력해 주세요.'); focusEl(els.gateKey); return; }
+
+    els.gateSubmit.disabled = true;
+    if (els.gateKey) els.gateKey.disabled = true;
+    els.gateSubmit.textContent = '확인 중…';
+
+    S.dbFetchAdminListings(key).then(function (arr) {
+      S.setAdminKey(key);
+      setPinFails(0);
+      pendingUnlock = { arr: arr };
+      if (getPinHash()) {
+        // 이 기기에 이미 PIN 해시가 있으면 PIN 단계 없이 바로 연다.
+        applyPrivateList(arr);
+        state.privateFresh = true;
+        pendingUnlock = null;
+        unlockUi();
+      } else {
+        // 최초 기기 등록 → 4자리 간편 PIN 설정 단계로
+        showGate('pin-set');
+        setGateNote('관리자 키 인증 성공 · 앞으로 이 기기에서 쓸 4자리 PIN을 정해 주세요.');
+      }
+    }).catch(function (err) {
+      var code = err && err.code;
+      if (code === 'ADMIN_DENIED' || code === 'ADMIN_REQUIRED') {
+        S.setAdminKey('');
+        setGateError('gateError', '관리자 키가 맞지 않습니다. 다시 확인해 주세요.');
+      } else {
+        setGateError('gateError', S.dbErrorText(err));
+      }
+      if (els.gateSubmit) { els.gateSubmit.disabled = false; els.gateSubmit.textContent = '잠금 해제'; }
+      if (els.gateKey) els.gateKey.disabled = false;
+      focusEl(els.gateKey);
+    });
+  }
+
+  /* ---------- 2단계: 4자리 간편 PIN 확인 ---------- */
+  function onPinSubmit() {
+    if (state.unlocked || !els.gatePin || els.gatePin.disabled) return;
+    var pin = digitsOnly(els.gatePin.value).slice(0, 4);
+    els.gatePin.value = pin;
+    setGateError('gatePinError', '');
+    if (!isFourDigits(pin)) { setGateError('gatePinError', '4자리 숫자 PIN을 입력해 주세요.'); focusEl(els.gatePin); return; }
+
+    var expected = getPinHash();
+    var key = S.getAdminKey();
+    if (!expected || !key) { showGate('key'); setGateError('gateError', '관리자 키를 다시 인증해 주세요.'); return; }
+
+    els.gatePinSubmit.disabled = true;
+    els.gatePin.disabled = true;
+    els.gatePinSubmit.textContent = '확인 중…';
+
+    hashPin(pin).then(function (hex) {
+      if (hex !== expected) {
+        var fails = getPinFails() + 1;
+        setPinFails(fails);
+        var left = PIN_MAX_FAILS - fails;
+        if (left <= 0) {
+          // 5회 연속 실패 → 기기 키·PIN 초기화 후 관리자 키 재입력 요구
+          resetDeviceAuth();
+          pendingUnlock = null;
+          showGate('key');
+          setGateError('gateError', 'PIN을 5회 연속 틀렸습니다. 보안을 위해 기기 인증을 초기화했습니다. 관리자 키를 다시 입력해 주세요.');
+          return;
+        }
+        showGate('pin');
+        setGateError('gatePinError', 'PIN이 맞지 않습니다. ' + left + '번 더 틀리면 기기 인증이 초기화됩니다.');
+        return;
+      }
+      // PIN 일치 → 즉시 잠금 해제 → 백엔드 admin_list(비공개 5필드 포함) 호출은 refreshAdmin → refreshPrivate 이 담당
+      setPinFails(0);
+      pendingUnlock = null;
+      unlockUi();
+    }).catch(function (err) {
+      showGate('pin');
+      setGateError('gatePinError', (err && err.message) || 'PIN을 확인하지 못했어요. 다시 시도해 주세요.');
+    });
+  }
+
+  /* ---------- 2단계 설정: 4자리 간편 PIN 등록 ---------- */
+  function onPinSetSubmit() {
+    var p1 = els.gatePinNew ? digitsOnly(els.gatePinNew.value).slice(0, 4) : '';
+    var p2 = els.gatePinConfirm ? digitsOnly(els.gatePinConfirm.value).slice(0, 4) : '';
+    if (els.gatePinNew) els.gatePinNew.value = p1;
+    if (els.gatePinConfirm) els.gatePinConfirm.value = p2;
+    setGateError('gatePinSetError', '');
+
+    if (!isFourDigits(p1)) { setGateError('gatePinSetError', '4자리 숫자 PIN을 입력해 주세요.'); focusEl(els.gatePinNew); return; }
+    if (p1 !== p2) { setGateError('gatePinSetError', 'PIN이 서로 달라요. 두 칸에 같은 4자리를 입력해 주세요.'); focusEl(els.gatePinConfirm); return; }
+
+    els.gatePinSetSubmit.disabled = true;
+    if (els.gatePinNew) els.gatePinNew.disabled = true;
+    if (els.gatePinConfirm) els.gatePinConfirm.disabled = true;
+    els.gatePinSetSubmit.textContent = '저장 중…';
+
+    hashPin(p1).then(function (hex) {
+      lsSet(PIN_HASH_LS, hex);
+      setPinFails(0);
+      finishPinSetup();
+    }).catch(function (err) {
+      setGateError('gatePinSetError', (err && err.message) || 'PIN을 저장하지 못했어요. 다시 시도해 주세요.');
+      if (els.gatePinSetSubmit) { els.gatePinSetSubmit.disabled = false; els.gatePinSetSubmit.textContent = 'PIN 저장하고 시작'; }
+      if (els.gatePinNew) els.gatePinNew.disabled = false;
+      if (els.gatePinConfirm) els.gatePinConfirm.disabled = false;
+    });
+  }
+
+  function skipPinSetup() {
+    // 건너뛰기: PIN 해시 없이 지금 바로 관리자 화면 열기 (다음 방문 시 관리자 키 인증)
+    finishPinSetup();
+  }
+
+  function finishPinSetup() {
+    if (pendingUnlock && pendingUnlock.arr) {
+      applyPrivateList(pendingUnlock.arr);
+      state.privateFresh = true;
+    }
+    pendingUnlock = null;
+    unlockUi();
+  }
+
+  /* ---------- 잠금 해제 / 잠금 / 로그아웃 ---------- */
+  function unlockUi() {
+    hideGate();
+    state.privateMap = (S.loadAdminPrivate && S.loadAdminPrivate()) || {};
+    if (!state.uiReady) {
+      state.uiReady = true;
+      setupAdminUi();
+      resetForm();
+    }
+    refreshAdmin();
+  }
+
+  function clearPrivateCache() {
+    state.privateMap = {};
+    state.privateFresh = false;
+    try { S.saveAdminPrivate({}); } catch (e) { /* ignore */ }
+    try { window.localStorage.removeItem(S.PRIVATE_KEY); } catch (e) { /* ignore */ }
+  }
+
+  function resetDeviceAuth() {
+    try { S.setAdminKey(''); } catch (e) { /* ignore */ }
+    lsSet(PIN_HASH_LS, null);
+    lsSet(PIN_FAILS_LS, null);
+    clearPrivateCache();
+  }
+
+  function applyPrivateList(arr) {
+    var priv = {};
+    (arr || []).forEach(function (it) {
+      if (!it) return;
+      var id = String(it.id || '').trim();
+      if (id) priv[id] = S.sanitizePrivate(it);
+    });
+    state.privateMap = priv;
+    S.saveAdminPrivate(priv);
+  }
+
+  function lockAdmin(kind) {
+    if (kind === 'logout') {
+      resetDeviceAuth();          // 기기 로그아웃: 관리자 키 · PIN 해시 모두 삭제
+    } else {
+      clearPrivateCache();        // PIN 잠금: 관리자 키 · PIN 해시는 유지, 비공개 캐시만 비움
+    }
+    pendingUnlock = null;
+    state.editingId = null;
+    state.photo = null;
+    if (els.toast) els.toast.hidden = true;
+    if (els.navDrawer) els.navDrawer.hidden = true;
+    document.documentElement.classList.remove('nav-open', 'lock-sheet-open');
+    if (state.uiReady) {
+      try { resetForm(); } catch (e) { /* ignore */ }
+    }
+    if (kind === 'logout') {
+      showGate('key');
+      setGateNote('이 기기에서 로그아웃했습니다. 관리자 키와 PIN을 모두 삭제했어요.');
+    } else if (hasPinAuth()) {
+      showGate('pin');
+    } else {
+      showGate('key', '');
+      setGateNote('간편 PIN이 설정되지 않아 관리자 키로 다시 인증해 주세요.');
+    }
+  }
+
+  function openLockSheet() {
+    if (!els.lockSheet) return;
+    var pinOk = hasPinAuth();
+    if (els.lockPinBtn) els.lockPinBtn.hidden = !pinOk;
+    if (els.lockPinSetBtn) els.lockPinSetBtn.hidden = pinOk;
+    els.lockSheet.hidden = false;
+    document.documentElement.classList.add('lock-sheet-open');
+    focusEl(pinOk ? els.lockPinBtn : els.lockOutBtn);
+  }
+
+  function closeLockSheet() {
+    if (!els.lockSheet || els.lockSheet.hidden) return;
+    els.lockSheet.hidden = true;
+    document.documentElement.classList.remove('lock-sheet-open');
+    focusEl(els.lockBtn);
+  }
+
+  function setupAdminUi() {
     state.privateMap = (S.loadAdminPrivate && S.loadAdminPrivate()) || {};
 
     initDbUi();
@@ -154,13 +584,13 @@
         state.privateMap = S.loadAdminPrivate();
         renderList();
       }
+      // 다른 탭에서 기기 로그아웃(PIN 해시 삭제)하면 이 탭도 즉시 잠근다.
+      if (e.key === PIN_HASH_LS && !e.newValue && state.unlocked) lockAdmin('logout');
     });
+    // 뒤로가기로 bfcache 에서 복원되면 관리자 화면을 다시 잠근다 (PIN 잠금)
     window.addEventListener('pageshow', function (e) {
-      if (e.persisted) refreshAdmin();
+      if (e.persisted && state.unlocked) lockAdmin('pin');
     });
-
-    resetForm();
-    refreshAdmin();
   }
 
   function quotaText(err) {
@@ -189,14 +619,13 @@
     if (els.privateSyncBtn) {
       els.privateSyncBtn.addEventListener('click', function () {
         if (!S.getAdminKey()) {
-          showToast('관리자 키를 먼저 입력하고 저장해 주세요.');
-          if (els.adminKeyInput) { try { els.adminKeyInput.focus(); } catch (e) { /* ignore */ } }
+          showToast('관리자 인증이 필요합니다. 잠금 화면에서 다시 인증해 주세요.');
           return;
         }
         refreshPrivate(true);
       });
     }
-    updatePrivateStatus('관리자 키가 맞으면 관리자 연락처·층·호실·비밀 메모까지 불러와요.');
+    updatePrivateStatus('관리자 인증됨 · 버튼을 누르면 관리자 연락처·층·호실·비밀 메모를 다시 불러와요.');
     var hint = $('photoHint');
     if (hint) hint.textContent = '올린 사진은 폰에서 자동으로 줄여 압축되어 구글 시트에 저장됩니다.';
     var foot = $('adminFoot');
@@ -219,7 +648,7 @@
     if (!(S.dbEnabled && S.dbEnabled())) return Promise.resolve();
     var key = S.getAdminKey();
     if (!key) {
-      updatePrivateStatus('관리자 키가 맞으면 관리자 연락처·층·호실·비밀 메모까지 불러와요.');
+      updatePrivateStatus('관리자 인증이 필요합니다.');
       return Promise.resolve();
     }
     updatePrivateStatus('🔒 비공개 목록 불러오는 중…');
@@ -237,6 +666,15 @@
       updatePrivateStatus('🔒 비공개 목록 ' + countPrivateEntries() + '건 불러옴 · 관리자 연락처·층·호실·비밀 메모 표시 중');
       if (announce) showToast('🔒 비공개 관리 정보를 ' + countPrivateEntries() + '건 불러왔어요.');
     }).catch(function (err) {
+      if (err && (err.code === 'ADMIN_DENIED' || err.code === 'ADMIN_REQUIRED')) {
+        // 서버에서 관리자 키가 더 이상 유효하지 않으면 기기 인증을 초기화하고 잠금 화면으로 되돌린다.
+        resetDeviceAuth();
+        pendingUnlock = null;
+        if (state.uiReady) { try { resetForm(); } catch (e) { /* ignore */ } }
+        showGate('key');
+        setGateError('gateError', '관리자 키가 더 이상 유효하지 않습니다. 기기 인증을 초기화했습니다. 관리자 키를 다시 입력해 주세요.');
+        return;
+      }
       updatePrivateStatus('🔒 비공개 목록을 불러오지 못했어요: ' + S.dbErrorText(err));
       if (announce) showToast(S.esc(S.dbErrorText(err)));
     }).then(function () {
@@ -406,8 +844,8 @@
     if (S.dbEnabled && S.dbEnabled()) {
       var key = S.getAdminKey();
       if (!key) {
-        showToast('관리자 키를 먼저 입력해 주세요. (등록 창 위 “관리자 키” 칸)');
-        if (els.adminKeyInput) { try { els.adminKeyInput.focus(); } catch (e) { /* ignore */ } }
+        showToast('관리자 인증이 필요합니다. 잠금 화면에서 다시 인증해 주세요.');
+        lockAdmin('pin');
         return;
       }
       var dbItem = editing
@@ -645,16 +1083,19 @@
 
   function refreshAdmin() {
     renderList();
+    if (!state.unlocked) return;
     if (!state.editingId) els.fId.value = S.nextId(S.load());
     // 구글 시트 DB가 연결돼 있으면 최신 매물을 받아 다시 그린다. 실패하면 이 기기 저장본 유지.
     if (S.dbEnabled && S.dbEnabled()) {
       S.syncListings().then(function (arr) {
-        if (arr === null) return;
+        if (arr === null || !state.unlocked) return;
         renderList();
         if (!state.editingId) els.fId.value = S.nextId(S.load());
       }).catch(function () { /* ignore */ });
       // 🔒 관리자 키가 이 기기에 있으면 비공개 목록(admin_list)도 자동으로 불러 다시 그린다.
-      if (S.getAdminKey()) refreshPrivate(false);
+      //    방금 admin_list 로 받아 둔 직후(privateFresh)에는 중복 호출하지 않는다.
+      if (S.getAdminKey() && !state.privateFresh) refreshPrivate(false);
+      state.privateFresh = false;
     }
   }
 

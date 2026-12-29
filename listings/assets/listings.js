@@ -152,7 +152,7 @@
       scrollToList();
     }
 
-    // admin.html의 "매물판에서 보기" → index.html?open=ID
+    // 관리 화면의 "매물판에서 보기" → index.html?open=ID
     var openId = params ? (params.get('open') || '') : '';
     if (openId && listings.some(function (l) { return l.id === openId; })) {
       openModal(openId);
@@ -333,13 +333,12 @@
       } else if (state.filter !== 'all') {
         els.empty.innerHTML =
           '<strong>등록된 ' + S.catMeta(state.filter).short + ' 매물이 아직 없어요</strong>' +
-          '<p>대표님이 매물을 등록하면 이곳에 바로 보입니다.</p>' +
+          '<p>새 매물이 등록되면 이곳에 바로 보입니다.</p>' +
           '<button type="button" data-empty-act="show-all">전체 매물 보기</button>';
       } else {
         els.empty.innerHTML =
           '<strong>등록된 매물이 아직 없어요</strong>' +
-          '<p>대표님이 매물 등록 창에서 매물을 올리면<br>이 매물판에 바로 보입니다.</p>' +
-          '<a href="admin.html">매물 등록하러 가기</a>';
+          '<p>새 매물이 등록되면 이 매물판에 바로 보입니다.<br>궁금한 매물은 전화·문자로 문의해 주세요.</p>';
       }
       return;
     }
