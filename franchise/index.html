@@ -23,8 +23,8 @@
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <link rel="stylesheet" href="../listings/assets/common.css?v=6">
-  <link rel="stylesheet" href="../listings/assets/listings.css?v=4">
-  <link rel="stylesheet" href="assets/franchise.css?v=1">
+  <link rel="stylesheet" href="../listings/assets/listings.css?v=5">
+  <link rel="stylesheet" href="assets/franchise.css?v=2">
   <link rel="icon" type="image/png" sizes="192x192" href="../assets/icon-192.png?v=4">
   <link rel="icon" type="image/png" sizes="512x512" href="../assets/icon-512.png?v=4">
 </head>
@@ -98,21 +98,7 @@
       </p>
     </div>
 
-    <!-- 가맹 브랜드 간편검색 -->
-    <section class="search-sec wrap" aria-labelledby="searchTitle">
-      <h2 id="searchTitle">가맹 브랜드 간편검색</h2>
-      <p class="search-en" aria-hidden="true">FRANCHISE SEARCH</p>
-      <form class="search-box" id="searchForm" role="search" autocomplete="off">
-        <label class="sr-only" for="q">가맹 검색 — 브랜드명, 업종, 지역, 모집번호</label>
-        <input id="q" name="q" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" placeholder="브랜드명, 업종, 지역 키워드…">
-        <button type="submit" aria-label="검색">
-          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.4"/><path d="M15.8 15.8 20.4 20.4"/></svg>
-        </button>
-      </form>
-      <p class="search-status" id="searchStatus" aria-live="polite" hidden></p>
-    </section>
-
-    <!-- 가맹 모집 카드 목록 -->
+    <!-- 가맹 모집 카드 목록 (브랜드 간편검색 섹션은 2026-12-29 대표님 요청으로 삭제 — 헤더 돋보기 검색만 유지) -->
     <section class="listings" id="franchises" aria-labelledby="listTitle">
       <div class="wrap">
         <div class="list-head">
@@ -356,7 +342,7 @@
 
   <script src="../listings/assets/db-config.js?v=1"></script>
   <script src="../listings/assets/store.js?v=5"></script>
-  <script src="assets/franchise.js?v=1"></script>
+  <script src="assets/franchise.js?v=2"></script>
   <script src="../listings/assets/nav.js?v=1"></script>
   <script>
     // 홈 화면에 추가(PWA): 설치 팝업이 있으면 팝업 실행, 없으면 3줄 안내 창을 엽니다. (메인 홈페이지와 동일)

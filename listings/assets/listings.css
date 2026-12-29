@@ -730,6 +730,39 @@
   color: var(--blue-700);
 }
 
+/* 매물번호 — 태그 줄 오른쪽 끝에 정렬되는 크리스프 배지 */
+.card-meta .m-id {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 2px;
+  margin-left: auto;
+  padding: 2px 6px 3px;
+  border: 1px solid rgba(200, 162, 74, 0.55);
+  border-radius: 7px;
+  background: #fdfaf2;
+  color: var(--navy-900);
+  font-size: 11.5px;
+  font-weight: 800;
+  line-height: 1.5;
+  letter-spacing: 0.01em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.card-meta .m-id .m-id-k {
+  color: #8a6d2f;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.card-meta .m-id .m-id-v {
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
 .card-area {
   margin: 0;
   color: #5a6c82;

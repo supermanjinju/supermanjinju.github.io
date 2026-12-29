@@ -276,6 +276,8 @@
     var meta = '';
     if (region) meta += '<li class="m-region">' + region + '</li>';
     meta += '<li class="m-cat">' + catLabel + '</li>';
+    // 매물번호(id) — 카드 태그 줄 오른쪽 끝에 표시 (2026-12-29 대표님 요청). 공개 필드만 사용.
+    if (l.id) meta += '<li class="m-id"><span class="m-id-k">매물번호</span><span class="m-id-v">' + S.esc(l.id) + '</span></li>';
 
     var area = '';
     if (l.area) area = /^전용/.test(l.area) ? l.area : '전용 ' + l.area;

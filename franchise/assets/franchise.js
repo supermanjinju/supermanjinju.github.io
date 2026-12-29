@@ -58,29 +58,37 @@
     };
 
     // 모집 상태 필터 칩
-    els.filterRow.addEventListener('click', function (e) {
-      var btn = e.target.closest('.chip');
-      if (!btn) return;
-      state.filter = btn.getAttribute('data-filter') || 'all';
-      render();
-    });
+    if (els.filterRow) {
+      els.filterRow.addEventListener('click', function (e) {
+        var btn = e.target.closest('.chip');
+        if (!btn) return;
+        state.filter = btn.getAttribute('data-filter') || 'all';
+        render();
+      });
+    }
 
-    // 실시간 검색
-    els.q.addEventListener('input', function () {
-      state.query = els.q.value;
-      render();
-    });
-    els.searchForm.addEventListener('submit', function (e) {
-      e.preventDefault();
-      state.query = els.q.value;
-      render();
-      scrollToId('franchises');
-    });
+    // 실시간 검색 — 인라인 '가맹 브랜드 간편검색' 섹션이 없는 화면(2026-12-29 삭제)에서는 건너뛴다.
+    if (els.q) {
+      els.q.addEventListener('input', function () {
+        state.query = els.q.value;
+        render();
+      });
+    }
+    if (els.searchForm) {
+      els.searchForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        state.query = els.q ? els.q.value : '';
+        render();
+        scrollToId('franchises');
+      });
+    }
 
     // 검색어 지우기
-    els.searchStatus.addEventListener('click', function (e) {
-      if (e.target.closest('.clear-q')) clearQuery();
-    });
+    if (els.searchStatus) {
+      els.searchStatus.addEventListener('click', function (e) {
+        if (e.target.closest('.clear-q')) clearQuery();
+      });
+    }
 
     // 카드 · 빈 화면 버튼 (위임)
     els.grid.addEventListener('click', function (e) {
@@ -101,7 +109,8 @@
       else if (act === 'show-all') {
         state.filter = 'all';
         state.query = '';
-        els.q.value = '';
+        if (els.q) els.q.value = '';
+        syncUrlQuery();
         render();
       } else if (act === 'go-inquiry') {
         openInquiry('');
@@ -158,7 +167,8 @@
     try { params = new URLSearchParams(window.location.search); } catch (e) { params = null; }
     var initQ = params ? (params.get('q') || '') : '';
     if (initQ) {
-      els.q.value = initQ;
+      // 헤더 돋보기 검색 등에서 ?q=검색어 로 들어온 경우 — 인라인 검색창이 없어도 바로 필터링한다.
+      if (els.q) els.q.value = initQ;
       state.query = initQ;
       render();
       scrollToId('franchises');
@@ -178,9 +188,24 @@
 
   function clearQuery() {
     state.query = '';
-    els.q.value = '';
+    if (els.q) {
+      els.q.value = '';
+      if (els.q.focus) els.q.focus();
+    }
+    syncUrlQuery();
     render();
-    if (els.q.focus) els.q.focus();
+  }
+
+  // 인라인 검색창이 없는 화면에서 ?q= 로 들어온 검색어를 지우면 주소에서도 q 를 뺀다.
+  function syncUrlQuery() {
+    if (els.q || !window.history || !window.history.replaceState) return;
+    try {
+      var u = new URL(window.location.href);
+      if (u.searchParams.has('q')) {
+        u.searchParams.delete('q');
+        window.history.replaceState(null, '', u.pathname + u.search + u.hash);
+      }
+    } catch (e) { /* 주소 정리 실패는 무시 */ }
   }
 
   function refresh() {
@@ -271,6 +296,7 @@
   }
 
   function renderSearchStatus() {
+    if (!els.searchStatus) return;
     var q = state.query.trim();
     if (!q) {
       els.searchStatus.hidden = true;
@@ -361,10 +387,17 @@
       els.grid.innerHTML = '';
       els.empty.hidden = false;
       if (q) {
-        els.empty.innerHTML =
-          '<strong>‘' + S.esc(q) + '’에 맞는 모집 브랜드가 없어요</strong>' +
-          '<p>다른 키워드로 검색하거나 검색어를 지워 보세요.<br>예) 필라테스, 카페, 가좌동, FR-2026</p>' +
-          '<button type="button" data-empty-act="clear-q">검색어 지우기</button>';
+        if (els.q) {
+          els.empty.innerHTML =
+            '<strong>‘' + S.esc(q) + '’에 맞는 모집 브랜드가 없어요</strong>' +
+            '<p>다른 키워드로 검색하거나 검색어를 지워 보세요.<br>예) 필라테스, 카페, 가좌동, FR-2026</p>' +
+            '<button type="button" data-empty-act="clear-q">검색어 지우기</button>';
+        } else {
+          els.empty.innerHTML =
+            '<strong>‘' + S.esc(q) + '’에 맞는 모집 브랜드가 없어요</strong>' +
+            '<p>다른 키워드로 검색하거나 전체 목록을 확인해 보세요.<br>예) 필라테스, 카페, 가좌동, FR-2026</p>' +
+            '<button type="button" data-empty-act="show-all">전체 브랜드 보기</button>';
+        }
       } else if (state.filter !== 'all') {
         els.empty.innerHTML =
           '<strong>‘' + S.esc(stLabel) + '’ 상태인 모집 브랜드가 아직 없어요</strong>' +
