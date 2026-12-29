@@ -281,6 +281,18 @@ strong {
   background: linear-gradient(180deg, var(--gold-soft), var(--gold));
 }
 
+/* 메인 헤더 확정 방패 로고 (img.brand-mark) */
+img.brand-mark {
+  flex: 0 0 auto;
+  width: auto;
+  height: 34px;
+  max-width: none;
+  border-radius: 0;
+  background: transparent;
+  object-fit: contain;
+  object-position: center;
+}
+
 .brand-copy {
   display: flex;
   flex-direction: column;
@@ -3076,6 +3088,10 @@ fieldset.field {
 
   .brand-mark {
     height: 31px;
+  }
+
+  img.brand-mark {
+    height: 32px;
   }
 
   .brand-name {
