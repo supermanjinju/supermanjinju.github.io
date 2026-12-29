@@ -182,7 +182,7 @@
         if (!k) { showToast('관리자 키를 입력해 주세요.'); return; }
         S.setAdminKey(k);
         showToast('관리자 키를 이 기기에 저장했어요.');
-        // 키가 맞으면 주인 연락처·층·호실·비밀 메모까지 바로 불러온다(틀리면 오류 안내).
+        // 키가 맞으면 관리자 연락처·층·호실·비밀 메모까지 바로 불러온다(틀리면 오류 안내).
         refreshPrivate(true);
       });
     }
@@ -196,7 +196,7 @@
         refreshPrivate(true);
       });
     }
-    updatePrivateStatus('관리자 키가 맞으면 주인 연락처·층·호실·비밀 메모까지 불러와요.');
+    updatePrivateStatus('관리자 키가 맞으면 관리자 연락처·층·호실·비밀 메모까지 불러와요.');
     var hint = $('photoHint');
     if (hint) hint.textContent = '올린 사진은 폰에서 자동으로 줄여 압축되어 구글 시트에 저장됩니다.';
     var foot = $('adminFoot');
@@ -205,7 +205,7 @@
     if (footNote) footNote.textContent = '구글 시트 DB 연결됨 · 등록한 매물은 모든 고객에게 실시간으로 보입니다.';
   }
 
-  /* 🔒 비공개 관리 5필드(주인 성함·연락처·층·호실·상세·비밀 메모) — DB 모드에서는 admin_list 로만 불러온다.
+  /* 🔒 비공개 관리 5필드(관리자 성함·연락처·층·호실·상세·비밀 메모) — DB 모드에서는 admin_list 로만 불러온다.
      공개 목록(action=list)·공개 캐시(superman_listings_v1)에는 절대 넣지 않는다. */
   function updatePrivateStatus(text) {
     if (els.privateSyncStatus) els.privateSyncStatus.textContent = text;
@@ -219,7 +219,7 @@
     if (!(S.dbEnabled && S.dbEnabled())) return Promise.resolve();
     var key = S.getAdminKey();
     if (!key) {
-      updatePrivateStatus('관리자 키가 맞으면 주인 연락처·층·호실·비밀 메모까지 불러와요.');
+      updatePrivateStatus('관리자 키가 맞으면 관리자 연락처·층·호실·비밀 메모까지 불러와요.');
       return Promise.resolve();
     }
     updatePrivateStatus('🔒 비공개 목록 불러오는 중…');
@@ -234,7 +234,7 @@
       state.privateMap = priv;
       S.saveAdminPrivate(priv);
       renderList();
-      updatePrivateStatus('🔒 비공개 목록 ' + countPrivateEntries() + '건 불러옴 · 주인 연락처·층·호실·비밀 메모 표시 중');
+      updatePrivateStatus('🔒 비공개 목록 ' + countPrivateEntries() + '건 불러옴 · 관리자 연락처·층·호실·비밀 메모 표시 중');
       if (announce) showToast('🔒 비공개 관리 정보를 ' + countPrivateEntries() + '건 불러왔어요.');
     }).catch(function (err) {
       updatePrivateStatus('🔒 비공개 목록을 불러오지 못했어요: ' + S.dbErrorText(err));
@@ -664,15 +664,15 @@
     if (!p || !S.hasPrivateInfo(p)) return '';
     var rows = [];
     if (p.unitNo) rows.push('<li class="pv-row pv-row-unit"><span class="pv-k">층·호실</span><strong class="pv-unitno">' + S.esc(p.unitNo) + '</strong></li>');
-    if (p.ownerName) rows.push('<li class="pv-row"><span class="pv-k">주인</span><span class="pv-v">' + S.esc(p.ownerName) + '</span></li>');
-    if (p.ownerPhone) rows.push('<li class="pv-row"><span class="pv-k">주인 연락처</span><span class="pv-v">' + S.esc(p.ownerPhone) + '</span></li>');
+    if (p.ownerName) rows.push('<li class="pv-row"><span class="pv-k">관리자</span><span class="pv-v">' + S.esc(p.ownerName) + '</span></li>');
+    if (p.ownerPhone) rows.push('<li class="pv-row"><span class="pv-k">관리자 연락처</span><span class="pv-v">' + S.esc(p.ownerPhone) + '</span></li>');
     if (p.addressDetail) rows.push('<li class="pv-row"><span class="pv-k">상세·비번</span><span class="pv-v">' + S.esc(p.addressDetail) + '</span></li>');
     if (p.ownerMemo) rows.push('<li class="pv-row"><span class="pv-k">메모</span><span class="pv-v pv-memo">' + S.esc(p.ownerMemo) + '</span></li>');
     var tel = phoneHref(p.ownerPhone);
     var links = tel ? (
       '<div class="pv-links">' +
-        '<a class="pv-link pv-tel" href="tel:' + tel + '" aria-label="' + S.esc((p.ownerName || '주인') + ' 전화 걸기') + '">' + S.icon('phone') + '<span>주인 전화</span></a>' +
-        '<a class="pv-link pv-sms" href="sms:' + tel + '" aria-label="' + S.esc((p.ownerName || '주인') + '에게 문자 보내기') + '">' + S.icon('sms') + '<span>주인 문자</span></a>' +
+        '<a class="pv-link pv-tel" href="tel:' + tel + '" aria-label="' + S.esc((p.ownerName || '관리자') + ' 전화 걸기') + '">' + S.icon('phone') + '<span>관리자 전화</span></a>' +
+        '<a class="pv-link pv-sms" href="sms:' + tel + '" aria-label="' + S.esc((p.ownerName || '관리자') + '에게 문자 보내기') + '">' + S.icon('sms') + '<span>관리자 문자</span></a>' +
       '</div>') : '';
     return '' +
       '<div class="a-priv">' +

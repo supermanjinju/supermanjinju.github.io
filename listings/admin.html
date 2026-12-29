@@ -80,7 +80,7 @@
       </div>
       <div class="db-priv-row">
         <button type="button" class="db-priv-btn" id="privateSyncBtn">🔒 비공개 목록 불러오기</button>
-        <span class="db-priv-status" id="privateSyncStatus">관리자 키가 맞으면 주인 연락처·층·호실·비밀 메모까지 불러와요.</span>
+        <span class="db-priv-status" id="privateSyncStatus">관리자 키가 맞으면 관리자 연락처·층·호실·비밀 메모까지 불러와요.</span>
       </div>
     </section>
 
@@ -193,11 +193,11 @@
 
         <div class="row2">
           <div class="field">
-            <label class="flabel" for="fOwnerName">12. 주인 성함</label>
+            <label class="flabel" for="fOwnerName">12. 관리자 성함</label>
             <input class="in" id="fOwnerName" type="text" maxlength="40" autocomplete="off" placeholder="예) 김가좌">
           </div>
           <div class="field">
-            <label class="flabel" for="fOwnerPhone">13. 주인 연락처</label>
+            <label class="flabel" for="fOwnerPhone">13. 관리자 연락처</label>
             <input class="in" id="fOwnerPhone" type="tel" inputmode="tel" maxlength="30" autocomplete="off" placeholder="예) 010-1234-5678">
           </div>
         </div>
@@ -217,7 +217,7 @@
 
         <div class="field">
           <label class="flabel" for="fOwnerMemo">16. 대표님 비밀 메모</label>
-          <textarea class="in" id="fOwnerMemo" rows="3" maxlength="1000" placeholder="예) 주인 통화 오전만 · 보증금 조정 여지 있음"></textarea>
+          <textarea class="in" id="fOwnerMemo" rows="3" maxlength="1000" placeholder="예) 관리자 통화 오전만 · 보증금 조정 여지 있음"></textarea>
         </div>
       </section>
 
@@ -323,7 +323,7 @@
 
   <script src="assets/db-config.js?v=1"></script>
   <script src="assets/store.js?v=3"></script>
-  <script src="assets/admin.js?v=5"></script>
+  <script src="assets/admin.js?v=6"></script>
   <script src="assets/nav.js?v=1"></script>
 </body>
 </html>
