@@ -17,6 +17,11 @@
     category: 'room', status: 'new', photo: null, editingId: null,
     privateMap: {}, unlocked: false, uiReady: false, privateFresh: false
   };
+  /* 가맹 모집 탭 상태 (franchise) — 매물 탭의 state 와 분리 */
+  var fstate = {
+    status: 'open', photo: null, editingId: null, privateMap: {}, list: [], tab: 'listings',
+    dbFrOk: null, dbRequests: [], reqDbOk: null, reqLoading: false
+  };
   var els = {};
   var toastTimer = null;
   var pendingUnlock = null;
@@ -100,6 +105,46 @@
       dbBox: $('dbBox'),
       adminKeyInput: $('adminKeyInput'),
       adminKeySave: $('adminKeySave'),
+
+      /* 가맹 모집 탭 (franchise) */
+      adminH1: $('adminH1'),
+      panelListings: $('panelListings'),
+      panelFranchise: $('panelFranchise'),
+      franchiseForm: $('franchiseForm'),
+      frEditBanner: $('frEditBanner'),
+      frEditIdText: $('frEditIdText'),
+      frPhotoInput: $('frPhotoInput'),
+      frPhotoAddBtn: $('frPhotoAddBtn'),
+      frPhotoPreview: $('frPhotoPreview'),
+      frPhotoImg: $('frPhotoImg'),
+      frPhotoChange: $('frPhotoChange'),
+      frPhotoRemove: $('frPhotoRemove'),
+      frPhotoHint: $('frPhotoHint'),
+      frBrandName: $('frBrandName'),
+      frIndustry: $('frIndustry'),
+      frRegion: $('frRegion'),
+      frFee: $('frFee'),
+      frTotalCost: $('frTotalCost'),
+      frCondition: $('frCondition'),
+      frRecruit: $('frRecruit'),
+      frDesc: $('frDesc'),
+      frStatusChips: $('frStatusChips'),
+      frManagerName: $('frManagerName'),
+      frManagerPhone: $('frManagerPhone'),
+      frMemo: $('frMemo'),
+      frSubmitBtn: $('frSubmitBtn'),
+      frCancelWrap: $('frCancelWrap'),
+      frCancelEditBtn: $('frCancelEditBtn'),
+      frMyList: $('frMyList'),
+      frCount: $('frCount'),
+      frAdminList: $('frAdminList'),
+      frDbBox: $('frDbBox'),
+      frDbSub: $('frDbSub'),
+      frAdminFoot: $('frAdminFoot'),
+      frReqCount: $('frReqCount'),
+      frReqRefreshBtn: $('frReqRefreshBtn'),
+      frReqStatus: $('frReqStatus'),
+      frReqList: $('frReqList'),
 
       /* 🔒 잠금 화면 · 잠금 메뉴 */
       gate: $('adminGate'),
@@ -405,6 +450,9 @@
   function unlockUi() {
     hideGate();
     state.privateMap = (S.loadAdminPrivate && S.loadAdminPrivate()) || {};
+    fstate.privateMap = (S.loadFranchisePrivate && S.loadFranchisePrivate()) || {};
+    fstate.list = S.loadFranchise();
+    if (state.uiReady) { try { renderFranchiseList(); } catch (e) { /* ignore */ } }
     if (!state.uiReady) {
       state.uiReady = true;
       setupAdminUi();
@@ -418,6 +466,10 @@
     state.privateFresh = false;
     try { S.saveAdminPrivate({}); } catch (e) { /* ignore */ }
     try { window.localStorage.removeItem(S.PRIVATE_KEY); } catch (e) { /* ignore */ }
+    // 🔒 가맹 비공개 3필드 캐시도 함께 비운다
+    fstate.privateMap = {};
+    try { S.saveFranchisePrivate({}); } catch (e) { /* ignore */ }
+    try { window.localStorage.removeItem(S.FR_PRIVATE_KEY); } catch (e) { /* ignore */ }
   }
 
   function resetDeviceAuth() {
@@ -452,6 +504,8 @@
     document.documentElement.classList.remove('nav-open', 'lock-sheet-open');
     if (state.uiReady) {
       try { resetForm(); } catch (e) { /* ignore */ }
+      try { resetFrForm(); } catch (e) { /* ignore */ }
+      try { switchAdminTab('listings'); } catch (e) { /* ignore */ }
     }
     if (kind === 'logout') {
       showGate('key');
@@ -485,6 +539,7 @@
     state.privateMap = (S.loadAdminPrivate && S.loadAdminPrivate()) || {};
 
     initDbUi();
+    initFranchiseUi();
 
     // 분류 칩
     els.catChips.addEventListener('click', function (e) {
@@ -584,6 +639,9 @@
         state.privateMap = S.loadAdminPrivate();
         renderList();
       }
+      if (e.key === S.FR_KEY) { fstate.list = S.loadFranchise(); renderFranchiseList(); }
+      if (e.key === S.FR_PRIVATE_KEY) { fstate.privateMap = S.loadFranchisePrivate(); renderFranchiseList(); }
+      if (e.key === S.FR_REQ_KEY) renderFranchiseRequests();
       // 다른 탭에서 기기 로그아웃(PIN 해시 삭제)하면 이 탭도 즉시 잠근다.
       if (e.key === PIN_HASH_LS && !e.newValue && state.unlocked) lockAdmin('logout');
     });
@@ -1161,7 +1219,7 @@
 
   function renderList() {
     var data = S.load().slice().sort(S.byNewest);
-    els.countPill.textContent = '매물 ' + data.length + '건';
+    if (fstate.tab !== 'franchise') els.countPill.textContent = '매물 ' + data.length + '건';
     els.myCount.textContent = '(' + data.length + '건)';
 
     if (!data.length) {
@@ -1169,6 +1227,576 @@
       return;
     }
     els.adminList.innerHTML = data.map(itemHTML).join('');
+  }
+
+  /* ==========================================================================
+     가맹점주 모집 탭 (franchise) — 매물 탭과 같은 2단계 잠금 뒤에서만 보인다.
+     🔒 브랜드 측 담당자·협의 메모(비공개 3필드)는 state.privateMap 과 분리된
+        fstate.privateMap(별도 키 superman_franchise_admin_private_v1)에만 보관한다.
+     ========================================================================== */
+
+  function initFranchiseUi() {
+    if (!els.panelFranchise) return;
+    fstate.privateMap = S.loadFranchisePrivate();
+    fstate.list = S.loadFranchise();
+    fstate.tab = 'listings';
+
+    // 탭 버튼
+    var tabs = document.querySelectorAll('.admin-tab');
+    for (var i = 0; i < tabs.length; i++) {
+      (function (tab) {
+        tab.addEventListener('click', function () { switchAdminTab(tab.getAttribute('data-admin-tab')); });
+        tab.addEventListener('keydown', function (e) {
+          if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+          e.preventDefault();
+          var next = fstate.tab === 'listings' ? 'franchise' : 'listings';
+          switchAdminTab(next);
+          var btn = document.querySelector('.admin-tab[data-admin-tab="' + next + '"]');
+          if (btn) btn.focus();
+        });
+      })(tabs[i]);
+    }
+
+    // 상태 칩
+    if (els.frStatusChips) {
+      els.frStatusChips.addEventListener('click', function (e) {
+        var b = e.target.closest('.pick');
+        if (!b) return;
+        fstate.status = b.getAttribute('data-frstatus');
+        syncPicks(els.frStatusChips, 'data-frstatus', fstate.status);
+      });
+    }
+
+    // 사진 선택 (매물 탭과 같은 compressImage 재사용 — DB 모드 44,000자 이하 자동 압축)
+    if (els.frPhotoAddBtn) els.frPhotoAddBtn.addEventListener('click', function () { els.frPhotoInput.click(); });
+    if (els.frPhotoChange) els.frPhotoChange.addEventListener('click', function () { els.frPhotoInput.click(); });
+    if (els.frPhotoRemove) els.frPhotoRemove.addEventListener('click', function () { fstate.photo = null; renderFrPhoto(); });
+    if (els.frPhotoInput) els.frPhotoInput.addEventListener('change', function () {
+      var file = els.frPhotoInput.files && els.frPhotoInput.files[0];
+      if (!file) return;
+      els.frPhotoAddBtn.disabled = true;
+      compressImage(file).then(function (data) {
+        fstate.photo = data;
+        renderFrPhoto();
+      }).catch(function (err) {
+        showToast(err && err.message ? err.message : '사진을 불러오지 못했어요. 다른 사진으로 다시 시도해 주세요.');
+      }).then(function () {
+        els.frPhotoAddBtn.disabled = false;
+        els.frPhotoInput.value = '';
+      });
+    });
+
+    ['frBrandName', 'frIndustry', 'frRegion'].forEach(function (id) {
+      if (els[id]) els[id].addEventListener('input', function () { els[id].classList.remove('is-error'); });
+    });
+
+    // 저장
+    if (els.franchiseForm) els.franchiseForm.addEventListener('submit', function (e) { e.preventDefault(); onFranchiseSubmit(); });
+    if (els.frCancelEditBtn) els.frCancelEditBtn.addEventListener('click', function () {
+      resetFrForm(); showToast('수정을 취소했어요.'); scrollToFrForm();
+    });
+
+    // 등록된 가맹 모집 글 목록 버튼 (위임)
+    if (els.frAdminList) els.frAdminList.addEventListener('click', function (e) {
+      var btn = e.target.closest('[data-fact]');
+      if (!btn) return;
+      var item = btn.closest('.a-item');
+      var id = item && item.getAttribute('data-id');
+      if (!id) return;
+      var act = btn.getAttribute('data-fact');
+      if (act === 'edit') startFrEdit(id);
+      else if (act === 'toggle') toggleFrStatus(id);
+      else if (act === 'delete') removeFranchise(id);
+    });
+
+    // 가맹 문의 새로고침
+    if (els.frReqRefreshBtn) els.frReqRefreshBtn.addEventListener('click', function () { loadFranchiseRequests(true); });
+
+    // 안내 문구 (DB 모드 전환)
+    var dbOn = !!(S.dbEnabled && S.dbEnabled());
+    if (els.frDbBox) els.frDbBox.hidden = !dbOn;
+    if (!dbOn) {
+      if (els.frPhotoHint) els.frPhotoHint.textContent = '올린 사진은 폰에서 자동으로 줄여 압축 저장됩니다. (이 기기 저장 · DB 미연결)';
+      if (els.frAdminFoot) els.frAdminFoot.innerHTML = '등록 즉시 /franchise/ 가맹 모집 게시판에 반영 · 1차 시범 버전(이 기기 저장) <small>가맹 문의는 이 기기에서 들어온 문의만 보입니다.</small>';
+    } else {
+      if (els.frPhotoHint) els.frPhotoHint.textContent = '올린 사진은 폰에서 자동으로 줄여 압축되어 구글 시트에 저장됩니다.';
+    }
+
+    resetFrForm();
+    renderFranchiseRequests();
+  }
+
+  function switchAdminTab(name) {
+    var tab = name === 'franchise' ? 'franchise' : 'listings';
+    fstate.tab = tab;
+    var tabs = document.querySelectorAll('.admin-tab');
+    for (var i = 0; i < tabs.length; i++) {
+      var on = tabs[i].getAttribute('data-admin-tab') === tab;
+      tabs[i].classList.toggle('is-active', on);
+      tabs[i].setAttribute('aria-selected', on ? 'true' : 'false');
+      tabs[i].tabIndex = on ? 0 : -1;
+    }
+    if (els.panelListings) els.panelListings.hidden = tab !== 'listings';
+    if (els.panelFranchise) els.panelFranchise.hidden = tab !== 'franchise';
+    if (els.adminH1) els.adminH1.textContent = tab === 'franchise' ? '가맹 모집' : '매물 등록';
+    if (els.countPill) {
+      els.countPill.textContent = tab === 'franchise'
+        ? ('가맹 ' + (fstate.list || []).length + '건')
+        : ('매물 ' + S.load().length + '건');
+    }
+    if (tab === 'franchise') refreshFranchiseAdmin();
+  }
+
+  function setFrDbSub(text) {
+    if (els.frDbSub) els.frDbSub.textContent = text;
+  }
+
+  function countFrPrivate() {
+    return Object.keys(fstate.privateMap).filter(function (id) { return S.hasFranchisePrivateInfo(fstate.privateMap[id]); }).length;
+  }
+
+  function refreshFranchiseAdmin() {
+    fstate.list = S.loadFranchise();
+    renderFranchiseList();
+    if (S.dbEnabled && S.dbEnabled() && S.getAdminKey()) {
+      var key = S.getAdminKey();
+      if (fstate.dbFrOk !== false) setFrDbSub('가맹 목록 불러오는 중…');
+      S.dbFetchAdminFranchise(key).then(function (arr) {
+        fstate.dbFrOk = true;
+        var pub = [];
+        var priv = {};
+        (arr || []).forEach(function (it) {
+          if (!it) return;
+          var id = String(it.id || '').trim();
+          if (!id) return;
+          priv[id] = S.sanitizeFranchisePrivate(it);
+          var clean = S.sanitizeFranchise(it);
+          if (clean) pub.push(clean);
+        });
+        fstate.list = pub;
+        fstate.privateMap = priv;
+        try { S.saveFranchise(pub); } catch (e) { /* ignore */ }
+        S.saveFranchisePrivate(priv);
+        renderFranchiseList();
+        setFrDbSub('구글 시트에서 ' + pub.length + '건 불러옴 · 🔒 비공개 정보 ' + countFrPrivate() + '건 표시 중');
+        loadFranchiseRequests(false);
+      }).catch(function (err) {
+        var code = err && err.code;
+        if (code === 'UNKNOWN_ACTION') {
+          fstate.dbFrOk = false;
+          setFrDbSub('가맹 모집 DB(새 버전) 배포 전입니다 · 지금은 이 기기 저장 모드로 동작합니다.');
+          loadFranchiseRequests(false);
+          return;
+        }
+        if (code === 'ADMIN_DENIED' || code === 'ADMIN_REQUIRED') {
+          setFrDbSub('관리자 인증이 필요합니다. 잠금 화면에서 다시 인증해 주세요.');
+          return;
+        }
+        setFrDbSub('가맹 목록을 불러오지 못했어요: ' + S.dbErrorText(err));
+        loadFranchiseRequests(false);
+      });
+    } else {
+      loadFranchiseRequests(false);
+    }
+  }
+
+  function renderFrPhoto() {
+    if (!els.frPhotoAddBtn) return;
+    if (fstate.photo) {
+      els.frPhotoAddBtn.hidden = true;
+      els.frPhotoPreview.hidden = false;
+      els.frPhotoImg.src = fstate.photo;
+    } else {
+      els.frPhotoAddBtn.hidden = false;
+      els.frPhotoPreview.hidden = true;
+      els.frPhotoImg.removeAttribute('src');
+    }
+  }
+
+  function collectFrPrivate() {
+    return S.sanitizeFranchisePrivate({
+      managerName: els.frManagerName ? els.frManagerName.value : '',
+      managerPhone: els.frManagerPhone ? els.frManagerPhone.value : '',
+      memo: els.frMemo ? els.frMemo.value : ''
+    });
+  }
+
+  function scrollToFrForm() {
+    var el = $('franchiseForm');
+    if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    try { els.frBrandName.focus({ preventScroll: true }); } catch (e) { els.frBrandName.focus(); }
+  }
+
+  function scrollToFrList() {
+    if (els.frMyList && els.frMyList.scrollIntoView) els.frMyList.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function resetFrForm() {
+    fstate.editingId = null;
+    fstate.status = 'open';
+    fstate.photo = null;
+    if (!els.franchiseForm) return;
+    els.franchiseForm.reset();
+    ['frBrandName', 'frIndustry', 'frRegion', 'frFee', 'frTotalCost', 'frCondition', 'frRecruit', 'frDesc'].forEach(function (id) {
+      if (els[id]) els[id].classList.remove('is-error');
+    });
+    if (els.frEditBanner) els.frEditBanner.hidden = true;
+    if (els.frEditIdText) els.frEditIdText.textContent = '';
+    if (els.frCancelWrap) els.frCancelWrap.hidden = true;
+    if (els.frSubmitBtn) els.frSubmitBtn.textContent = '가맹 모집 게시판에 바로 올리기';
+    if (els.frStatusChips) syncPicks(els.frStatusChips, 'data-frstatus', fstate.status);
+    renderFrPhoto();
+    renderFranchiseList();
+  }
+
+  function startFrEdit(id) {
+    var f = null;
+    for (var i = 0; i < fstate.list.length; i++) {
+      if (fstate.list[i].id === id) { f = fstate.list[i]; break; }
+    }
+    if (!f) {
+      showToast('가맹 모집 글을 찾지 못했어요. 목록을 새로 불러올게요.');
+      refreshFranchiseAdmin();
+      return;
+    }
+    fstate.editingId = f.id;
+    fstate.status = f.status;
+    fstate.photo = S.safePhoto(f.photo);
+
+    els.frBrandName.value = f.brandName;
+    els.frIndustry.value = f.industry;
+    els.frRegion.value = f.region;
+    els.frFee.value = f.fee;
+    els.frTotalCost.value = f.totalCost;
+    els.frCondition.value = f.condition;
+    els.frRecruit.value = f.recruit;
+    els.frDesc.value = f.desc;
+
+    // 🔒 비공개 3필드는 공개 캐시가 아닌 별도 키(fstate.privateMap)에서 폼에 채운다.
+    var p = fstate.privateMap[f.id] || S.sanitizeFranchisePrivate(null);
+    els.frManagerName.value = p.managerName;
+    els.frManagerPhone.value = p.managerPhone;
+    els.frMemo.value = p.memo;
+
+    syncPicks(els.frStatusChips, 'data-frstatus', fstate.status);
+    renderFrPhoto();
+
+    els.frEditBanner.hidden = false;
+    els.frEditIdText.textContent = f.id;
+    els.frCancelWrap.hidden = false;
+    els.frSubmitBtn.textContent = '수정 내용 저장하기';
+    renderFranchiseList();
+    scrollToFrForm();
+  }
+
+  function onFranchiseSubmit() {
+    var brandName = els.frBrandName.value.trim();
+    var industry = els.frIndustry.value.trim();
+    var region = els.frRegion.value.trim();
+    if (!brandName) { fieldError(els.frBrandName, '2. 브랜드명을 적어 주세요.'); return; }
+    if (!industry) { fieldError(els.frIndustry, '3. 업종을 적어 주세요. 예) 필라테스 · 카페'); return; }
+    if (!region) { fieldError(els.frRegion, '4. 모집 지역을 적어 주세요. 예) 진주시 가좌동'); return; }
+
+    var now = new Date().toISOString();
+    var payload = {
+      brandName: brandName,
+      industry: industry,
+      region: region,
+      fee: els.frFee.value.trim(),
+      totalCost: els.frTotalCost.value.trim(),
+      condition: els.frCondition.value.trim(),
+      recruit: els.frRecruit.value.trim(),
+      status: fstate.status,
+      desc: els.frDesc.value.trim(),
+      photo: fstate.photo,
+      updatedAt: now
+    };
+    // 🔒 비공개 3필드 — 공개 payload(franchise)에는 섞지 않고 따로 전달·보관한다.
+    var privPayload = collectFrPrivate();
+    var editing = !!fstate.editingId;
+    var prevItem = null;
+    if (editing) {
+      for (var i = 0; i < fstate.list.length; i++) {
+        if (fstate.list[i].id === fstate.editingId) { prevItem = fstate.list[i]; break; }
+      }
+      if (!prevItem) {
+        showToast('수정할 가맹 모집 글을 찾지 못했어요. 목록을 새로 불러올게요.');
+        resetFrForm();
+        refreshFranchiseAdmin();
+        return;
+      }
+    }
+
+    var afterSave = function (savedPub, savedPriv) {
+      var list = fstate.list.slice();
+      var at = -1;
+      for (var k = 0; k < list.length; k++) { if (list[k].id === savedPub.id) { at = k; break; } }
+      if (at === -1) list.push(savedPub); else list[at] = savedPub;
+      fstate.list = list;
+      try { S.saveFranchise(list); } catch (e) { /* ignore */ }
+      fstate.privateMap[savedPub.id] = S.sanitizeFranchisePrivate(savedPriv);
+      S.saveFranchisePrivate(fstate.privateMap);
+      resetFrForm();
+      refreshFranchiseAdmin();
+      showToast(S.esc(savedPub.id) + (editing ? ' 가맹 모집글 수정 내용을 저장했어요.' : ' 가맹 모집글을 등록했어요!') +
+        ' <a href="../franchise/?open=' + encodeURIComponent(savedPub.id) + '" target="_blank" rel="noopener">가맹 게시판에서 보기 →</a>', true);
+      scrollToFrList();
+    };
+
+    var dbOn = !!(S.dbEnabled && S.dbEnabled());
+    var key = S.getAdminKey();
+
+    if (dbOn && key) {
+      var dbItem = editing
+        ? Object.assign({}, prevItem, payload, privPayload, { id: prevItem.id })
+        : Object.assign({ id: S.nextFranchiseId(fstate.list), createdAt: now }, payload, privPayload);
+      els.frSubmitBtn.disabled = true;
+      S.dbSaveFranchise(dbItem, key).then(function (res) {
+        var saved = res && res.franchise ? res.franchise : null;
+        if (!saved) {
+          var e = new Error('저장 결과를 읽지 못했습니다.');
+          e.code = 'BAD_RESPONSE';
+          throw e;
+        }
+        afterSave(saved, (res && res.private) || privPayload);
+        setFrDbSub('구글 시트에 저장됨 · ' + fstate.list.length + '건');
+      }).catch(function (err) {
+        if (err && err.code === 'UNKNOWN_ACTION') {
+          // 아직 새 버전 배포 전 → 이 기기에만 저장하고 안내
+          var pub = S.sanitizeFranchise(Object.assign({}, dbItem, privPayload));
+          if (pub) {
+            afterSave(pub, privPayload);
+          } else {
+            showToast('저장하지 못했어요. 입력 내용을 확인해 주세요.');
+          }
+          setFrDbSub('가맹 모집 DB(새 버전) 배포 전이라 이 기기에만 저장했어요.');
+          return;
+        }
+        showToast(S.esc(S.dbErrorText(err)));
+      }).then(function () {
+        els.frSubmitBtn.disabled = false;
+      });
+      return;
+    }
+
+    // 로컬 저장 모드
+    var id = editing ? prevItem.id : S.nextFranchiseId(fstate.list);
+    var item = Object.assign(
+      editing ? { id: id, createdAt: prevItem.createdAt } : { id: id, createdAt: now },
+      payload, privPayload
+    );
+    var pubSaved = S.sanitizeFranchise(item);
+    afterSave(pubSaved, privPayload);
+  }
+
+  function toggleFrStatus(id) {
+    var f = null;
+    for (var i = 0; i < fstate.list.length; i++) {
+      if (fstate.list[i].id === id) { f = fstate.list[i]; break; }
+    }
+    if (!f) return;
+    var next = f.status === 'closed' ? 'open' : 'closed';
+    var done = function (msg) {
+      if (fstate.editingId === id) { fstate.status = next; syncPicks(els.frStatusChips, 'data-frstatus', next); }
+      renderFranchiseList();
+      showToast(msg);
+    };
+    var dbOn = !!(S.dbEnabled && S.dbEnabled());
+    var key = S.getAdminKey();
+
+    if (dbOn && key) {
+      // 공개 필드만 보내 부분 수정 → 서버가 사진·비공개 3필드 등 기존 값 유지
+      S.dbSaveFranchise({ id: f.id, status: next, updatedAt: new Date().toISOString() }, key).then(function (res) {
+        var saved = (res && res.franchise) || S.sanitizeFranchise(Object.assign({}, f, { status: next }));
+        for (var k = 0; k < fstate.list.length; k++) { if (fstate.list[k].id === id) { fstate.list[k] = saved; break; } }
+        try { S.saveFranchise(fstate.list); } catch (e) { /* ignore */ }
+        if (res && res.private) { fstate.privateMap[id] = S.sanitizeFranchisePrivate(res.private); S.saveFranchisePrivate(fstate.privateMap); }
+        done(next === 'closed' ? '마감으로 내렸어요. 가맹 게시판에도 바로 반영됩니다.' : '모집중으로 되돌렸어요. 가맹 게시판에도 바로 반영됩니다.');
+      }).catch(function (err) {
+        if (err && err.code === 'UNKNOWN_ACTION') {
+          f.status = next;
+          f.updatedAt = new Date().toISOString();
+          try { S.saveFranchise(fstate.list); } catch (e) { /* ignore */ }
+          done(next === 'closed' ? '마감으로 내렸어요. (이 기기 저장)' : '모집중으로 되돌렸어요. (이 기기 저장)');
+          return;
+        }
+        showToast(S.esc(S.dbErrorText(err)));
+      });
+      return;
+    }
+
+    f.status = next;
+    f.updatedAt = new Date().toISOString();
+    try { S.saveFranchise(fstate.list); } catch (e) { showToast(quotaText(e)); return; }
+    done(next === 'closed' ? '마감으로 내렸어요. 가맹 게시판에도 바로 반영됩니다.' : '모집중으로 되돌렸어요. 가맹 게시판에도 바로 반영됩니다.');
+  }
+
+  function removeFranchise(id) {
+    var f = null;
+    for (var i = 0; i < fstate.list.length; i++) {
+      if (fstate.list[i].id === id) { f = fstate.list[i]; break; }
+    }
+    if (!f) return;
+    if (!window.confirm('‘' + (f.brandName || '가맹 모집 글') + '’ 가맹 모집 글을 삭제할까요?\n삭제한 글은 되돌릴 수 없어요.')) return;
+
+    var afterDelete = function () {
+      fstate.list = fstate.list.filter(function (x) { return x.id !== id; });
+      try { S.saveFranchise(fstate.list); } catch (e) { /* ignore */ }
+      delete fstate.privateMap[id];
+      S.saveFranchisePrivate(fstate.privateMap);
+      if (fstate.editingId === id) resetFrForm();
+      renderFranchiseList();
+      if (fstate.tab === 'franchise' && els.countPill) els.countPill.textContent = '가맹 ' + fstate.list.length + '건';
+      showToast('가맹 모집 글을 삭제했어요.');
+    };
+
+    var dbOn = !!(S.dbEnabled && S.dbEnabled());
+    var key = S.getAdminKey();
+    if (dbOn && key) {
+      S.dbDeleteFranchise(id, key).then(afterDelete).catch(function (err) {
+        if (err && err.code === 'UNKNOWN_ACTION') {
+          afterDelete();
+          showToast('가맹 모집 DB(새 버전) 배포 전이라 이 기기에서만 삭제했어요.');
+          return;
+        }
+        showToast(S.esc(S.dbErrorText(err)));
+      });
+      return;
+    }
+    afterDelete();
+  }
+
+  function frItemHTML(f) {
+    var st = S.frStatusMeta(f.status);
+    var photo = S.safePhoto(f.photo);
+    var title = S.esc(f.brandName || '브랜드명 없음');
+    var meta = [f.industry, f.region, f.id].filter(Boolean).map(S.esc).join(' · ');
+    var price = [f.fee, f.totalCost].filter(Boolean).map(S.esc).join(' · ') || '가맹비 문의';
+    var p = fstate.privateMap[f.id];
+    var pRows = [];
+    if (p) {
+      if (p.managerName) pRows.push('<li class="pv-row"><span class="pv-k">담당자</span><span class="pv-v">' + S.esc(p.managerName) + '</span></li>');
+      if (p.managerPhone) pRows.push('<li class="pv-row"><span class="pv-k">담당자 연락처</span><span class="pv-v">' + S.esc(p.managerPhone) + '</span></li>');
+      if (p.memo) pRows.push('<li class="pv-row"><span class="pv-k">협의 메모</span><span class="pv-v pv-memo">' + S.esc(p.memo) + '</span></li>');
+    }
+    var tel = p ? phoneHref(p.managerPhone) : '';
+    var priv = p && S.hasFranchisePrivateInfo(p) ? (
+      '<div class="a-priv">' +
+        '<div class="a-priv-head"><span class="a-lock">🔒 비공개</span><span class="a-lock-sub">손님 화면 비노출</span></div>' +
+        '<ul class="pv-list">' + pRows.join('') + '</ul>' +
+        (tel ? '<div class="pv-links">' +
+          '<a class="pv-link pv-tel" href="tel:' + tel + '">' + S.icon('phone') + '<span>담당자 전화</span></a>' +
+          '<a class="pv-link pv-sms" href="sms:' + tel + '">' + S.icon('sms') + '<span>담당자 문자</span></a>' +
+        '</div>' : '') +
+      '</div>') : '';
+    var isClosed = f.status === 'closed';
+
+    return '' +
+      '<article class="a-item' + (fstate.editingId === f.id ? ' is-editing' : '') + '" data-id="' + S.esc(f.id) + '">' +
+        '<div class="a-thumb" style="--c1:#0B2545;--c2:#16508f">' +
+          (photo ? '<img src="' + photo + '" alt="">' : S.icon('shop')) +
+        '</div>' +
+        '<div class="a-info">' +
+          '<div class="a-badges">' +
+            '<span class="badge ' + st.cls + '">' + st.label + '</span>' +
+            '<span class="badge bd-fr">가맹 모집</span>' +
+          '</div>' +
+          '<h3 class="a-title">' + title + '</h3>' +
+          '<p class="a-meta">' + meta + '</p>' +
+          '<p class="a-price">' + price + '</p>' +
+        '</div>' +
+        priv +
+        '<div class="a-actions">' +
+          '<button type="button" data-fact="edit">수정</button>' +
+          '<button type="button" data-fact="toggle" class="' + (isClosed ? 'act-unhide' : '') + '">' + (isClosed ? '모집중으로 되돌리기' : '마감으로 내리기') + '</button>' +
+          '<a class="act-view" href="../franchise/?open=' + encodeURIComponent(f.id) + '" target="_blank" rel="noopener">가맹 게시판에서 보기</a>' +
+          '<button type="button" data-fact="delete" class="act-del">삭제</button>' +
+        '</div>' +
+      '</article>';
+  }
+
+  function renderFranchiseList() {
+    if (!els.frAdminList) return;
+    var list = (fstate.list || []).slice().sort(S.byNewest);
+    if (els.frCount) els.frCount.textContent = '(' + list.length + '건)';
+    if (fstate.tab === 'franchise' && els.countPill) els.countPill.textContent = '가맹 ' + list.length + '건';
+    if (!list.length) {
+      els.frAdminList.innerHTML = '<p class="a-empty">아직 등록된 가맹 모집 글이 없어요.<br>위에서 첫 가맹 모집 글을 올려 보세요. 게시판(/franchise/)은 글이 없을 때 ‘모집 준비 중’ 안내를 보여 줍니다.</p>';
+      return;
+    }
+    els.frAdminList.innerHTML = list.map(frItemHTML).join('');
+  }
+
+  /* ---------- 들어온 가맹 문의 목록 ---------- */
+  function frFmtTime(iso) {
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return '';
+    function pad(n) { return (n < 10 ? '0' : '') + n; }
+    return d.getFullYear() + '.' + pad(d.getMonth() + 1) + '.' + pad(d.getDate()) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+  }
+
+  function frReqHTML(r) {
+    var brand = r.brandName ? S.esc(r.brandName) : '일반 문의';
+    var tel = phoneHref(r.phone);
+    var meta = [r.name, r.phone, r.region].filter(Boolean).map(S.esc).join(' · ');
+    return '<article class="frq-item" data-id="' + S.esc(r.id || '') + '">' +
+      '<div class="frq-top">' +
+        '<span class="frq-brand">' + brand + '</span>' +
+        '<span class="frq-time">' + S.esc(frFmtTime(r.createdAt)) + '</span>' +
+      '</div>' +
+      '<p class="frq-name">' + meta + '</p>' +
+      (r.memo ? '<p class="frq-memo">' + S.esc(r.memo) + '</p>' : '') +
+      (tel ? '<div class="frq-links">' +
+        '<a class="frq-tel" href="tel:' + tel + '">전화하기</a>' +
+        '<a class="frq-sms" href="sms:' + tel + '">문자하기</a>' +
+      '</div>' : '') +
+    '</article>';
+  }
+
+  function renderFranchiseRequests() {
+    if (!els.frReqList) return;
+    var dbOn = !!(S.dbEnabled && S.dbEnabled());
+    var useDb = dbOn && fstate.reqDbOk === true;
+    var arr = useDb ? (fstate.dbRequests || []) : S.loadFranchiseRequests();
+    arr = arr.slice().sort(function (a, b) {
+      var x = String(a && a.createdAt || ''), y = String(b && b.createdAt || '');
+      if (x === y) return 0;
+      return x < y ? 1 : -1;
+    });
+    if (els.frReqCount) els.frReqCount.textContent = '(' + arr.length + '건)';
+    if (!arr.length) {
+      els.frReqList.innerHTML = '<p class="a-empty">아직 들어온 가맹 문의가 없어요.<br>손님이 /franchise/ 문의 폼을 보내면 이곳에 바로 보입니다.</p>';
+      return;
+    }
+    els.frReqList.innerHTML = arr.map(frReqHTML).join('');
+  }
+
+  function loadFranchiseRequests(announce) {
+    if (!els.frReqList) return Promise.resolve();
+    renderFranchiseRequests();
+    if (!(S.dbEnabled && S.dbEnabled())) return Promise.resolve();
+    var key = S.getAdminKey();
+    if (!key || fstate.reqLoading) return Promise.resolve();
+    fstate.reqLoading = true;
+    return S.dbFetchFranchiseRequests(key).then(function (arr) {
+      fstate.reqDbOk = true;
+      fstate.dbRequests = arr || [];
+      if (els.frReqStatus) els.frReqStatus.textContent = '구글 시트에서 ' + fstate.dbRequests.length + '건 불러옴';
+      renderFranchiseRequests();
+      if (announce) showToast('가맹 문의 ' + fstate.dbRequests.length + '건을 불러왔어요.');
+    }).catch(function (err) {
+      var code = err && err.code;
+      if (code === 'UNKNOWN_ACTION') {
+        fstate.reqDbOk = false;
+        if (els.frReqStatus) els.frReqStatus.textContent = '가맹 문의 DB(새 버전) 배포 전이라 이 기기에 저장된 문의만 보입니다.';
+      } else if (code === 'ADMIN_DENIED' || code === 'ADMIN_REQUIRED') {
+        if (els.frReqStatus) els.frReqStatus.textContent = '관리자 인증이 필요합니다.';
+      } else {
+        if (els.frReqStatus) els.frReqStatus.textContent = '가맹 문의를 불러오지 못했어요: ' + S.dbErrorText(err);
+      }
+      renderFranchiseRequests();
+      if (announce) showToast('가맹 문의를 불러오지 못했어요.');
+    }).then(function () { fstate.reqLoading = false; });
   }
 
   function showToast(html, isHtml) {

@@ -12,6 +12,15 @@
   /* 🔒 대표님 전용 비공개 관리 필드 5개 — 손님 화면·공개 캐시에서는 사용하지 않는다. */
   var PRIVATE_FIELDS = ['ownerName', 'ownerPhone', 'unitNo', 'addressDetail', 'ownerMemo'];
 
+  /* ================= 가맹점주 모집 게시판 (/franchise/) 저장소 키 =================
+     - 공개 캐시: superman_franchise_v1 (공개 13필드만)
+     - 🔒 비공개 3필드(브랜드 측 담당자·협의 메모): superman_franchise_admin_private_v1 (관리자 화면 전용)
+     - 가맹 문의 접수: superman_franchise_requests_v1 (DB 미연결 시 이 기기 저장용) */
+  var FR_KEY = 'superman_franchise_v1';
+  var FR_PRIVATE_KEY = 'superman_franchise_admin_private_v1';
+  var FR_REQ_KEY = 'superman_franchise_requests_v1';
+  var FRANCHISE_PRIVATE_FIELDS = ['managerName', 'managerPhone', 'memo'];
+
   var CATS = {
     room: {
       key: 'room', label: '경상대 원룸', short: '원룸', tile: '경상대 원룸',
@@ -36,6 +45,13 @@
     new: { key: 'new', label: '신규', cls: 'st-new' },
     hot: { key: 'hot', label: '급매', cls: 'st-hot' },
     done: { key: 'done', label: '거래완료', cls: 'st-done' }
+  };
+
+  /* 가맹 모집 글 상태 — open 모집중 · soon 준비중 · closed 마감 */
+  var FR_STATUS = {
+    open: { key: 'open', label: '모집중', cls: 'fr-open' },
+    soon: { key: 'soon', label: '준비중', cls: 'fr-soon' },
+    closed: { key: 'closed', label: '마감', cls: 'fr-closed' }
   };
 
   var ICONS = {
@@ -451,6 +467,169 @@
     return '구글 시트 DB 요청을 처리하지 못했습니다. 잠시 후 다시 시도해 주세요.';
   }
 
+  /* ================= 가맹점주 모집 게시판 (/franchise/) =================
+     공개 13필드만 sanitizeFranchise 로 통과시키고, 🔒 비공개 3필드는 별도 키에만 저장한다. */
+
+  function frStatusMeta(key) {
+    return FR_STATUS[key] || FR_STATUS.open;
+  }
+
+  function sanitizeFranchise(f) {
+    if (!f || typeof f !== 'object') return null;
+    var id = String(f.id || '').trim();
+    if (!id) return null;
+    return {
+      id: id,
+      brandName: String(f.brandName || ''),
+      industry: String(f.industry || ''),
+      region: String(f.region || ''),
+      fee: String(f.fee || ''),
+      totalCost: String(f.totalCost || ''),
+      condition: String(f.condition || ''),
+      recruit: String(f.recruit || ''),
+      status: FR_STATUS[f.status] ? f.status : 'open',
+      desc: String(f.desc || ''),
+      photo: safePhoto(f.photo),
+      createdAt: String(f.createdAt || ''),
+      updatedAt: String(f.updatedAt || f.createdAt || '')
+    };
+  }
+
+  function sanitizeFranchisePrivate(v) {
+    var o = {};
+    for (var i = 0; i < FRANCHISE_PRIVATE_FIELDS.length; i++) {
+      var f = FRANCHISE_PRIVATE_FIELDS[i];
+      o[f] = String((v && v[f] != null) ? v[f] : '').trim();
+    }
+    return o;
+  }
+
+  function hasFranchisePrivateInfo(v) {
+    if (!v) return false;
+    for (var i = 0; i < FRANCHISE_PRIVATE_FIELDS.length; i++) {
+      if (String(v[FRANCHISE_PRIVATE_FIELDS[i]] == null ? '' : v[FRANCHISE_PRIVATE_FIELDS[i]]).trim()) return true;
+    }
+    return false;
+  }
+
+  function loadFranchise() {
+    var raw = null;
+    try { raw = global.localStorage.getItem(FR_KEY); } catch (e) { raw = null; }
+    if (raw == null) return [];
+    try {
+      var arr = JSON.parse(raw);
+      return Array.isArray(arr) ? arr.map(sanitizeFranchise).filter(Boolean) : [];
+    } catch (e) { return []; }
+  }
+
+  function saveFranchise(arr) {
+    try {
+      global.localStorage.setItem(FR_KEY, JSON.stringify((arr || []).map(sanitizeFranchise).filter(Boolean)));
+    } catch (e) {
+      var quota = e && (e.name === 'QuotaExceededError' || e.name === 'NS_ERROR_DOM_QUOTA_REACHED' || e.code === 22 || e.code === 1014);
+      var err = new Error(quota ? 'STORAGE_FULL' : 'STORAGE_FAIL');
+      err.code = quota ? 'STORAGE_FULL' : 'STORAGE_FAIL';
+      throw err;
+    }
+  }
+
+  function loadFranchisePrivate() {
+    var raw = null;
+    try { raw = global.localStorage.getItem(FR_PRIVATE_KEY); } catch (e) { raw = null; }
+    if (!raw) return {};
+    try {
+      var obj = JSON.parse(raw);
+      var out = {};
+      if (obj && typeof obj === 'object' && !Array.isArray(obj)) {
+        Object.keys(obj).forEach(function (id) {
+          var key = String(id || '').trim();
+          if (key) out[key] = sanitizeFranchisePrivate(obj[id]);
+        });
+      }
+      return out;
+    } catch (e) { return {}; }
+  }
+
+  function saveFranchisePrivate(map) {
+    var clean = {};
+    if (map && typeof map === 'object') {
+      Object.keys(map).forEach(function (id) {
+        var key = String(id || '').trim();
+        if (key) clean[key] = sanitizeFranchisePrivate(map[key]);
+      });
+    }
+    try { global.localStorage.setItem(FR_PRIVATE_KEY, JSON.stringify(clean)); return true; } catch (e) { return false; }
+  }
+
+  function nextFranchiseId(list) {
+    var year = String(new Date().getFullYear());
+    var max = 0;
+    (list || []).forEach(function (f) {
+      var m = new RegExp('^FR-' + year + '-(\\d+)$').exec(String(f && f.id || ''));
+      if (m) max = Math.max(max, parseInt(m[1], 10) || 0);
+    });
+    return 'FR-' + year + '-' + String(max + 1).padStart(3, '0');
+  }
+
+  function loadFranchiseRequests() {
+    try {
+      var raw = global.localStorage.getItem(FR_REQ_KEY);
+      if (!raw) return [];
+      var arr = JSON.parse(raw);
+      return Array.isArray(arr) ? arr.filter(function (r) { return r && typeof r === 'object'; }) : [];
+    } catch (e) { return []; }
+  }
+
+  function saveFranchiseRequests(arr) {
+    try { global.localStorage.setItem(FR_REQ_KEY, JSON.stringify(arr || [])); return true; } catch (e) { return false; }
+  }
+
+  /* 공개 가맹 목록 (action=franchise_list) — 공개 13필드만, 이 기기 캐시(FR_KEY)에 저장 */
+  function dbFetchFranchiseList() {
+    if (!dbEnabled()) return Promise.resolve(null);
+    return dbRequest('GET', 'franchise_list', null).then(function (data) {
+      var arr = Array.isArray(data.franchises) ? data.franchises : [];
+      var clean = arr.map(sanitizeFranchise).filter(Boolean);
+      try { global.localStorage.setItem(FR_KEY, JSON.stringify(clean)); } catch (e) { /* 저장 공간이 부족해도 화면 표시는 됨 */ }
+      return clean;
+    });
+  }
+
+  /* 🔒 관리자 키 필요: 비공개 3필드까지 포함한 전체 가맹 목록 (action=admin_franchise_list) */
+  function dbFetchAdminFranchise(key) {
+    return dbRequest('GET', 'admin_franchise_list', { key: key != null ? key : getAdminKey() })
+      .then(function (data) { return Array.isArray(data.franchises) ? data.franchises : []; });
+  }
+
+  /* 가맹 모집 글 저장(없으면 추가, 있으면 수정) → { franchise: 공개 글, private: 비공개 3필드 } */
+  function dbSaveFranchise(item, key) {
+    return dbRequest('POST', 'save_franchise', null, {
+      action: 'save_franchise', key: key != null ? key : getAdminKey(), franchise: item
+    }).then(function (data) {
+      return {
+        franchise: data.franchise ? sanitizeFranchise(data.franchise) : null,
+        'private': data['private'] ? sanitizeFranchisePrivate(data['private']) : null
+      };
+    });
+  }
+
+  function dbDeleteFranchise(id, key) {
+    return dbRequest('POST', 'delete_franchise', null, {
+      action: 'delete_franchise', key: key != null ? key : getAdminKey(), id: id
+    }).then(function (data) { return data.deleted; });
+  }
+
+  /* 가맹 문의 접수 (공개) */
+  function dbSubmitFranchiseRequest(rec) {
+    return dbRequest('POST', 'submit_franchise_request', null, { action: 'submit_franchise_request', request: rec });
+  }
+
+  /* 가맹 문의 목록 (관리자 키 필요) */
+  function dbFetchFranchiseRequests(key) {
+    return dbRequest('GET', 'franchise_requests', { key: key != null ? key : getAdminKey() })
+      .then(function (data) { return Array.isArray(data.requests) ? data.requests : []; });
+  }
+
   global.SupermanStore = {
     KEY: KEY,
     PRIVATE_KEY: PRIVATE_KEY,
@@ -493,6 +672,30 @@
     dbSaveListing: dbSaveListing,
     dbDeleteListing: dbDeleteListing,
     dbSubmitRequest: dbSubmitRequest,
-    dbFetchRequests: dbFetchRequests
+    dbFetchRequests: dbFetchRequests,
+
+    /* 가맹점주 모집 게시판 (/franchise/) */
+    FR_KEY: FR_KEY,
+    FR_PRIVATE_KEY: FR_PRIVATE_KEY,
+    FR_REQ_KEY: FR_REQ_KEY,
+    FRANCHISE_PRIVATE_FIELDS: FRANCHISE_PRIVATE_FIELDS,
+    FR_STATUS: FR_STATUS,
+    frStatusMeta: frStatusMeta,
+    sanitizeFranchise: sanitizeFranchise,
+    sanitizeFranchisePrivate: sanitizeFranchisePrivate,
+    hasFranchisePrivateInfo: hasFranchisePrivateInfo,
+    loadFranchise: loadFranchise,
+    saveFranchise: saveFranchise,
+    loadFranchisePrivate: loadFranchisePrivate,
+    saveFranchisePrivate: saveFranchisePrivate,
+    nextFranchiseId: nextFranchiseId,
+    loadFranchiseRequests: loadFranchiseRequests,
+    saveFranchiseRequests: saveFranchiseRequests,
+    dbFetchFranchiseList: dbFetchFranchiseList,
+    dbFetchAdminFranchise: dbFetchAdminFranchise,
+    dbSaveFranchise: dbSaveFranchise,
+    dbDeleteFranchise: dbDeleteFranchise,
+    dbSubmitFranchiseRequest: dbSubmitFranchiseRequest,
+    dbFetchFranchiseRequests: dbFetchFranchiseRequests
   };
 })(window);

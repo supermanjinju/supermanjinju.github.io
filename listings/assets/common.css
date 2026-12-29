@@ -242,6 +242,28 @@ a {
   border: 1px solid #e3c578;
 }
 
+/* 가맹점주 모집 상태 배지 (franchise · admin 가맹 모집 탭 공통) */
+.fr-open {
+  background: #18794e;
+  color: #fff;
+}
+
+.fr-soon {
+  background: #c8a24a;
+  color: #0b2545;
+}
+
+.fr-closed {
+  background: #55657a;
+  color: #fff;
+}
+
+.bd-fr {
+  background: #fff6dc;
+  color: #7a5a10;
+  border: 1px solid #e3c578;
+}
+
 /* ---------- 푸터 ---------- */
 .site-foot {
   background: var(--navy-950);
