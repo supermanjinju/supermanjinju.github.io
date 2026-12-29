@@ -6,4 +6,4 @@
      구글 시트 '슈퍼맨부동산_매물판_DB' 와 실시간으로 동기화됩니다.
    - 배포 방법: work/superman-listings-apps-script/README.md
    예) window.SUPERMAN_DB_URL = 'https://script.google.com/macros/s/AKfycb.../exec'; */
-window.SUPERMAN_DB_URL = '';
+window.SUPERMAN_DB_URL = 'https://script.google.com/macros/s/AKfycbwJx6SnsBpVTlmKFetYV6KjRlY5uH3gkgIHYGIRLkqZJ85i003c6bYFj4PLFy_4h8aGaA/exec';
