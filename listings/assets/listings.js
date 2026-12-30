@@ -7,6 +7,16 @@
 
   var S = window.SupermanStore;
   var state = { filter: 'all', sort: 'new', query: '' };
+  /* 필터 칩 정의 (2026-12-30 개편: 전체 · 원·투룸 · 상가 · 건물·토지 · 경매)
+     - cats: null이면 전체, 배열이면 해당 분류들을 함께 보여 준다.
+     - 'building'/'land'는 2x2 타일 바로가기에서 쓰는 단일 분류 필터(칩은 'building_land'로 묶임). */
+  var FILTERS = {
+    all: { short: '전체', cats: null },
+    room: { short: '원·투룸', cats: ['room'] },
+    shop: { short: '상가', cats: ['shop'] },
+    building_land: { short: '건물·토지', cats: ['building', 'land'] },
+    auction: { short: '경매', cats: ['auction'] }
+  };
   var listings = [];
   var lastFocus = null;
 
@@ -213,12 +223,24 @@
   }
 
   function renderChips() {
+    var active = chipFor(state.filter);
     var chips = els.filterRow.querySelectorAll('.chip');
     for (var i = 0; i < chips.length; i++) {
-      var on = chips[i].getAttribute('data-filter') === state.filter;
+      var on = chips[i].getAttribute('data-filter') === active;
       chips[i].classList.toggle('is-active', on);
       chips[i].setAttribute('aria-pressed', on ? 'true' : 'false');
     }
+  }
+
+  function filterMeta(f) {
+    if (FILTERS[f]) return FILTERS[f];
+    if (S.CATS[f]) return { short: S.CATS[f].short, cats: [f] };
+    return FILTERS.all;
+  }
+
+  function chipFor(f) {
+    if (f === 'building' || f === 'land') return 'building_land';
+    return FILTERS[f] ? f : 'all';
   }
 
   function matchesQuery(l, q) {
@@ -236,8 +258,9 @@
 
   function visible() {
     var q = state.query.trim();
+    var cats = filterMeta(state.filter).cats;
     var arr = listings.filter(function (l) {
-      return state.filter === 'all' || l.category === state.filter;
+      return !cats || cats.indexOf(l.category) !== -1;
     }).filter(function (l) {
       return matchesQuery(l, q);
     });
@@ -318,9 +341,10 @@
   function renderGrid() {
     var arr = visible();
     var q = state.query.trim();
+    var fm = filterMeta(state.filter);
 
     var summary = '총 ' + arr.length + '건';
-    if (state.filter !== 'all') summary += ' · ' + S.catMeta(state.filter).short;
+    if (state.filter !== 'all') summary += ' · ' + fm.short;
     if (q) summary += ' · ‘' + q + '’ 검색';
     els.listSummary.textContent = summary;
 
@@ -333,9 +357,10 @@
           '<p>다른 키워드로 검색하거나 검색어를 지워 보세요.<br>예) 가좌동, SM-2026, 원룸, 상가, 월세</p>' +
           '<button type="button" data-empty-act="clear-q">검색어 지우기</button>';
       } else if (state.filter !== 'all') {
+        var isAuction = state.filter === 'auction';
         els.empty.innerHTML =
-          '<strong>등록된 ' + S.catMeta(state.filter).short + ' 매물이 아직 없어요</strong>' +
-          '<p>새 매물이 등록되면 이곳에 바로 보입니다.</p>' +
+          '<strong>등록된 ' + (isAuction ? '경매 물건' : fm.short + ' 매물') + '이 아직 없어요</strong>' +
+          '<p>' + (isAuction ? '법원 경매·공매 물건이 등록되면 이곳에 바로 보입니다.' : '새 매물이 등록되면 이곳에 바로 보입니다.') + '</p>' +
           '<button type="button" data-empty-act="show-all">전체 매물 보기</button>';
       } else {
         els.empty.innerHTML =
