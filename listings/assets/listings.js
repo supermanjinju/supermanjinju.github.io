@@ -252,14 +252,17 @@
     return S.statusMeta(l && l.status).label;
   }
 
-  /* 상세 모달 표 라벨 — 경매(auction)만 경매 용어로 바꾸고 일반 매물은 기존 라벨 유지 */
+  /* 상세 모달 표 라벨 — 경매(auction)만 경매 용어로 바꾸고 일반 매물은 기존 라벨 유지
+     · 법원 경매: '층수 · 매각기일'
+     · 온비드 공매: 층수 대신 입찰기간을 보여 주므로 '입찰일' */
   function specLabels(l) {
     if (l && l.category === 'auction') {
+      var isPublic = S.auctionKind(l) === 'public';
       return {
         top: '최저가',
         sub: '유찰 · 감정가',
         area: '면적',
-        floor: '층수 · 매각기일'
+        floor: isPublic ? '입찰일' : '층수 · 매각기일'
       };
     }
     return {
@@ -317,15 +320,19 @@
 
   function cardHTML(l) {
     var c = S.catMeta(l.category);
+    /* 경매(auction)는 법원 경매 / 온비드 공매를 나눠 타일 글씨·분류 배지·타일 색을 바꾼다. */
+    var am = (l.category === 'auction') ? S.auctionMeta(l) : null;
     var st = S.statusMeta(l.status);
     var photo = S.safePhoto(l.photo) || (l.sample ? S.safeImage(l.image) : '');
     var title = S.esc(l.title || '제목 없음');
     var region = S.esc(l.region || '');
-    var catLabel = S.esc(c.label);
+    var catLabel = S.esc(am ? am.label : c.label);
+    var c1 = am ? am.c1 : c.c1;
+    var c2 = am ? am.c2 : c.c2;
 
     var meta = '';
     if (region) meta += '<li class="m-region">' + region + '</li>';
-    meta += '<li class="m-cat">' + catLabel + '</li>';
+    meta += '<li class="m-cat' + (am ? ' m-cat-ak m-cat-ak-' + am.key : '') + '">' + catLabel + '</li>';
     // 매물번호(id) — 카드 태그 줄 오른쪽 끝에 표시 (2026-12-29 대표님 요청). 공개 필드만 사용.
     if (l.id) meta += '<li class="m-id"><span class="m-id-k">매물번호</span><span class="m-id-v">' + S.esc(l.id) + '</span></li>';
 
@@ -342,10 +349,10 @@
 
     return '' +
       '<article class="card' + (l.status === 'done' ? ' is-done' : '') + '" data-id="' + S.esc(l.id) + '">' +
-        '<div class="card-media cat-' + c.key + '" style="--c1:' + c.c1 + ';--c2:' + c.c2 + '">' +
+        '<div class="card-media cat-' + c.key + (am ? ' is-ak-' + am.key : '') + '" style="--c1:' + c1 + ';--c2:' + c2 + '">' +
           (photo
             ? '<img src="' + photo + '" alt="" loading="lazy">'
-            : '<span class="card-icon">' + S.tileIcon(c.icon) + '</span>') +
+            : '<span class="card-icon">' + S.tileIcon(c.icon, am ? am.key : '') + '</span>') +
           '<div class="card-scrim"></div>' +
           '<div class="card-badges">' +
             '<span class="badge ' + st.cls + '">' + S.esc(statusLabel(l)) + '</span>' +
@@ -410,16 +417,20 @@
 
     lastFocus = document.activeElement;
     var c = S.catMeta(l.category);
+    var am = (l.category === 'auction') ? S.auctionMeta(l) : null;
     var st = S.statusMeta(l.status);
     var photo = S.safePhoto(l.photo) || (l.sample ? S.safeImage(l.image) : '');
+    var catLabel = am ? am.label : c.label;
 
     els.mMedia.classList.remove('cat-room', 'cat-shop', 'cat-building', 'cat-land', 'cat-auction');
+    els.mMedia.classList.remove('is-ak-court', 'is-ak-public');
     els.mMedia.classList.add('cat-' + c.key);
-    els.mMedia.style.setProperty('--c1', c.c1);
-    els.mMedia.style.setProperty('--c2', c.c2);
+    if (am) els.mMedia.classList.add('is-ak-' + am.key);
+    els.mMedia.style.setProperty('--c1', am ? am.c1 : c.c1);
+    els.mMedia.style.setProperty('--c2', am ? am.c2 : c.c2);
     els.mMedia.innerHTML = (photo
       ? '<img src="' + photo + '" alt="' + S.esc(l.title || '매물 사진') + '">'
-      : '<span class="m-icon">' + S.tileIcon(c.icon) + '</span>') +
+      : '<span class="m-icon">' + S.tileIcon(c.icon, am ? am.key : '') + '</span>') +
       '<div class="card-scrim"></div>';
 
     els.mBadges.innerHTML =
@@ -427,7 +438,7 @@
       (l.sample ? '<span class="badge bd-sample">[예시]</span>' : '');
 
     els.mTitle.textContent = l.title || '제목 없음';
-    els.mRegion.textContent = [c.label, l.region, l.id].filter(Boolean).join(' · ');
+    els.mRegion.textContent = [catLabel, l.region, l.id].filter(Boolean).join(' · ');
 
     var priceHTML = '';
     if (l.priceTop) priceHTML += '<span class="price-top">' + S.esc(l.priceTop) + '</span>';
@@ -438,7 +449,7 @@
     var lb = specLabels(l);
     var rows = [
       ['매물번호', l.id],
-      ['분류', c.label],
+      ['분류', catLabel],
       ['지역', l.region || '—'],
       [lb.top, l.priceTop || '—'],
       [lb.sub, l.priceSub || '—'],

@@ -84,9 +84,35 @@
     return '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + body + '</svg>';
   }
 
-  /* 경매(auction) 타일 전용 — 골드 법원 기둥 건물 + 아래 흰색 굵은 '경공매'
-     (2026-12-30 대표님 확정: 2번 법원 건물 + 글씨는 '법원경매' 대신 '경공매') */
-  var AUCTION_TILE =
+  /* 경매(auction) 구분 — 법원 경매('court')와 온비드 공매('public')
+     · 법원 경매: 사건번호 '타경'·'법원경매'·courtauction → 타일 '경매', 분류 배지 '법원경매' (딥 네이비 #0F294D→#1F4E8C)
+     · 온비드 공매: '온비드'·'onbid'·'공매'·물건관리번호(2026-1200-068265 등) → 타일 '공매', 분류 배지 '온비드공매' (딥 틸네이비 #0F3A4D→#1F6E8C)
+     (2026-12-30 대표님 지시: "경매는 경매 · 공매는 공매 뜨기") */
+  var AUCTION_KINDS = {
+    court: { key: 'court', label: '법원경매', tile: '경매', c1: '#0F294D', c2: '#1F4E8C' },
+    public: { key: 'public', label: '온비드공매', tile: '공매', c1: '#0F3A4D', c2: '#1F6E8C' }
+  };
+
+  /* 경매(auction) 물건 한 건의 구분 판별 — 목록 타일·분류 배지·상세 모달이 모두 이 결과 하나를 쓴다.
+     법원 경매 표기(타경·법원경매·대법원·courtauction)가 있으면 'court',
+     온비드 공매 표기(온비드·onbid·공매·물건관리번호·2026-1200-068265 형식)가 있으면 'public'.
+     auction 이 아닌 매물은 '' (구분 없음). */
+  function auctionKind(l) {
+    if (!l || l.category !== 'auction') return '';
+    var text = [l.title, l.region, l.desc].join(' ');
+    var low = text.toLowerCase();
+    if (/타경|courtauction|법원\s*경매|대법원/.test(low)) return 'court';
+    if (/온비드|onbid|공매|물건관리번호/.test(low) || /\b20\d{2}-\d{4}-\d{3,}\b/.test(text)) return 'public';
+    return 'court';
+  }
+
+  function auctionMeta(l) {
+    var kind = auctionKind(l);
+    return kind ? AUCTION_KINDS[kind] : null;
+  }
+
+  /* 경매(auction) 타일 전용 — 골드 법원 기둥 건물 + 아래 흰색 굵은 '경매' 또는 '공매' */
+  var AUCTION_COURT_SVG =
     '<svg class="auction-court" viewBox="0 0 64 64" fill="none" aria-hidden="true" focusable="false">' +
       '<polygon points="32,8 8,22 56,22" fill="#FFD43B"/>' +
       '<circle cx="32" cy="17" r="2.2" fill="#0F294D"/>' +
@@ -97,12 +123,16 @@
       '<rect x="44" y="28" width="5.5" height="17" rx="1.5" fill="#FFD43B"/>' +
       '<rect x="9" y="45" width="46" height="4" rx="1.5" fill="#F0B429"/>' +
       '<rect x="6" y="50" width="52" height="4.5" rx="1.5" fill="#FFD43B"/>' +
-    '</svg>' +
-    '<span class="auction-court-label">경공매</span>';
+    '</svg>';
 
-  /* 분류 타일 아이콘 — 경매는 법원 건물 + '경공매' 조합, 나머지 분류는 기존 선 아이콘 그대로 */
-  function tileIcon(name) {
-    if (name === 'auction') return AUCTION_TILE;
+  function auctionTile(kindKey) {
+    var k = AUCTION_KINDS[kindKey] || AUCTION_KINDS.court;
+    return AUCTION_COURT_SVG + '<span class="auction-court-label">' + esc(k.tile) + '</span>';
+  }
+
+  /* 분류 타일 아이콘 — 경매는 법원 건물 + '경매'/'공매' 조합, 나머지 분류는 기존 선 아이콘 그대로 */
+  function tileIcon(name, kindKey) {
+    if (name === 'auction') return auctionTile(kindKey);
     return icon(name);
   }
 
@@ -672,6 +702,9 @@
     esc: esc,
     icon: icon,
     tileIcon: tileIcon,
+    AUCTION_KINDS: AUCTION_KINDS,
+    auctionKind: auctionKind,
+    auctionMeta: auctionMeta,
     catMeta: catMeta,
     statusMeta: statusMeta,
     safePhoto: safePhoto,
