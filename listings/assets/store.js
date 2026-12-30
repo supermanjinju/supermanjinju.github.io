@@ -84,6 +84,28 @@
     return '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + body + '</svg>';
   }
 
+  /* 경매(auction) 타일 전용 — 골드 법원 기둥 건물 + 아래 흰색 굵은 '경공매'
+     (2026-12-30 대표님 확정: 2번 법원 건물 + 글씨는 '법원경매' 대신 '경공매') */
+  var AUCTION_TILE =
+    '<svg class="auction-court" viewBox="0 0 64 64" fill="none" aria-hidden="true" focusable="false">' +
+      '<polygon points="32,8 8,22 56,22" fill="#FFD43B"/>' +
+      '<circle cx="32" cy="17" r="2.2" fill="#0F294D"/>' +
+      '<rect x="11" y="23" width="42" height="3.5" rx="1" fill="#F0B429"/>' +
+      '<rect x="15" y="28" width="5.5" height="17" rx="1.5" fill="#FFD43B"/>' +
+      '<rect x="25" y="28" width="5.5" height="17" rx="1.5" fill="#FFD43B"/>' +
+      '<rect x="34" y="28" width="5.5" height="17" rx="1.5" fill="#FFD43B"/>' +
+      '<rect x="44" y="28" width="5.5" height="17" rx="1.5" fill="#FFD43B"/>' +
+      '<rect x="9" y="45" width="46" height="4" rx="1.5" fill="#F0B429"/>' +
+      '<rect x="6" y="50" width="52" height="4.5" rx="1.5" fill="#FFD43B"/>' +
+    '</svg>' +
+    '<span class="auction-court-label">경공매</span>';
+
+  /* 분류 타일 아이콘 — 경매는 법원 건물 + '경공매' 조합, 나머지 분류는 기존 선 아이콘 그대로 */
+  function tileIcon(name) {
+    if (name === 'auction') return AUCTION_TILE;
+    return icon(name);
+  }
+
   function catMeta(key) {
     return CATS[key] || CATS.room;
   }
@@ -649,6 +671,7 @@
     LEGAL: '슈퍼맨 공인중개사 사무소 · 대표 최상진 · 등록번호 제48170-2026-00034호 · 경남 진주시 가좌길 82 (1층) · 010-3596-3787',
     esc: esc,
     icon: icon,
+    tileIcon: tileIcon,
     catMeta: catMeta,
     statusMeta: statusMeta,
     safePhoto: safePhoto,

@@ -345,7 +345,7 @@
         '<div class="card-media cat-' + c.key + '" style="--c1:' + c.c1 + ';--c2:' + c.c2 + '">' +
           (photo
             ? '<img src="' + photo + '" alt="" loading="lazy">'
-            : '<span class="card-icon">' + S.icon(c.icon) + '</span>') +
+            : '<span class="card-icon">' + S.tileIcon(c.icon) + '</span>') +
           '<div class="card-scrim"></div>' +
           '<div class="card-badges">' +
             '<span class="badge ' + st.cls + '">' + S.esc(statusLabel(l)) + '</span>' +
@@ -419,7 +419,7 @@
     els.mMedia.style.setProperty('--c2', c.c2);
     els.mMedia.innerHTML = (photo
       ? '<img src="' + photo + '" alt="' + S.esc(l.title || '매물 사진') + '">'
-      : '<span class="m-icon">' + S.icon(c.icon) + '</span>') +
+      : '<span class="m-icon">' + S.tileIcon(c.icon) + '</span>') +
       '<div class="card-scrim"></div>';
 
     els.mBadges.innerHTML =
