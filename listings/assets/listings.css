@@ -1582,3 +1582,292 @@ html.install-guide-open body {
     font-size: 11px;
   }
 }
+
+/* ==========================================================================
+   모바일 전용 매물 리스트 — 당근부동산형 가로 카드 (2026-12-30 시안)
+   · 768px 이상(PC)에서는 위의 기존 카드 스타일을 그대로 사용한다. (이 블록은 767.98px 이하에서만 적용)
+   · HTML·JS 마크업 변경 없이, 모바일에서만 CSS Grid로
+     왼쪽 둥근 정사각형 썸네일 + 오른쪽 4줄(종류·매물번호 / 가격 / 한줄 스펙 / 제목)로 재배치한다.
+   ========================================================================== */
+@media (max-width: 767.98px) {
+  /* 이 구역만 좌우 여백을 살짝 줄여 오른쪽 정보 칸에 여유를 준다 */
+  .listings .wrap {
+    padding: 0 14px;
+  }
+
+  /* 목록 전체를 구분선으로만 나뉜 흰색 카드 리스트 한 덩어리로 */
+  .grid {
+    display: block;
+    margin-top: 14px;
+    background: #fff;
+    border: 1px solid #e7ecf3;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 8px 26px rgba(11, 37, 69, 0.06);
+  }
+
+  .card {
+    --thumb: 104px;
+    --pad: 11px;
+    --gap: 11px;
+    position: relative;
+    display: grid;
+    grid-template-columns: var(--thumb) var(--gap) auto minmax(0, 1fr);
+    grid-template-rows: auto auto auto minmax(0, 1fr);
+    row-gap: 2px;
+    column-gap: 0;
+    align-items: start;
+    align-content: start;
+    padding: var(--pad);
+    border: 0;
+    border-radius: 0;
+    background: #fff;
+    box-shadow: none;
+    overflow: visible;
+    transition: none;
+  }
+
+  .card + .card {
+    border-top: 1px solid #e9eef5;
+  }
+
+  .card:hover {
+    transform: none;
+    box-shadow: none;
+  }
+
+  .card:active {
+    background: #f7f9fc;
+  }
+
+  .card.is-done {
+    box-shadow: none;
+  }
+
+  /* 카드 안쪽 래퍼를 상자에서 풀어 그리드 자식으로 바로 배치 */
+  .card-media,
+  .card-body,
+  .card-meta {
+    display: contents;
+  }
+
+  /* 왼쪽: 둥근 정사각형 썸네일 (사진이 없을 때는 분류 색 타일 + 아이콘) */
+  .card-media > img,
+  .card-icon {
+    position: static;
+    grid-column: 1;
+    grid-row: 1 / span 4;
+    align-self: start;
+    width: var(--thumb);
+    height: var(--thumb);
+    border-radius: 12px;
+  }
+
+  .card-media > img {
+    display: block;
+    object-fit: cover;
+  }
+
+  .card-icon {
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    background: linear-gradient(135deg, var(--c1, #0b2545) 0%, var(--c2, #12335f) 100%);
+    color: #fff;
+    opacity: 1;
+  }
+
+  .card-icon .ic {
+    width: 100%;
+    height: 100%;
+    stroke-width: 1.4;
+  }
+
+  .card-scrim {
+    display: none;
+  }
+
+  /* 상태 배지(신규·급매·거래완료·[예시]) — 썸네일 왼쪽 위에 작게 겹침 */
+  .card-badges {
+    position: relative;
+    grid-column: 1;
+    grid-row: 1;
+    align-self: start;
+    justify-self: start;
+    z-index: 2;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3px;
+    max-width: calc(var(--thumb) - 12px);
+    margin: 6px 0 0 6px;
+  }
+
+  .card-badges .badge {
+    padding: 1px 5px;
+    border-radius: 5px;
+    font-size: 9.5px;
+    line-height: 1.5;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+  }
+
+  /* 1줄: 매물 종류(왼쪽) + 매물번호 골드 배지(오른쪽 끝) */
+  .card-meta .m-cat {
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: start;
+    max-width: 100%;
+    padding: 1px 6px;
+    border-radius: 6px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 11px;
+    line-height: 1.5;
+  }
+
+  .card-meta .m-id {
+    grid-column: 4;
+    grid-row: 1;
+    justify-self: end;
+    align-self: center;
+    margin-left: 6px;
+    padding: 1px 5px 2px;
+    font-size: 10.5px;
+  }
+
+  .card-meta .m-id .m-id-k {
+    font-size: 9.5px;
+  }
+
+  .card-meta .m-id .m-id-v {
+    font-size: 10px;
+  }
+
+  /* 2줄: 굵은 가격 */
+  .card-price {
+    grid-column: 3 / 5;
+    grid-row: 2;
+    gap: 0;
+    margin-top: 1px;
+  }
+
+  .price-top {
+    font-size: 16.5px;
+    line-height: 1.28;
+  }
+
+  .price-sub {
+    font-size: 12px;
+    line-height: 1.38;
+    font-weight: 800;
+  }
+
+  /* 3줄: 한 줄 스펙 — 동(지역) · 전용면적·층, 넘치면 말줄임 */
+  .card-meta .m-region {
+    grid-column: 3;
+    grid-row: 3;
+    justify-self: start;
+    max-width: 74px;
+    margin-right: 4px;
+    padding: 0;
+    border-radius: 0;
+    background: transparent;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: #5a6c82;
+    font-size: 10.5px;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+
+  .card-area {
+    grid-column: 4;
+    grid-row: 3;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: #5a6c82;
+    font-size: 11px;
+    line-height: 1.45;
+  }
+
+  .card-area::before {
+    content: "·";
+    margin-right: 3px;
+    color: #9aa9bb;
+  }
+
+  /* 4줄: 제목(한 줄 코멘트) — 최대 2줄 */
+  .card-title {
+    grid-column: 3 / 5;
+    grid-row: 4;
+    margin: 1px 0 0;
+    padding: 0;
+    color: #3f5268;
+    font-size: 12.5px;
+    font-weight: 600;
+    line-height: 1.45;
+    letter-spacing: -0.01em;
+    text-shadow: none;
+    -webkit-line-clamp: 2;
+  }
+
+  /* 전화 상담 버튼 — 썸네일 오른쪽 아래 모서리의 작은 원형 버튼으로 */
+  .card-call {
+    position: absolute;
+    z-index: 3;
+    left: calc(var(--pad) + var(--thumb) - 32px - 5px);
+    top: calc(var(--pad) + var(--thumb) - 32px - 5px);
+    width: 32px;
+    height: 32px;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    border-radius: 50%;
+    background: var(--navy-900);
+    box-shadow: 0 2px 8px rgba(4, 18, 38, 0.35), 0 0 0 2px rgba(255, 255, 255, 0.9);
+    transition: none;
+  }
+
+  .card-price + .card-call {
+    margin-top: 0;
+  }
+
+  .card-call span {
+    display: none;
+  }
+
+  .card-call .ic {
+    width: 14px;
+    height: 14px;
+    color: var(--gold-bright);
+  }
+
+  .card-hit {
+    border-radius: 0;
+  }
+
+  /* 아주 좁은 화면(374px 이하): 매물번호 배지의 '매물번호' 글자를 줄이고 스펙 글자를 한 단계 축소 */
+  @media (max-width: 374px) {
+    .listings .wrap {
+      padding: 0 12px;
+    }
+    .card {
+      --pad: 10px;
+      --gap: 10px;
+    }
+    .card-meta .m-id-k {
+      display: none;
+    }
+    .card-meta .m-cat {
+      font-size: 10.5px;
+    }
+    .card-meta .m-region {
+      font-size: 10px;
+    }
+    .card-area {
+      font-size: 10.5px;
+    }
+  }
+}
