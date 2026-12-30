@@ -2,8 +2,20 @@
   "schema": "superman-realty-brief-archive/v1",
   "site": "https://supermanjinju.github.io/",
   "archiveUrl": "https://supermanjinju.github.io/briefs/",
-  "updatedAt": "2026-12-29T09:05:00+09:00",
+  "updatedAt": "2026-12-30T09:05:00+09:00",
   "items": [
+    {
+      "date": "2026-12-30",
+      "title": "진주 · 경상대 오늘의 생활꿀팁",
+      "headline": "연말정산 월세액 세액공제 최대 17% … 전입신고 14일·확정일자 600원, 2027년 최저임금 10,700원·겨울 난방용품 화재 주의 총정리",
+      "url": "https://supermanjinju.github.io/briefs/2026-12-30.html",
+      "sources": [
+        "국세청 · 찾기쉬운 생활법령정보",
+        "고용노동부 · 최저임금위원회",
+        "공정거래위원회 · 한국소비자원",
+        "진주시 · 기상청 · AirKorea · E-gen"
+      ]
+    },
     {
       "date": "2026-12-29",
       "title": "진주 · 경상대 오늘의 생활꿀팁",
