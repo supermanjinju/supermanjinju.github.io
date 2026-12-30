@@ -2041,7 +2041,8 @@ html.install-guide-open body {
     position: relative;
     display: grid;
     grid-template-columns: var(--thumb) var(--gap) 104px minmax(0, 1fr);
-    grid-template-rows: auto auto auto minmax(0, 1fr);
+    /* 2026-12-31: 3줄 스펙을 '지역(3행) / 면적·층·입찰일(4행)' 두 줄로 나눠 지역명이 104px 칸에서 잘리지 않게 한다 */
+    grid-template-rows: auto auto auto auto minmax(0, 1fr);
     row-gap: 3px;
     column-gap: 0;
     align-items: start;
@@ -2085,7 +2086,7 @@ html.install-guide-open body {
   body[data-page="index"] .card-icon {
     position: static;
     grid-column: 1;
-    grid-row: 1 / span 4;
+    grid-row: 1 / span 5;
     align-self: start;
     width: var(--thumb);
     height: var(--thumb);
@@ -2216,14 +2217,16 @@ html.install-guide-open body {
     font-weight: 800;
   }
 
-  /* 3줄: 한 줄 스펙 — 동(지역) · 전용면적·층, 넘치면 말줄임 */
+  /* 3줄: 동(지역) — 104px 좁은 칸을 벗어나 가격·제목과 같은 전체 폭(3~4열)을 쓴다.
+     실제 데이터 최대 폭(약 193px)이 전체 폭(약 696px) 안에 여유 있게 들어가고,
+     혹시 더 긴 주소가 와도 칸 밖으로 넘치지 않도록 말줄임 안전망은 유지한다. */
   body[data-page="index"] .card-meta .m-region {
-    grid-column: 3;
+    grid-column: 3 / 5;
     grid-row: 3;
     justify-self: start;
     max-width: 100%;
     margin-right: 0;
-    padding: 0 8px 0 0;
+    padding: 0;
     border-radius: 0;
     background: transparent;
     overflow: hidden;
@@ -2235,9 +2238,10 @@ html.install-guide-open body {
     line-height: 1.5;
   }
 
+  /* 4줄: 한 줄 스펙 — 전용면적·층·입찰일. 지역 줄 아래 전체 폭을 쓰고 넘치면 끝에서 말줄임 */
   body[data-page="index"] .card-area {
-    grid-column: 4;
-    grid-row: 3;
+    grid-column: 3 / 5;
+    grid-row: 4;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -2246,16 +2250,16 @@ html.install-guide-open body {
     line-height: 1.45;
   }
 
+  /* 줄이 바뀌었으니 맨 앞 구분점(·)은 뺀다 */
   body[data-page="index"] .card-area::before {
-    content: "·";
-    margin-right: 5px;
-    color: #9aa9bb;
+    content: none;
+    margin: 0;
   }
 
-  /* 4줄: 제목(한 줄 코멘트) — 최대 2줄 */
+  /* 5줄: 제목(한 줄 코멘트) — 최대 2줄 */
   body[data-page="index"] .card-title {
     grid-column: 3 / 5;
-    grid-row: 4;
+    grid-row: 5;
     margin: 2px 0 0;
     padding: 0;
     color: #3f5268;
