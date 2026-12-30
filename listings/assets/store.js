@@ -39,8 +39,7 @@
       sub: '토지 · 창고 · 특수물건', c1: '#B5892E', c2: '#D2A446', icon: 'land'
     },
     /* 경매(법원 경매·공매) — 2026-12-30 매물판 필터 칩 '경매'용 분류.
-       ⚠ 현재 구글 시트/Apps Script 백엔드 CATEGORIES에는 아직 'auction'이 없어(room으로 보정됨)
-       백엔드 재배포 전까지는 관리자 화면에서 경매 매물을 등록할 수 없다. */
+       Apps Script DB v3(CATEGORIES에 'auction' 추가)부터 관리자 화면 등록·저장·조회 그대로 지원. */
     auction: {
       key: 'auction', label: '경매 · 공매', short: '경매', tile: '경매 물건',
       sub: '법원 경매 · 공매', c1: '#5B2333', c2: '#8C3B4F', icon: 'auction'

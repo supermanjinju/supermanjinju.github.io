@@ -252,6 +252,21 @@ textarea.in {
   }
 }
 
+/* 분류 칩 5개(경매 · 공매 추가) — 좁은 화면에선 마지막 칩이 한 줄 전체, 넓은 화면에선 5칸 한 줄 */
+#catChips .pick:last-child {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 640px) {
+  #catChips {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  #catChips .pick:last-child {
+    grid-column: auto;
+  }
+}
+
 .pick {
   min-height: 48px;
   padding: 0 6px;
