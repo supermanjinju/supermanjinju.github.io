@@ -243,11 +243,38 @@
     return FILTERS[f] ? f : 'all';
   }
 
+  /* 상태 배지 문구 — 경매(auction)는 hot→'유찰', new→'신건'. 일반 매물은 기존 그대로(신규·급매·거래완료). */
+  function statusLabel(l) {
+    if (l && l.category === 'auction') {
+      if (l.status === 'hot') return '유찰';
+      if (l.status === 'new') return '신건';
+    }
+    return S.statusMeta(l && l.status).label;
+  }
+
+  /* 상세 모달 표 라벨 — 경매(auction)만 경매 용어로 바꾸고 일반 매물은 기존 라벨 유지 */
+  function specLabels(l) {
+    if (l && l.category === 'auction') {
+      return {
+        top: '최저가',
+        sub: '유찰 · 감정가',
+        area: '면적',
+        floor: '층수 · 매각기일'
+      };
+    }
+    return {
+      top: '보증금 · 매매가',
+      sub: '월세 · 관리비',
+      area: '전용면적',
+      floor: '층수 · 방향'
+    };
+  }
+
   function matchesQuery(l, q) {
     if (!q) return true;
     var hay = [
       l.id, l.title, l.region, l.priceTop, l.priceSub, l.area, l.floorDir, l.desc,
-      S.catMeta(l.category).label, S.catMeta(l.category).short, S.statusMeta(l.status).label
+      S.catMeta(l.category).label, S.catMeta(l.category).short, statusLabel(l)
     ].join(' ').toLowerCase();
     var terms = q.toLowerCase().trim().split(/\s+/).filter(Boolean);
     for (var i = 0; i < terms.length; i++) {
@@ -315,13 +342,13 @@
 
     return '' +
       '<article class="card' + (l.status === 'done' ? ' is-done' : '') + '" data-id="' + S.esc(l.id) + '">' +
-        '<div class="card-media" style="--c1:' + c.c1 + ';--c2:' + c.c2 + '">' +
+        '<div class="card-media cat-' + c.key + '" style="--c1:' + c.c1 + ';--c2:' + c.c2 + '">' +
           (photo
             ? '<img src="' + photo + '" alt="" loading="lazy">'
             : '<span class="card-icon">' + S.icon(c.icon) + '</span>') +
           '<div class="card-scrim"></div>' +
           '<div class="card-badges">' +
-            '<span class="badge ' + st.cls + '">' + st.label + '</span>' +
+            '<span class="badge ' + st.cls + '">' + S.esc(statusLabel(l)) + '</span>' +
             (l.sample ? '<span class="badge bd-sample">[예시]</span>' : '') +
           '</div>' +
           '<h3 class="card-title">' + title + '</h3>' +
@@ -386,6 +413,8 @@
     var st = S.statusMeta(l.status);
     var photo = S.safePhoto(l.photo) || (l.sample ? S.safeImage(l.image) : '');
 
+    els.mMedia.classList.remove('cat-room', 'cat-shop', 'cat-building', 'cat-land', 'cat-auction');
+    els.mMedia.classList.add('cat-' + c.key);
     els.mMedia.style.setProperty('--c1', c.c1);
     els.mMedia.style.setProperty('--c2', c.c2);
     els.mMedia.innerHTML = (photo
@@ -394,7 +423,7 @@
       '<div class="card-scrim"></div>';
 
     els.mBadges.innerHTML =
-      '<span class="badge ' + st.cls + '">' + st.label + '</span>' +
+      '<span class="badge ' + st.cls + '">' + S.esc(statusLabel(l)) + '</span>' +
       (l.sample ? '<span class="badge bd-sample">[예시]</span>' : '');
 
     els.mTitle.textContent = l.title || '제목 없음';
@@ -406,15 +435,16 @@
     if (!priceHTML) priceHTML = '<span class="price-top">가격 문의</span>';
     els.mPrice.innerHTML = priceHTML;
 
+    var lb = specLabels(l);
     var rows = [
       ['매물번호', l.id],
       ['분류', c.label],
       ['지역', l.region || '—'],
-      ['보증금 · 매매가', l.priceTop || '—'],
-      ['월세 · 관리비', l.priceSub || '—'],
-      ['전용면적', l.area || '—'],
-      ['층수 · 방향', l.floorDir || '—'],
-      ['상태', st.label + (l.sample ? ' · [예시]' : '')]
+      [lb.top, l.priceTop || '—'],
+      [lb.sub, l.priceSub || '—'],
+      [lb.area, l.area || '—'],
+      [lb.floor, l.floorDir || '—'],
+      ['상태', statusLabel(l) + (l.sample ? ' · [예시]' : '')]
     ];
     els.mSpec.innerHTML = rows.map(function (r) {
       return '<tr><th scope="row">' + r[0] + '</th><td>' + S.esc(r[1]) + '</td></tr>';

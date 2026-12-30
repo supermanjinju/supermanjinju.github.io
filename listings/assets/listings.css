@@ -656,6 +656,14 @@
   stroke-width: 1.3;
 }
 
+/* 경매(auction) 카드 — 딥 네이비 타일 위에 골드 법봉 아이콘을 또렷하게 (스크림 위로) */
+.card-media.cat-auction .card-icon {
+  z-index: 1;
+  color: #f0c65b;
+  opacity: 1;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.35));
+}
+
 .card-scrim {
   position: absolute;
   inset: 0;
@@ -990,6 +998,14 @@ body.modal-open {
   width: 100%;
   height: 100%;
   stroke-width: 1.2;
+}
+
+/* 경매(auction) 상세 모달 — 딥 네이비 배경 위 골드 법봉 (스크림 위로) */
+.modal-media.cat-auction .m-icon {
+  z-index: 1;
+  color: #ffd43b;
+  opacity: 0.95;
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.35));
 }
 
 .modal-body {
@@ -1699,6 +1715,13 @@ html.install-guide-open body {
     width: 100%;
     height: 100%;
     stroke-width: 1.4;
+  }
+
+  /* 경매(auction) 카드 썸네일 — 딥 네이비 타일 가운데 골드 법봉 */
+  body[data-page="index"] .card-media.cat-auction .card-icon {
+    color: #ffd43b;
+    opacity: 1;
+    filter: none;
   }
 
   body[data-page="index"] .card-scrim {

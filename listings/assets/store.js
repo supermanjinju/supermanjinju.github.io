@@ -42,7 +42,7 @@
        Apps Script DB v3(CATEGORIES에 'auction' 추가)부터 관리자 화면 등록·저장·조회 그대로 지원. */
     auction: {
       key: 'auction', label: '경매 · 공매', short: '경매', tile: '경매 물건',
-      sub: '법원 경매 · 공매', c1: '#5B2333', c2: '#8C3B4F', icon: 'auction'
+      sub: '법원 경매 · 공매', c1: '#0F294D', c2: '#1F4E8C', icon: 'auction'
     }
   };
   var ORDER = ['room', 'shop', 'building', 'land', 'auction'];
