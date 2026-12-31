@@ -1,0 +1,195 @@
+/* ==========================================================================
+   지난 소식 보관함 — FAQ형 접이식 아코디언 (메인 홈페이지 .brief-acc와 같은 시각 언어)
+   · briefs/archive.js가 .archive-acc 를 붙이면 이 스타일이 적용됩니다.
+   · 공통 +/− 규칙(.brief-acc-toggle · .brief-acc-row · .brief-acc-icon ·
+     .brief-acc-body · .brief-acc.is-open)은 ../styles.css 를 그대로 씁니다.
+   ========================================================================== */
+
+.archive-list {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+
+.archive-list > li {
+  min-width: 0;
+}
+
+.archive-list-head {
+  margin-bottom: 16px;
+}
+
+/* 접힌 카드: 둥근 흰 카드 · 작은 날짜 배지 · 굵은 제목 · 우측 무채색 + */
+.archive-card.archive-acc {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+  padding: 14px 18px 15px;
+  border: 1px solid rgba(223, 230, 239, 0.9);
+  border-radius: 18px;
+  background: linear-gradient(160deg, #ffffff 0%, #f7faff 100%);
+  box-shadow: var(--shadow-sm);
+}
+
+.archive-card.archive-acc:hover {
+  transform: none;
+  border-color: #c8d7ea;
+  box-shadow: var(--shadow-sm);
+}
+
+.archive-acc h3.brief-acc-h {
+  margin: 0;
+  font-size: inherit;
+  line-height: inherit;
+  letter-spacing: normal;
+  color: inherit;
+}
+
+.archive-acc .brief-acc-toggle {
+  gap: 8px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.archive-acc .brief-acc-row {
+  align-items: center;
+}
+
+/* 날짜 배지 — 메인 .brief-cat(노란 점 + 연한 파랑 알약)와 같은 톤 */
+.archive-acc .archive-card-date {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: baseline;
+  justify-content: flex-start;
+  gap: 0;
+  max-width: 100%;
+  padding: 4px 11px 4px 10px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--blue-50);
+  color: var(--blue-700);
+  font-size: 12px;
+  font-weight: 750;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.archive-acc .archive-card-date::before {
+  content: "";
+  align-self: center;
+  flex: 0 0 auto;
+  width: 6px;
+  height: 6px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+
+.archive-acc .archive-card-month,
+.archive-acc .archive-card-day,
+.archive-acc .archive-card-dow,
+.archive-acc .archive-card-year {
+  color: inherit;
+  font-size: 12px;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+}
+
+.archive-acc .archive-card-year { order: 1; font-weight: 650; opacity: 0.82; }
+.archive-acc .archive-card-month { order: 2; font-weight: 750; }
+.archive-acc .archive-card-day { order: 3; font-weight: 800; }
+.archive-acc .archive-card-dow { order: 4; font-weight: 750; }
+
+/* 대표 제목: 접힌 상태에서는 한 줄 말줄임, 펼치면 전체 제목 */
+.archive-acc .brief-acc-title {
+  display: block;
+  overflow: hidden;
+  color: var(--navy-900);
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.42;
+  letter-spacing: -0.035em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.archive-acc.is-open .brief-acc-title {
+  white-space: normal;
+}
+
+/* 펼친 본문: 기준 시각 · 카테고리 4줄 · 그날의 소식 보기 → */
+.archive-acc.is-open .brief-acc-body {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px dashed #d7e1ed;
+  animation: briefAccReveal 0.24s ease both;
+}
+
+.archive-acc .brief-acc-body .archive-card-kicker {
+  margin: 0 0 7px;
+  font-size: 11.5px;
+  font-weight: 750;
+  line-height: 1.5;
+  letter-spacing: 0.01em;
+}
+
+.archive-acc .archive-card-items {
+  gap: 6px;
+  padding-top: 8px;
+  border-top: 0;
+}
+
+.archive-acc .archive-card-items li {
+  gap: 3px 7px;
+  font-size: 13px;
+  line-height: 1.58;
+}
+
+.archive-acc .archive-card-cat {
+  padding: 1px 9px;
+  font-size: 11px;
+}
+
+.archive-acc a.archive-card-more {
+  margin: 12px 0 0;
+  color: var(--blue-700);
+  font-size: 13.5px;
+  font-weight: 750;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+
+.archive-acc a.archive-card-more:hover,
+.archive-acc a.archive-card-more:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.archive-acc a.archive-card-more:focus-visible {
+  outline: 2px solid var(--blue-700);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+
+@media (max-width: 700px) {
+  .archive-list {
+    gap: 8px;
+  }
+
+  .archive-card.archive-acc {
+    padding: 13px 15px 14px;
+    border-radius: 16px;
+  }
+
+  .archive-acc .brief-acc-title {
+    font-size: 15.5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .archive-acc.is-open .brief-acc-body {
+    animation: none;
+  }
+}
