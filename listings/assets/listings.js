@@ -314,7 +314,11 @@
   function visible() {
     var q = state.query.trim();
     var cats = filterMeta(state.filter).cats;
+    /* 2026-12-31 대표님 지시: '전체' 탭(검색어 없음)에서는 법원경매·온비드공매(auction)를 제외하고
+       일반 매물만 보여 준다. 경매·공매는 '경매' 탭에서만(또는 검색어로 찾을 때만) 노출한다. */
+    var hideAuction = state.filter === 'all' && !q;
     var arr = listings.filter(function (l) {
+      if (hideAuction && l.category === 'auction') return false;
       return !cats || cats.indexOf(l.category) !== -1;
     }).filter(function (l) {
       return matchesQuery(l, q);
