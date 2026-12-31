@@ -142,12 +142,22 @@
 
   var pv = {};
 
+  /* 탭별 분류
+     · 원·투룸·상가 : room · shop
+     · 토지·건물    : building · land
+     · 경매·공매    : auction */
+  function isGeneral(l) { return l.category === 'room' || l.category === 'shop'; }
+  function isLandBuilding(l) { return l.category === 'building' || l.category === 'land'; }
+
   function pickPreview() {
     if (state.tab === 'auction') {
       return state.all.filter(function (l) { return l.category === 'auction'; }).sort(byNewest).slice(0, 6);
     }
     if (state.tab === 'general') {
-      return state.all.filter(function (l) { return l.category !== 'auction'; }).sort(byNewest).slice(0, 6);
+      return state.all.filter(isGeneral).sort(byNewest).slice(0, 6);
+    }
+    if (state.tab === 'landbuilding') {
+      return state.all.filter(isLandBuilding).sort(byNewest).slice(0, 6);
     }
     /* 전체 탭: 법원경매 → 온비드공매 → 일반 매물을 번갈아 섞어 최신 6건 */
     var court = state.all.filter(function (l) { return l.category === 'auction' && auctionKind(l) === 'court'; }).sort(byNewest);
@@ -225,7 +235,8 @@
 
     var total = state.all.length;
     var auctionCount = state.all.filter(function (l) { return l.category === 'auction'; }).length;
-    var generalCount = total - auctionCount;
+    var generalCount = state.all.filter(isGeneral).length;
+    var landBuildingCount = state.all.filter(isLandBuilding).length;
 
     if ($('hero-live-count')) $('hero-live-count').textContent = total;
     if ($('hero-live-auction')) $('hero-live-auction').textContent = auctionCount;
@@ -263,6 +274,8 @@
       setPvStatus('경매·공매 ' + auctionCount + '건 중 최신 ' + items.length + '건');
     } else if (state.tab === 'general') {
       setPvStatus('원·투룸·상가 ' + generalCount + '건' + (items.length < generalCount ? ' 중 최신 ' + items.length + '건' : ''));
+    } else if (state.tab === 'landbuilding') {
+      setPvStatus('토지·건물 ' + landBuildingCount + '건' + (items.length < landBuildingCount ? ' 중 최신 ' + items.length + '건' : ''));
     } else {
       setPvStatus('전체 ' + total + '건 중 최신 ' + items.length + '건 · 법원경매·온비드공매·일반 매물');
     }
@@ -737,7 +750,6 @@
      초기화
      ====================================================================== */
   function init() {
-    initPreview();
     initPreview();
     initBriefAccordion();
     initCalcTabs();

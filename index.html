@@ -35,7 +35,7 @@
   <!-- 타이포그래피: Pretendard(CDN)가 막혀도 시스템 고딕으로 자연스럽게 대체됩니다. -->
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-  <link rel="stylesheet" href="styles.css?v=20261231d">
+  <link rel="stylesheet" href="styles.css?v=20261231e">
   <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png?v=4">
   <link rel="icon" type="image/png" sizes="512x512" href="assets/icon-512.png?v=4">
 
@@ -284,8 +284,9 @@
         <div class="hp-pv-bar">
           <div class="hp-pv-tabs" role="tablist" aria-label="매물 분류">
             <button type="button" class="hp-tab is-active" role="tab" aria-selected="true" data-pv-tab="all">전체</button>
-            <button type="button" class="hp-tab" role="tab" aria-selected="false" data-pv-tab="auction">경매·공매</button>
             <button type="button" class="hp-tab" role="tab" aria-selected="false" data-pv-tab="general">원·투룸·상가</button>
+            <button type="button" class="hp-tab" role="tab" aria-selected="false" data-pv-tab="landbuilding">토지·건물</button>
+            <button type="button" class="hp-tab" role="tab" aria-selected="false" data-pv-tab="auction">경매·공매</button>
           </div>
           <p class="hp-pv-status" id="pv-status" role="status" aria-live="polite">최신 매물을 불러오는 중…</p>
           <a class="hp-more" href="./listings/">전체 <span id="pv-total">22</span>건 매물판 보기 <span aria-hidden="true">→</span></a>
@@ -1064,6 +1065,6 @@
   </script>
 
   <script src="listings/assets/db-config.js"></script>
-  <script src="home.js?v=3"></script>
+  <script src="home.js?v=4"></script>
 </body>
 </html>
