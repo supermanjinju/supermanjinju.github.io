@@ -154,6 +154,19 @@
   background: rgba(255, 255, 255, 0.2);
 }
 
+/* 매물 등록·의뢰 — 건물·다가구 타일과 같은 딥 틸 */
+.hero-cta .cta-register {
+  color: #fff;
+  background: radial-gradient(130% 130% at 0% 0%, #23889d 0%, #16697a 62%);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.28);
+  transition: filter 0.18s ease, transform 0.15s ease;
+}
+
+.hero-cta .cta-register:hover {
+  filter: brightness(1.08);
+}
+
 @media (min-width: 768px) {
   .hero-inner {
     padding: 78px 40px 190px;
