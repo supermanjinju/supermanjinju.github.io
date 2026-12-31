@@ -5927,9 +5927,23 @@ html.install-guide-open body {
     margin-top: 18px;
   }
 
+  /* 1번째 줄 2개(전체 매물판·법원경매·온비드공매)는 반씩 꽉 채우고,
+     2번째 줄 3개(매물 의뢰·가맹점주 모집·쿠폰의 정석)는 남는 폭을 나눠 양끝을 카드 폭에 맞춘다 */
+  .home-page .hp-quick .hp-chip {
+    justify-content: center;
+  }
+
+  .home-page .hp-quick .hp-chip:nth-child(-n + 2) {
+    flex: 1 1 calc(50% - 8px);
+  }
+
+  .home-page .hp-quick .hp-chip:nth-child(n + 3) {
+    flex: 1 1 auto;
+  }
+
   .home-page .hp-chip {
     min-height: 38px;
-    padding: 0 12px;
+    padding: 0 10px;
     font-size: 12.5px;
   }
 
@@ -6047,5 +6061,26 @@ html.install-guide-open body {
 
   .home-page .office-card {
     padding: 22px 18px;
+  }
+}
+
+/* 좁은 미니 폰(360px 미만): 히어로 칩 2+3 배열을 유지하도록 여백·글자만 조금 줄임 */
+@media (max-width: 359px) {
+  .home-page .hp-quick {
+    gap: 5px;
+  }
+
+  .home-page .hp-quick .hp-chip:nth-child(-n + 2) {
+    flex-basis: calc(50% - 5px);
+  }
+
+  .home-page .hp-chip {
+    padding: 0 6px;
+    font-size: 11.5px;
+  }
+
+  .home-page .hp-chip svg {
+    width: 14px;
+    height: 14px;
   }
 }
