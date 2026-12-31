@@ -2,8 +2,20 @@
   "schema": "superman-realty-brief-archive/v1",
   "site": "https://supermanjinju.github.io/",
   "archiveUrl": "https://supermanjinju.github.io/briefs/",
-  "updatedAt": "2026-12-30T09:05:00+09:00",
+  "updatedAt": "2026-12-31T09:05:00+09:00",
   "items": [
+    {
+      "date": "2026-12-31",
+      "title": "진주 · 경상대 오늘의 생활꿀팁",
+      "headline": "새해 첫날 아침 -7°C 대비 보일러 2~3°C 낮추기 … 국민연금 10%·신정 연휴 문 여는 병원·약국, 오늘 18시 바우처 마감 총정리",
+      "url": "https://supermanjinju.github.io/briefs/2026-12-31.html",
+      "sources": [
+        "한국에너지공단 · 한국에너지정보문화재단",
+        "보건복지부",
+        "진주시 보건소 · E-gen · 기상청 · AirKorea",
+        "소상공인시장진흥공단 · 경상국립대 학생생활관"
+      ]
+    },
     {
       "date": "2026-12-30",
       "title": "진주 · 경상대 오늘의 생활꿀팁",
