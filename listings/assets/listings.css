@@ -221,10 +221,11 @@
 
 .search-box {
   display: flex;
-  max-width: 720px;
-  margin: 18px auto 0;
+  width: calc(100% - 56px);
+  max-width: 620px;
+  margin: 16px auto 0;
   border: 2px solid var(--navy-900);
-  border-radius: 16px;
+  border-radius: 14px;
   background: #fff;
   overflow: hidden;
   transition: box-shadow 0.15s ease;
@@ -237,8 +238,8 @@
 .search-box input {
   flex: 1;
   min-width: 0;
-  height: 54px;
-  padding: 0 16px;
+  height: 48px;
+  padding: 0 12px;
   border: 0;
   outline: none;
   background: transparent;
@@ -260,7 +261,7 @@
 
 .search-box button {
   flex: none;
-  width: 62px;
+  width: 54px;
   border: 0;
   background: var(--gold);
   color: var(--navy-900);
@@ -275,8 +276,8 @@
 }
 
 .search-box button .ic {
-  width: 26px;
-  height: 26px;
+  width: 22px;
+  height: 22px;
   stroke-width: 2.2;
 }
 
@@ -345,13 +346,13 @@
 
 .tile-room {
   --tile-bg: radial-gradient(130% 130% at 0% 0%, #1a3f70 0%, #0b2545 62%);
-  --pill-bg: #c8a24a;
+  --pill-bg: #ffffff;
   --pill-fg: #0b2545;
 }
 
 .tile-shop {
   --tile-bg: radial-gradient(130% 130% at 0% 0%, #1e63a4 0%, #0f4c81 62%);
-  --pill-bg: #ffd23f;
+  --pill-bg: #ffffff;
   --pill-fg: #0b2545;
 }
 
