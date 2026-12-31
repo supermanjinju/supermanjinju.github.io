@@ -1,9 +1,8 @@
 /* 슈퍼맨 공인중개사 사무소 — 메인 홈페이지 전용 스크립트 (0원 정적)
    ----------------------------------------------------------------------
    1. 실시간 매물 · 경공매 미리보기  : listings/assets/db-config.js 의 SUPERMAN_DB_URL (?action=list)
-   2. 찜하기 · 최근 본 매물          : localStorage (superman_home_fav_v1 / superman_home_recent_v1)
-   3. 중개보수 계산기 · 전월세 전환 계산기 : 공인중개사법 시행규칙 별표 1·3 요율 기준
-   4. 중개 절차 체크리스트           : localStorage (superman_home_checks_v1)
+   2. 중개보수 계산기 · 전월세 전환 계산기 : 공인중개사법 시행규칙 별표 1·3 요율 기준
+   3. 중개 절차 체크리스트           : localStorage (superman_home_checks_v1)
    ----------------------------------------------------------------------
    · 비공개 관리자 필드(ownerName 등)는 공개 API 응답에 없고, 이 스크립트도 다루지 않습니다.
    · /listings/ 화면 코드는 수정하지 않으며, 상세 링크는 ./listings/?open=매물번호 를 사용합니다. */
@@ -25,8 +24,6 @@
   /* ======================================================================
      저장소 (localStorage · 실패해도 화면 동작에는 지장 없음)
      ====================================================================== */
-  var KEY_FAV = 'superman_home_fav_v1';
-  var KEY_RECENT = 'superman_home_recent_v1';
   var KEY_CHECKS = 'superman_home_checks_v1';
   var KEY_CACHE = 'superman_home_listings_v1';
 
@@ -141,34 +138,11 @@
     return a.createdAt < b.createdAt ? 1 : -1;
   }
 
-  var state = { all: [], loaded: false, tab: 'all', saved: null };
-  var fav = readLS(KEY_FAV, []);
-  if (!Array.isArray(fav)) fav = [];
-  fav = fav.filter(function (x) { return typeof x === 'string' && x; });
-  var recent = readLS(KEY_RECENT, []);
-  if (!Array.isArray(recent)) recent = [];
-  recent = recent.filter(function (x) { return typeof x === 'string' && x; });
+  var state = { all: [], loaded: false, tab: 'all' };
 
   var pv = {};
 
-  function findListing(id) {
-    for (var i = 0; i < state.all.length; i++) {
-      if (state.all[i].id === id) return state.all[i];
-    }
-    return null;
-  }
-
   function pickPreview() {
-    if (state.saved === 'fav') {
-      var favItems = [];
-      fav.forEach(function (id) { var it = findListing(id); if (it) favItems.push(it); });
-      return favItems.slice(0, 6);
-    }
-    if (state.saved === 'recent') {
-      var recItems = [];
-      recent.forEach(function (id) { var it = findListing(id); if (it && recItems.indexOf(it) === -1) recItems.push(it); });
-      return recItems.slice(0, 6);
-    }
     if (state.tab === 'auction') {
       return state.all.filter(function (l) { return l.category === 'auction'; }).sort(byNewest).slice(0, 6);
     }
@@ -198,7 +172,6 @@
     var catLabel = am ? am.label : c.label;
     var tileLabel = am ? am.tile : c.short;
     var st = statusLabel(l);
-    var isFav = fav.indexOf(l.id) !== -1;
     var img = l.photo || l.image;
 
     var media;
@@ -233,9 +206,6 @@
           (spec ? '<p class="hp-card-spec">' + esc(spec) + '</p>' : '') +
         '</div>' +
       '</a>' +
-      '<button type="button" class="hp-fav" data-fav-id="' + esc(l.id) + '" aria-pressed="' + (isFav ? 'true' : 'false') + '" aria-label="' + esc((isFav ? '찜 해제: ' : '찜하기: ') + (l.title || l.id)) + '" title="' + (isFav ? '찜 해제' : '찜하기') + '">' +
-        '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21 10.55 19.7C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.2L12 21Z"/></svg>' +
-      '</button>' +
     '</article>';
   }
 
@@ -260,20 +230,13 @@
     if ($('hero-live-count')) $('hero-live-count').textContent = total;
     if ($('hero-live-auction')) $('hero-live-auction').textContent = auctionCount;
     if (pv.total) pv.total.textContent = total;
-    if (pv.favCount) pv.favCount.textContent = fav.length;
 
-    /* 탭·저장 필터 상태 표시 */
+    /* 탭 상태 표시 */
     var tabs = document.querySelectorAll('[data-pv-tab]');
     for (var t = 0; t < tabs.length; t++) {
-      var onTab = state.saved === null && tabs[t].getAttribute('data-pv-tab') === state.tab;
+      var onTab = tabs[t].getAttribute('data-pv-tab') === state.tab;
       tabs[t].classList.toggle('is-active', onTab);
       tabs[t].setAttribute('aria-selected', onTab ? 'true' : 'false');
-    }
-    var savedBtns = document.querySelectorAll('[data-saved]');
-    for (var s = 0; s < savedBtns.length; s++) {
-      var onSaved = state.saved === savedBtns[s].getAttribute('data-saved');
-      savedBtns[s].classList.toggle('is-active', onSaved);
-      savedBtns[s].setAttribute('aria-pressed', onSaved ? 'true' : 'false');
     }
 
     if (!state.loaded) {
@@ -284,16 +247,6 @@
     var items = pickPreview();
     pv.grid.innerHTML = items.map(cardHTML).join('');
 
-    if (state.saved === 'fav' && fav.length === 0) {
-      setPvStatus('내 찜 목록 0건');
-      showEmpty('아직 찜한 매물이 없어요. 카드 오른쪽 <b>♥</b> 버튼을 누르면 이곳에 모아 볼 수 있습니다.');
-      return;
-    }
-    if (state.saved === 'recent' && recent.length === 0) {
-      setPvStatus('최근 본 매물 0건');
-      showEmpty('최근 본 매물이 없어요. 매물 카드를 누르고 다시 돌아오면 이곳에 표시됩니다.');
-      return;
-    }
     if (total === 0) {
       setPvStatus('등록된 매물 0건');
       showEmpty('매물판에 아직 등록된 매물이 없어요. 새 매물이 등록되면 이곳에 바로 보입니다.');
@@ -306,34 +259,13 @@
     }
 
     showEmpty('');
-    if (state.saved === 'fav') {
-      setPvStatus('내 찜 목록 ' + fav.length + '건');
-    } else if (state.saved === 'recent') {
-      setPvStatus('최근 본 매물 ' + recent.length + '건');
-    } else if (state.tab === 'auction') {
+    if (state.tab === 'auction') {
       setPvStatus('경매·공매 ' + auctionCount + '건 중 최신 ' + items.length + '건');
     } else if (state.tab === 'general') {
       setPvStatus('원·투룸·상가 ' + generalCount + '건' + (items.length < generalCount ? ' 중 최신 ' + items.length + '건' : ''));
     } else {
       setPvStatus('전체 ' + total + '건 중 최신 ' + items.length + '건 · 법원경매·온비드공매·일반 매물');
     }
-  }
-
-  function toggleFav(id) {
-    if (!id) return;
-    var i = fav.indexOf(id);
-    if (i === -1) fav.unshift(id); else fav.splice(i, 1);
-    writeLS(KEY_FAV, fav);
-    renderListings();
-  }
-
-  function recordRecent(id) {
-    if (!id) return;
-    var i = recent.indexOf(id);
-    if (i !== -1) recent.splice(i, 1);
-    recent.unshift(id);
-    if (recent.length > 12) recent = recent.slice(0, 12);
-    writeLS(KEY_RECENT, recent);
   }
 
   function apiUrl() {
@@ -392,8 +324,7 @@
 
   function initPreview() {
     pv = {
-      grid: $('pv-grid'), empty: $('pv-empty'), status: $('pv-status'), total: $('pv-total'),
-      favCount: $('pv-fav-count'), favBtn: $('pv-fav-btn'), recentBtn: $('pv-recent-btn')
+      grid: $('pv-grid'), empty: $('pv-empty'), status: $('pv-status'), total: $('pv-total')
     };
     if (!pv.grid) return;
 
@@ -403,43 +334,11 @@
       var tab = e.target.closest ? e.target.closest('[data-pv-tab]') : null;
       if (tab) {
         state.tab = tab.getAttribute('data-pv-tab') || 'all';
-        state.saved = null;
-        renderListings();
-        return;
-      }
-      var savedBtn = e.target.closest ? e.target.closest('[data-saved]') : null;
-      if (savedBtn) {
-        var key = savedBtn.getAttribute('data-saved');
-        state.saved = (state.saved === key) ? null : key;
         renderListings();
         return;
       }
       var retry = e.target.closest ? e.target.closest('[data-pv-retry]') : null;
       if (retry) { loadListings(); return; }
-    });
-
-    pv.grid.addEventListener('click', function (e) {
-      var favBtn = e.target.closest ? e.target.closest('.hp-fav') : null;
-      if (favBtn) {
-        e.preventDefault();
-        toggleFav(favBtn.getAttribute('data-fav-id'));
-        return;
-      }
-      var link = e.target.closest ? e.target.closest('.hp-card-link') : null;
-      if (link) recordRecent(link.getAttribute('data-open-id'));
-    });
-
-    window.addEventListener('pageshow', function () {
-      fav = readLS(KEY_FAV, []); if (!Array.isArray(fav)) fav = [];
-      recent = readLS(KEY_RECENT, []); if (!Array.isArray(recent)) recent = [];
-      renderListings();
-    });
-    window.addEventListener('storage', function (e) {
-      if (e.key === KEY_FAV || e.key === KEY_RECENT) {
-        fav = readLS(KEY_FAV, []); if (!Array.isArray(fav)) fav = [];
-        recent = readLS(KEY_RECENT, []); if (!Array.isArray(recent)) recent = [];
-        renderListings();
-      }
     });
 
     loadListings();

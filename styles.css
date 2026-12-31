@@ -4682,59 +4682,6 @@ html.install-guide-open body {
   background: var(--hp-surface);
 }
 
-.home-page .hp-saved {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  flex: 0 0 auto;
-}
-
-.home-page .hp-saved-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  min-height: 40px;
-  padding: 0 14px;
-  border: 1px solid var(--hp-line-strong);
-  border-radius: 999px;
-  background: #ffffff;
-  color: #34495f;
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  cursor: pointer;
-  transition: border-color 0.18s ease, color 0.18s ease, background-color 0.18s ease;
-}
-
-.home-page .hp-saved-btn svg {
-  width: 15px;
-  height: 15px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.9;
-  stroke-linejoin: round;
-}
-
-.home-page .hp-saved-btn b {
-  font-variant-numeric: tabular-nums;
-}
-
-.home-page .hp-saved-btn:hover {
-  border-color: var(--hp-blue);
-  color: var(--hp-blue);
-}
-
-.home-page .hp-saved-btn.is-active {
-  border-color: var(--hp-blue);
-  background: var(--hp-blue);
-  color: #ffffff;
-}
-
-.home-page .hp-saved-btn.is-active svg {
-  fill: var(--hp-gold);
-  stroke: var(--hp-gold);
-}
-
 .home-page .hp-pv-bar {
   display: flex;
   flex-wrap: wrap;
@@ -4887,7 +4834,6 @@ html.install-guide-open body {
 
 .home-page .hp-card-body {
   min-width: 0;
-  padding-right: 26px;
 }
 
 .home-page .hp-card-tags {
@@ -5003,49 +4949,6 @@ html.install-guide-open body {
   line-height: 1.5;
   text-overflow: ellipsis;
   white-space: nowrap;
-}
-
-.home-page .hp-fav {
-  position: absolute;
-  top: 8px;
-  right: 8px;
-  z-index: 2;
-  display: grid;
-  place-items: center;
-  width: 32px;
-  height: 32px;
-  padding: 0;
-  border: 1px solid var(--hp-line);
-  border-radius: 50%;
-  background: #ffffff;
-  color: #9bacbf;
-  cursor: pointer;
-  transition: border-color 0.18s ease, color 0.18s ease, background-color 0.18s ease, transform 0.18s ease;
-}
-
-.home-page .hp-fav svg {
-  width: 16px;
-  height: 16px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.9;
-  stroke-linejoin: round;
-}
-
-.home-page .hp-fav:hover {
-  transform: scale(1.06);
-  border-color: #f0a6aa;
-  color: #e5484d;
-}
-
-.home-page .hp-fav[aria-pressed="true"] {
-  border-color: #f3b6b9;
-  background: #fff2f2;
-  color: #e5484d;
-}
-
-.home-page .hp-fav[aria-pressed="true"] svg {
-  fill: currentColor;
 }
 
 .home-page .hp-pv-empty {
