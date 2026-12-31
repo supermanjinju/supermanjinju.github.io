@@ -158,10 +158,10 @@
   }
   </script>
 </head>
-<body>
+<body class="home-page">
   <a class="skip-link" href="#main-content">본문 바로가기</a>
 
-  <!-- 상단 내비게이션 -->
+  <!-- 상단 내비게이션 (슬림 5메뉴 + 전화 상담) -->
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="#top" aria-label="슈퍼맨 공인중개사 사무소 홈으로">
@@ -174,19 +174,16 @@
 
       <nav class="desktop-nav" aria-label="주요 메뉴">
         <a class="nav-emphasis" href="./listings/">매물판</a>
-        <a href="./listings/request.html">매물 의뢰</a>
-        <a href="./franchise/">가맹 모집</a>
-        <a href="#services">전문 분야</a>
+        <a href="#tools">계산기·가이드</a>
         <a href="#jinju-brief">오늘의 소식</a>
-        <a href="#gajwa-guide">경상대 가이드</a>
-        <a href="#faq">FAQ</a>
+        <a href="./franchise/">가맹 모집</a>
         <a href="#location">오시는 길</a>
       </nav>
 
       <div class="header-actions">
-        <a class="header-phone" href="tel:010-3596-3787" aria-label="010-3596-3787로 전화 상담">
+        <a class="header-phone" href="tel:010-3596-3787" aria-label="전화 상담 010-3596-3787">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2Z"/></svg>
-          <span class="phone-long">010-3596-3787</span>
+          <span class="phone-long">전화 상담 010-3596-3787</span>
           <span class="phone-short">전화 상담</span>
         </a>
 
@@ -196,14 +193,12 @@
           </summary>
           <nav class="mobile-panel" aria-label="모바일 메뉴">
             <a class="mobile-panel-highlight" href="./listings/">매물판 보기</a>
-            <a href="./listings/request.html">매물 의뢰 (팝니다 · 삽니다)</a>
-            <a href="./franchise/">가맹점주 모집 (가맹 문의)</a>
-            <a href="#services">전문 분야 · 원룸·투룸 · 상가·점포</a>
-            <a href="#listing-request">매물 접수 (문자·메일·구글폼)</a>
+            <a href="#tools">계산기·가이드</a>
             <a href="#jinju-brief">오늘의 소식</a>
-            <a href="#gajwa-guide">경상대 가이드</a>
-            <a href="#faq">자주 묻는 질문</a>
+            <a href="./franchise/">가맹점주 모집</a>
             <a href="#location">오시는 길</a>
+            <a href="./listings/request.html">매물 의뢰 (팝니다 · 삽니다)</a>
+            <a href="./coupon-gajwa/">쿠폰의 정석</a>
             <a class="mobile-panel-call" href="tel:010-3596-3787">전화 상담 · 010-3596-3787</a>
           </nav>
         </details>
@@ -212,258 +207,301 @@
   </header>
 
   <main id="main-content">
-    <!-- 히어로 -->
-    <section class="hero" id="top" aria-labelledby="hero-title">
+    <!-- 히어로 (콤팩트) -->
+    <section class="hero hp-hero" id="top" aria-labelledby="hero-title">
       <div class="hero-pattern" aria-hidden="true"></div>
-      <div class="container hero-inner">
-        <div class="hero-copy">
-          <p class="hero-badge"><span class="badge-dot" aria-hidden="true"></span>경상국립대 원룸 · 상가 전문</p>
+      <div class="container hp-hero-inner">
+        <div class="hp-hero-copy">
+          <p class="hero-badge"><span class="badge-dot" aria-hidden="true"></span>경상국립대 가좌캠퍼스 인근 · 원룸·투룸·상가 전문</p>
           <h1 class="hero-title" id="hero-title">
             <span class="hero-title-top">슈퍼맨</span>
             <span class="hero-title-bottom">공인중개사 사무소</span>
           </h1>
           <p class="hero-lead">
-            경상국립대 가좌캠퍼스 인근 <strong>원룸 · 투룸 · 상가(점포)</strong> 중개.<br>
-            예산과 생활 조건부터 차분히 확인해 드립니다.
+            진주 가좌동 원룸·투룸·상가(점포)와 <strong>법원경매·온비드공매</strong>까지.<br>
+            매물 확인부터 중개보수 계산·계약 절차까지 한곳에서 해결하세요.
           </p>
-          <div class="hero-actions">
-            <a class="btn btn-gold" href="./listings/">
+          <nav class="hp-quick" aria-label="바로가기">
+            <a class="hp-chip hp-chip-main" href="./listings/">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V8.5L12 3l8 5.5V21h-5.5v-5.5h-5V21H4Z"/></svg>
-              <span>매물판 보기</span>
+              <span>전체 매물판</span>
             </a>
-            <a class="btn btn-light" href="./listings/request.html">
+            <a class="hp-chip" href="./listings/?q=경매">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18v-2H3v2Zm1-4h16v-2H4v2Zm2-4h3v-6H6v6Zm5 0h3v-6h-3v6Zm5 0h3v-6h-3v6ZM2 9l10-6 10 6v2H2V9Z"/></svg>
+              <span>법원경매·온비드공매</span>
+            </a>
+            <a class="hp-chip" href="./listings/request.html">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25Zm17.71-10.21a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83Z"/></svg>
-              <span>매물 의뢰하기</span>
+              <span>매물 의뢰</span>
             </a>
-            <a class="btn btn-ghost" href="tel:010-3596-3787">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2Z"/></svg>
-              <span>010-3596-3787 전화 상담</span>
+            <a class="hp-chip" href="./franchise/">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V4h16v17h-5v-4h-2v4H4Zm3-11h3V7H7v3Zm0 4h3v-3H7v3Zm5-4h3V7h-3v3Zm0 4h3v-3h-3v3Z"/></svg>
+              <span>가맹점주 모집</span>
             </a>
-            <a class="btn btn-ghost" href="https://blog.naver.com/tooga79" target="_blank" rel="noopener noreferrer">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Zm2 3v10h2.1V10l3.2 7H14V7h-2.1v6.7L8.8 7H7Z"/></svg>
-              <span>네이버 블로그 매물 보기</span>
-              <svg class="icon-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <a class="hp-chip" href="./coupon-gajwa/">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 6H3a1 1 0 0 0-1 1v3a2 2 0 0 1 0 4v3a1 1 0 0 0 1 1h18a1 1 0 0 0 1-1v-3a2 2 0 0 1 0-4V7a1 1 0 0 0-1-1Zm-9 2.5h2V10h-2V8.5Zm0 3h2V11.5h-2Zm0 3h2V16h-2v-1.5ZM7 8.5h2V10H7V8.5Zm0 3h2V13H7v-1.5Zm0 3h2V16H7v-1.5Z"/></svg>
+              <span>쿠폰의 정석</span>
             </a>
-          </div>
-          <ul class="hero-meta" aria-label="사무소 요약 정보">
-            <li>
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5Z"/></svg>
-              경남 진주시 가좌길 82 (1층)
-            </li>
-            <li>
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1 3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4Zm-1 15-4-4 1.41-1.41L11 13.17l4.59-4.58L17 10l-6 6Z"/></svg>
-              대표 최상진 · 전화·문자 상담
-            </li>
-          </ul>
+          </nav>
         </div>
 
-        <aside class="hero-card" aria-label="2026년 가좌동 원룸 참고 시세 요약">
-          <div class="hero-card-head">
+        <aside class="hp-hero-side" aria-label="사무소 요약 정보">
+          <p class="hp-hero-side-kicker">SUPERMAN REAL ESTATE · JINJU</p>
+          <dl class="hp-hero-side-stats">
             <div>
-              <p class="card-kicker">JINJU · GAJWA-DONG</p>
-              <h2 class="hero-card-title">2026년 가좌동 원룸<br>참고 시세</h2>
+              <dt>매물판 등록</dt>
+              <dd><strong id="hero-live-count">22</strong><span>건</span></dd>
             </div>
-            <span class="data-chip">764건 집계</span>
-          </div>
-          <dl class="hero-stats">
-            <div class="hero-stat">
-              <dt>보증금 중앙값</dt>
-              <dd><strong>300</strong><span>만 원</span></dd>
-            </div>
-            <div class="hero-stat">
-              <dt>월세 중앙값</dt>
-              <dd><strong>39</strong><span>만 원</span></dd>
+            <div>
+              <dt>경매·공매</dt>
+              <dd><strong id="hero-live-auction">16</strong><span>건</span></dd>
             </div>
           </dl>
-          <div class="hero-card-rule"></div>
-          <p class="hero-card-source">
-            국토교통부 전월세 실거래 공개자료 기반<br>
-            house.manuz.com 집계 · 2026. 1–12월
+          <p class="hp-hero-side-addr">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5Z"/></svg>
+            경상남도 진주시 가좌길 82 (1층)
           </p>
-          <p class="hero-card-note">실제 조건은 매물과 시기에 따라 달라질 수 있습니다.</p>
+          <a class="hp-hero-side-phone" href="tel:010-3596-3787">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2Z"/></svg>
+            010-3596-3787
+          </a>
+          <p class="hp-hero-side-note">대표 최상진 · 중개사무소 등록번호 제48170-2026-00034호</p>
         </aside>
       </div>
     </section>
 
-    <!-- 전문 분야 -->
-    <section class="section expertise" id="services" aria-labelledby="services-title">
+    <!-- 실시간 매물 · 경공매 미리보기 -->
+    <section class="section hp-preview" id="listings-preview" aria-labelledby="pv-title">
       <div class="container">
-        <div class="section-heading split-heading">
+        <div class="hp-sec-head">
           <div>
-            <p class="eyebrow">전문 분야</p>
-            <h2 id="services-title">경상대 생활권에 필요한<br>세 가지 중개 상담</h2>
+            <p class="eyebrow">실시간 매물 · 경공매</p>
+            <h2 id="pv-title">실시간 매물 · 경공매 미리보기</h2>
+            <p class="hp-sec-desc">구글 시트 매물판에 등록된 매물을 실시간으로 보여 드립니다. 카드를 누르면 매물판에서 상세 내용이 열립니다.</p>
           </div>
-          <p class="section-desc">원룸부터 투룸·분리형, 상가·점포까지. 조건과 예산을 알려주시면 실제 매물의 세부 조건을 함께 확인합니다.</p>
+          <div class="hp-saved" role="group" aria-label="내 찜·최근 본 매물">
+            <button type="button" class="hp-saved-btn" id="pv-fav-btn" data-saved="fav" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21 10.55 19.7C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.2L12 21Z"/></svg>
+              <span>내 찜 목록 (<b id="pv-fav-count">0</b>)</span>
+            </button>
+            <button type="button" class="hp-saved-btn" id="pv-recent-btn" data-saved="recent" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3a9 9 0 1 0 8.94 10h-2.02A7 7 0 1 1 13 5v4l5-5-5-5v4Z"/></svg>
+              <span>최근 본 매물</span>
+            </button>
+          </div>
         </div>
 
-        <div class="expert-grid">
-          <article class="expert-card">
-            <div class="expert-card-top">
-              <span class="expert-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24"><path d="M4 21V9l8-6 8 6v12h-5v-6H9v6H4Zm6.5-11h3V7h-3v3Z"/></svg>
-              </span>
-              <span class="expert-num" aria-hidden="true">01</span>
-            </div>
-            <h3>경상대 원룸·자취</h3>
-            <p>경상국립대 가좌캠퍼스 인근 원룸을 보증금·월세·입주 시기 등 실제 조건 중심으로 비교합니다. 첫 자취라면 계약 전에 확인할 항목도 함께 짚어 드립니다.</p>
-            <ul class="tag-list" aria-label="상담 항목">
-              <li>보증금·월세 비교</li>
-              <li>입주 시기 확인</li>
-              <li>첫 자취 상담</li>
-            </ul>
-          </article>
-
-          <article class="expert-card">
-            <div class="expert-card-top">
-              <span class="expert-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24"><path d="M3 21V6l7-3v5h4V2h7v19h-5v-4h-3v4H3Zm4-5h2v-2H7v2Zm0-4h2V9H7v3Zm8 0h2V8h-2v4Zm0 4h2v-2h-2v2ZM5 8h2V6H5v2Z"/></svg>
-              </span>
-              <span class="expert-num" aria-hidden="true">02</span>
-            </div>
-            <h3>투룸·분리형</h3>
-            <p>함께 사는 룸메이트나 넉넉한 생활 공간이 필요한 분을 위해 투룸·분리형 등 조건에 맞는 선택지를 상담합니다. 방 구성과 예산을 함께 살펴봅니다.</p>
-            <ul class="tag-list" aria-label="상담 항목">
-              <li>투룸</li>
-              <li>분리형</li>
-              <li>방 구성 상담</li>
-            </ul>
-          </article>
-
-          <article class="expert-card">
-            <div class="expert-card-top">
-              <span class="expert-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24"><path d="M4 21V5h16v16H4Zm2-2h3v-3H6v3Zm0-5h3v-3H6v3Zm5 5h3v-3h-3v3Zm0-5h3v-3h-3v3Zm5 5h3v-3h-3v3Zm0-5h3v-3h-3v3ZM7 3h10v2H7V3Z"/></svg>
-              </span>
-              <span class="expert-num" aria-hidden="true">03</span>
-            </div>
-            <h3>가좌동 상가·점포</h3>
-            <p>가좌동 생활권의 상가·점포를 희망 업종, 예산, 필요 면적과 동선을 기준으로 살펴봅니다. 실제 임대 조건은 상담을 통해 확인합니다.</p>
-            <ul class="tag-list" aria-label="상담 항목">
-              <li>가좌동 상권</li>
-              <li>임대 조건</li>
-              <li>업종·면적 상담</li>
-            </ul>
-          </article>
+        <div class="hp-pv-bar">
+          <div class="hp-pv-tabs" role="tablist" aria-label="매물 분류">
+            <button type="button" class="hp-tab is-active" role="tab" aria-selected="true" data-pv-tab="all">전체</button>
+            <button type="button" class="hp-tab" role="tab" aria-selected="false" data-pv-tab="auction">경매·공매</button>
+            <button type="button" class="hp-tab" role="tab" aria-selected="false" data-pv-tab="general">원·투룸·상가</button>
+          </div>
+          <p class="hp-pv-status" id="pv-status" role="status" aria-live="polite">최신 매물을 불러오는 중…</p>
+          <a class="hp-more" href="./listings/">전체 <span id="pv-total">22</span>건 매물판 보기 <span aria-hidden="true">→</span></a>
         </div>
 
-        <div class="expertise-cta">
-          <p><strong>조건에 맞는 매물이 궁금하신가요?</strong><span>전화·문자로 편하게 문의해 주세요.</span></p>
-          <div class="expertise-cta-links">
-            <a class="text-link" href="tel:010-3596-3787">010-3596-3787 <span aria-hidden="true">→</span></a>
-            <a class="text-link muted" href="https://blog.naver.com/tooga79" target="_blank" rel="noopener noreferrer">네이버 블로그 <span aria-hidden="true">↗</span></a>
-            <a class="text-link muted" href="https://www.instagram.com/jinju_estate/" target="_blank" rel="noopener noreferrer">인스타그램 <span aria-hidden="true">↗</span></a>
-            <a class="text-link muted" href="https://www.youtube.com/@supermanjinju" target="_blank" rel="noopener noreferrer">유튜브 <span aria-hidden="true">↗</span></a>
+        <div class="hp-pv-grid" id="pv-grid"></div>
+        <p class="hp-pv-empty" id="pv-empty" hidden></p>
+        <p class="hp-pv-note">매물 정보는 매물판 구글 시트와 실시간으로 연동됩니다. [예시] 표시는 디자인 확인용 샘플 매물입니다.</p>
+      </div>
+    </section>
+
+    <!-- 계산기 · 가이드 -->
+    <section class="section hp-tools" id="tools" aria-labelledby="tools-title">
+      <div class="container">
+        <div class="hp-sec-head">
+          <div>
+            <p class="eyebrow">계산기 · 가이드</p>
+            <h2 id="tools-title">중개보수·전월세 전환,<br>직접 계산해 보세요</h2>
+          </div>
+          <p class="hp-sec-desc">법정 상한 요율표와 전월세 전환 공식으로 계산합니다. 참고용이며 실제 금액은 협의와 조건에 따라 달라질 수 있습니다.</p>
+        </div>
+
+        <div class="hp-calc">
+          <div class="hp-calc-tabs" role="tablist" aria-label="계산기 선택">
+            <button type="button" class="hp-calc-tab is-active" id="calc-tab-fee" role="tab" aria-selected="true" aria-controls="calc-fee" data-calc="fee">중개보수 계산기</button>
+            <button type="button" class="hp-calc-tab" id="calc-tab-conv" role="tab" aria-selected="false" aria-controls="calc-conv" data-calc="conv">전월세 전환 계산기</button>
+          </div>
+
+          <div class="hp-calc-panel" id="calc-fee" role="tabpanel" aria-labelledby="calc-tab-fee">
+            <form class="hp-calc-form" id="fee-form" novalidate>
+              <fieldset class="hp-fieldset">
+                <legend>물건 종류</legend>
+                <div class="hp-seg">
+                  <label><input type="radio" name="fee-asset" value="house" checked><span>주택</span></label>
+                  <label><input type="radio" name="fee-asset" value="officetel"><span>오피스텔</span></label>
+                  <label><input type="radio" name="fee-asset" value="commercial"><span>상가·토지·건물</span></label>
+                </div>
+              </fieldset>
+              <fieldset class="hp-fieldset">
+                <legend>거래 종류</legend>
+                <div class="hp-seg">
+                  <label><input type="radio" name="fee-deal" value="sale" checked><span>매매·교환</span></label>
+                  <label><input type="radio" name="fee-deal" value="jeonse"><span>전세</span></label>
+                  <label><input type="radio" name="fee-deal" value="monthly"><span>월세</span></label>
+                </div>
+              </fieldset>
+              <div class="hp-field" id="fee-field-price">
+                <label for="fee-price">거래금액 <span>(만원)</span></label>
+                <input id="fee-price" name="fee-price" type="number" inputmode="numeric" min="0" step="100" placeholder="예: 30000 (= 3억 원)">
+                <p class="hp-field-hint" id="fee-price-hint">3억 원 = 30,000만 원</p>
+              </div>
+              <div class="hp-fields-monthly" id="fee-field-monthly" hidden>
+                <div class="hp-field">
+                  <label for="fee-deposit">보증금 <span>(만원)</span></label>
+                  <input id="fee-deposit" name="fee-deposit" type="number" inputmode="numeric" min="0" step="10" placeholder="예: 300">
+                </div>
+                <div class="hp-field">
+                  <label for="fee-monthly">월세 <span>(만원)</span></label>
+                  <input id="fee-monthly" name="fee-monthly" type="number" inputmode="numeric" min="0" step="1" placeholder="예: 39">
+                </div>
+                <p class="hp-field-hint" id="fee-monthly-hint">환산보증금 = 보증금 + (월세 × 100). 5,000만 원 미만이면 보증금 + (월세 × 70)으로 다시 계산합니다.</p>
+              </div>
+            </form>
+            <div class="hp-result" id="fee-result" aria-live="polite">
+              <p class="hp-result-kicker">예상 중개보수 (상한)</p>
+              <p class="hp-result-value">—</p>
+              <p class="hp-result-hint">물건·거래 종류를 고르고 금액을 입력하면 법정 상한요율 기준으로 계산해 드립니다.</p>
+            </div>
+            <p class="hp-calc-note">부가세(VAT) 별도 · 참고용이며 실제 중개보수는 법정 상한 이내에서 의뢰인과 공인중개사가 협의해 결정합니다.</p>
+          </div>
+
+          <div class="hp-calc-panel" id="calc-conv" role="tabpanel" aria-labelledby="calc-tab-conv" hidden>
+            <form class="hp-calc-form" id="conv-form" novalidate>
+              <div class="hp-fields-conv">
+                <div class="hp-field">
+                  <label for="conv-from">기존 보증금 <span>(만원)</span></label>
+                  <input id="conv-from" name="conv-from" type="number" inputmode="numeric" min="0" step="100" placeholder="예: 10000 (전세 1억)">
+                </div>
+                <div class="hp-field">
+                  <label for="conv-to">조정 후 보증금 <span>(만원)</span></label>
+                  <input id="conv-to" name="conv-to" type="number" inputmode="numeric" min="0" step="100" placeholder="예: 3000">
+                </div>
+                <div class="hp-field">
+                  <label for="conv-rate">전환율 <span>(%)</span></label>
+                  <input id="conv-rate" name="conv-rate" type="number" inputmode="decimal" min="0" max="30" step="0.1" value="5.0">
+                </div>
+              </div>
+            </form>
+            <div class="hp-result" id="conv-result" aria-live="polite">
+              <p class="hp-result-kicker">보증금 → 월세 전환</p>
+              <p class="hp-result-value">—</p>
+              <p class="hp-result-hint">기존 보증금과 조정 후 보증금을 입력하면 월세 환산액을 계산해 드립니다. 전환율 기본값은 5.0%입니다.</p>
+            </div>
+            <p class="hp-calc-note">법정 전월세전환율 상한(한국은행 기준금리 + 2%p, 최대 10%) 이내인지 확인하세요. 실제 적용은 임대인·임차인 협의에 따릅니다.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 매물 접수 (집주인·임대인 창구 · 서버 저장 없이 문자/메일 앱으로 전달) -->
-    <section class="section listing" id="listing-request" aria-labelledby="listing-title">
+    <!-- 중개 절차 5단계 + 맞춤 체크리스트 -->
+    <section class="section hp-process" id="process" aria-labelledby="process-title">
       <div class="container">
-        <div class="section-heading split-heading">
+        <div class="hp-sec-head">
           <div>
-            <p class="eyebrow">매물 접수</p>
-            <h2 id="listing-title">내놓으실 매물,<br>여기에 적어 접수하세요</h2>
+            <p class="eyebrow">중개 절차 · 체크리스트</p>
+            <h2 id="process-title">상담부터 잔금·입주까지<br>5단계로 안내합니다</h2>
           </div>
-          <p class="section-desc">임대·매도하실 원룸·투룸·상가(점포)를 간단히 적어 주시면 확인 후 연락드립니다. 적어 주신 내용은 서버에 저장되지 않고, 지금 사용 중인 문자 또는 메일 앱으로만 전달됩니다.</p>
+          <p class="hp-sec-desc">처음 계약하는 분도 놓치기 쉬운 항목을 단계별로 확인할 수 있게 정리했습니다.</p>
         </div>
 
-        <div class="listing-layout">
-          <form class="listing-form" id="listing-form" novalidate>
-            <div class="listing-form-head">
-              <h3>매물 접수 내용</h3>
-              <p><span class="field-tag is-required">필수</span> 표시는 꼭 적어 주셔야 하는 항목입니다.</p>
+        <ol class="hp-steps">
+          <li class="hp-step">
+            <span class="hp-step-num" aria-hidden="true">01</span>
+            <h3>상담 · 조건</h3>
+            <p>예산, 희망 지역, 입주 시기, 생활 조건을 함께 정리합니다.</p>
+          </li>
+          <li class="hp-step">
+            <span class="hp-step-num" aria-hidden="true">02</span>
+            <h3>매물 · 권리 확인</h3>
+            <p>등기부등본·건축물대장으로 소유권·근저당·위반건축물 여부를 확인합니다.</p>
+          </li>
+          <li class="hp-step">
+            <span class="hp-step-num" aria-hidden="true">03</span>
+            <h3>현장 안내</h3>
+            <p>직접 함께 보며 채광·소음·수압·관리비·옵션 상태를 점검합니다.</p>
+          </li>
+          <li class="hp-step">
+            <span class="hp-step-num" aria-hidden="true">04</span>
+            <h3>계약 · 특약</h3>
+            <p>조건을 조율하고 계약서에 특약 사항을 빠짐없이 기재합니다.</p>
+          </li>
+          <li class="hp-step">
+            <span class="hp-step-num" aria-hidden="true">05</span>
+            <h3>잔금 · 전입신고</h3>
+            <p>잔금과 열쇠 인도 후 전입신고·확정일자로 권리를 확보합니다.</p>
+          </li>
+        </ol>
+
+        <div class="hp-check-wrap">
+          <div class="hp-check-head">
+            <div>
+              <p class="eyebrow">맞춤 체크리스트</p>
+              <h3 id="check-title">계약 전에 꼭 확인할 체크리스트</h3>
             </div>
-
-            <fieldset class="field choice-field">
-              <legend class="field-label">거래 유형 <span class="field-tag">선택</span></legend>
-              <div class="choice-group">
-                <label class="choice-chip"><input type="radio" name="tradeType" value="월세"><span>월세</span></label>
-                <label class="choice-chip"><input type="radio" name="tradeType" value="전세"><span>전세</span></label>
-                <label class="choice-chip"><input type="radio" name="tradeType" value="매매"><span>매매</span></label>
-                <label class="choice-chip"><input type="radio" name="tradeType" value="임대·양도"><span>임대·양도</span></label>
-              </div>
-            </fieldset>
-
-            <fieldset class="field choice-field">
-              <legend class="field-label">매물 종류 <span class="field-tag">선택</span></legend>
-              <div class="choice-group">
-                <label class="choice-chip"><input type="radio" name="propertyType" value="원룸"><span>원룸</span></label>
-                <label class="choice-chip"><input type="radio" name="propertyType" value="투룸"><span>투룸</span></label>
-                <label class="choice-chip"><input type="radio" name="propertyType" value="쓰리룸"><span>쓰리룸</span></label>
-                <label class="choice-chip"><input type="radio" name="propertyType" value="상가(점포)"><span>상가(점포)</span></label>
-                <label class="choice-chip"><input type="radio" name="propertyType" value="오피스텔"><span>오피스텔</span></label>
-                <label class="choice-chip"><input type="radio" name="propertyType" value="주택·건물"><span>주택·건물</span></label>
-                <label class="choice-chip"><input type="radio" name="propertyType" value="기타"><span>기타</span></label>
-              </div>
-            </fieldset>
-
-            <div class="field" data-field="location">
-              <label class="field-label" for="listing-location">매물 위치 <span class="field-tag is-required">필수</span></label>
-              <input class="field-input" id="listing-location" name="location" type="text" placeholder="예: 진주시 가좌동 경상대 정문 인근" autocomplete="off" required aria-describedby="hint-location err-location">
-              <p class="field-hint" id="hint-location">건물명·동·호수를 함께 적어 주시면 확인에 도움이 됩니다.</p>
-              <p class="field-error" id="err-location" role="alert" hidden></p>
+            <div class="hp-check-tabs" role="tablist" aria-label="체크리스트 상황 선택">
+              <button type="button" class="hp-check-tab is-active" role="tab" id="check-tab-room" aria-selected="true" aria-controls="check-room" data-check-tab="room">원룸·자취(경상대)</button>
+              <button type="button" class="hp-check-tab" role="tab" id="check-tab-shop" aria-selected="false" aria-controls="check-shop" data-check-tab="shop">상가·점포</button>
             </div>
+          </div>
 
-            <div class="field" data-field="price">
-              <label class="field-label" for="listing-price">희망 금액 <span class="field-tag is-required">필수</span></label>
-              <input class="field-input" id="listing-price" name="price" type="text" placeholder="예: 보증금 300 / 월세 35 (관리비 포함)" autocomplete="off" required aria-describedby="err-price">
-              <p class="field-error" id="err-price" role="alert" hidden></p>
+          <div class="hp-check-panel" id="check-room" role="tabpanel" aria-labelledby="check-tab-room">
+            <div class="hp-check-grid">
+              <label class="hp-check"><input type="checkbox" data-check-key="room-0"><span>등기부등본에서 소유자·근저당·가압류 확인</span></label>
+              <label class="hp-check"><input type="checkbox" data-check-key="room-1"><span>건축물대장 위반건축물(불법 증축) 여부 확인</span></label>
+              <label class="hp-check"><input type="checkbox" data-check-key="room-2"><span>관리비 포함 항목(전기·수도·가스·인터넷·청소비) 확인</span></label>
+              <label class="hp-check"><input type="checkbox" data-check-key="room-3"><span>보증금 반환 조건과 계약 기간·갱신 조건 확인</span></label>
+              <label class="hp-check"><input type="checkbox" data-check-key="room-4"><span>옵션(에어컨·세탁기·냉장고 등) 상태를 사진·영상으로 기록</span></label>
+              <label class="hp-check"><input type="checkbox" data-check-key="room-5"><span>수압·결로·곰팡이·채광·소음 현장 점검</span></label>
+              <label class="hp-check"><input type="checkbox" data-check-key="room-6"><span>계약 후 전입신고(14일 이내)와 확정일자 받기</span></label>
+              <label class="hp-check"><input type="checkbox" data-check-key="room-7"><span>임대인 계좌와 등기부 소유자 일치 확인</span></label>
             </div>
+            <p class="hp-check-progress" id="check-room-progress">0 / 8 선택</p>
+          </div>
 
-            <div class="field" data-field="phone">
-              <label class="field-label" for="listing-phone">연락처 <span class="field-tag is-required">필수</span></label>
-              <input class="field-input" id="listing-phone" name="phone" type="tel" inputmode="tel" placeholder="예: 010-1234-5678" autocomplete="tel" required aria-describedby="err-phone">
-              <p class="field-error" id="err-phone" role="alert" hidden></p>
+          <div class="hp-check-panel" id="check-shop" role="tabpanel" aria-labelledby="check-tab-shop" hidden>
+            <div class="hp-check-grid">
+              <label class="hp-check"><input type="checkbox" data-check-key="shop-0"><span>용도지역·건축물 용도와 영업허가(인허가) 가능 여부 확인</span></label>
+              <label class="hp-check"><input type="checkbox" data-check-key="shop-1"><span>권리금·시설물 범위와 승계 조건 확인</span></label>
+              <label class="hp-check"><input type="checkbox" data-check-key="shop-2"><span>원상복구 특약(인테리어 철거·복구 범위) 확인</span></label>
+              <label class="hp-check"><input type="checkbox" data-check-key="shop-3"><span>부가세·관리비·공과금 부담 주체 확인</span></label>
+              <label class="hp-check"><input type="checkbox" data-check-key="shop-4"><span>임대차 기간·갱신·해지 조건과 월세 인상 조건 확인</span></label>
+              <label class="hp-check"><input type="checkbox" data-check-key="shop-5"><span>등기부등본 근저당·가압류 및 선순위 임차인 확인</span></label>
+              <label class="hp-check"><input type="checkbox" data-check-key="shop-6"><span>소방·전기·가스 설비 점검 및 철거·이전 비용 확인</span></label>
+              <label class="hp-check"><input type="checkbox" data-check-key="shop-7"><span>상권·유동인구·배달 동선 현장 확인</span></label>
             </div>
+            <p class="hp-check-progress" id="check-shop-progress">0 / 8 선택</p>
+          </div>
+          <p class="hp-check-note">체크 상태는 이 브라우저에만 저장됩니다. 상담·계약 전에 하나씩 확인해 보세요.</p>
+        </div>
+      </div>
+    </section>
 
-            <div class="field" data-field="memo">
-              <label class="field-label" for="listing-memo">간단 메모 <span class="field-tag">선택</span></label>
-              <textarea class="field-textarea" id="listing-memo" name="memo" rows="3" placeholder="예: 입주 가능일, 옵션, 주차, 권리금 등"></textarea>
-            </div>
-
-            <div class="field consent-field" data-field="agree">
-              <div class="consent-box">
-                <p class="consent-title" id="consent-title">개인정보 수집·이용 동의 <span class="field-tag is-required">필수</span></p>
-                <ul class="consent-list" aria-labelledby="consent-title">
-                  <li><strong>수집 항목</strong><span>연락처, 매물 정보(위치·종류·금액·메모)</span></li>
-                  <li><strong>이용 목적</strong><span>매물 접수 확인 및 중개 상담 연락</span></li>
-                  <li><strong>보유·이용 기간</strong><span>상담 완료 또는 삭제 요청 시까지</span></li>
-                </ul>
-                <p class="consent-note">동의를 거부할 권리가 있으며, 거부하시면 매물 접수 문자가 열리지 않습니다.</p>
-                <p class="consent-note consent-note-em">이 페이지는 제출 내용을 서버에 저장하지 않습니다. 적어 주신 내용은 지금 사용 중인 문자 또는 메일 앱으로 전달되어 발송됩니다.</p>
-                <label class="consent-check" for="listing-agree">
-                  <input type="checkbox" id="listing-agree" name="agree" required aria-describedby="err-agree">
-                  <span>위 개인정보 수집·이용에 동의합니다. <em>(필수)</em></span>
-                </label>
-              </div>
-              <p class="field-error" id="err-agree" role="alert" hidden></p>
-            </div>
-
-            <div class="listing-actions">
-              <button type="submit" class="btn btn-navy listing-submit" id="listing-sms">
+    <!-- 매물 의뢰 (콤팩트 배너 · GOOGLE-FORM-CTA 마커 보존) -->
+    <section class="section hp-request" id="listing-request" aria-labelledby="listing-title">
+      <div class="container">
+        <div class="hp-request-card">
+          <div class="hp-request-copy">
+            <p class="eyebrow">매물 의뢰 · 접수</p>
+            <h2 id="listing-title">내놓으실 매물,<br>간편하게 접수하세요</h2>
+            <p class="hp-request-lead">임대·매도하실 원룸·투룸·상가(점포)를 문자·전화·온라인 폼으로 접수해 주시면 확인 후 연락드립니다. 접수 내용은 서버에 저장되지 않고 문자·메일 앱으로만 전달됩니다.</p>
+            <div class="hp-request-actions">
+              <a class="btn btn-navy" href="./listings/request.html">
+                <span>매물 의뢰 페이지 바로가기</span>
+                <span aria-hidden="true">→</span>
+              </a>
+              <a class="btn btn-outline-navy" href="sms:01035963787">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2Z"/></svg>
-                <span>문자로 접수하기</span>
-              </button>
-              <button type="button" class="btn btn-outline-navy" id="listing-mail">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2Zm0 4-8 5-8-5V6l8 5 8-5v2Z"/></svg>
-                <span>메일로 접수하기</span>
-              </button>
-              <button type="button" class="btn btn-soft" id="listing-copy">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1Zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2Zm0 16H8V7h11v14Z"/></svg>
-                <span>내용 복사하기</span>
-              </button>
-              <a class="btn btn-soft listing-call" href="tel:01035963787" id="listing-call">
+                <span>문자로 접수</span>
+              </a>
+              <a class="btn btn-soft" href="tel:01035963787">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2Z"/></svg>
-                <span>전화 접수 (010-3596-3787)</span>
+                <span>전화 접수 010-3596-3787</span>
               </a>
             </div>
-            <p class="listing-status" id="listing-status" role="status" aria-live="polite"></p>
-            <p class="listing-action-note">문자·메일 버튼을 누르면 휴대폰의 문자·메일 앱이 열립니다. PC처럼 앱이 열리지 않으면 「내용 복사하기」로 복사해 문자·메신저·메일에 붙여넣어 보내 주세요.</p>
-          </form>
-
-          <aside class="listing-aside" aria-label="매물 접수 안내">
+          </div>
+          <div class="hp-request-side">
             <!-- GOOGLE-FORM-CTA:START -->
             <div class="listing-googleform">
               <p class="card-kicker">GOOGLE FORM</p>
@@ -476,37 +514,7 @@
               <p class="listing-googleform-note">별도 앱 없이 바로 접수 · 입력 내역 자동 기록</p>
             </div>
             <!-- GOOGLE-FORM-CTA:END -->
-
-            <div class="listing-guide">
-              <p class="card-kicker">HOW IT WORKS</p>
-              <h3>접수는 이렇게 진행됩니다</h3>
-              <ol class="listing-steps">
-                <li>
-                  <span class="listing-step-num" aria-hidden="true">1</span>
-                  <div><strong>내용을 적습니다</strong><p>거래 유형과 매물 종류는 고르지 않아도 접수할 수 있습니다.</p></div>
-                </li>
-                <li>
-                  <span class="listing-step-num" aria-hidden="true">2</span>
-                  <div><strong>문자·메일·전화 중 편한 방법으로</strong><p>문자는 010-3596-3787, 메일은 tooga79@naver.com으로 열립니다.</p></div>
-                </li>
-                <li>
-                  <span class="listing-step-num" aria-hidden="true">3</span>
-                  <div><strong>확인 후 연락드립니다</strong><p>접수 내용을 확인하고 중개 상담을 위해 연락드립니다.</p></div>
-                </li>
-              </ol>
-            </div>
-
-            <div class="listing-contact">
-              <p class="card-kicker">CONTACT</p>
-              <h3>전화 접수가 더 편하시면</h3>
-              <a class="listing-contact-phone" href="tel:01035963787">010-3596-3787</a>
-              <p class="listing-contact-sub">통화가 어려우시면 문자로 남겨 주셔도 됩니다.</p>
-              <ul class="listing-contact-list">
-                <li><span>이메일</span><a href="mailto:tooga79@naver.com">tooga79@naver.com</a></li>
-                <li><span>사무소</span><span>경상남도 진주시 가좌길 82 (1층)</span></li>
-              </ul>
-            </div>
-          </aside>
+          </div>
         </div>
       </div>
     </section>
@@ -522,100 +530,98 @@
             <h2 id="brief-title">진주 · 경상대<br>오늘의 생활꿀팁</h2>
             <p class="brief-lead">매일 아침 진주·경상대 자취생과 입주민, 소상공인이 바로 써먹는 생활꿀팁을 공식 자료로 확인해 정리합니다. 금액·기한·조건은 신청 전 공식 안내를 꼭 확인해 주세요.</p>
           </div>
-          <div class="brief-badge" aria-label="브리핑 기준일 2026년 12월 30일 수요일">
+          <div class="brief-badge" aria-label="브리핑 기준일 2026년 12월 31일 목요일">
             <p class="brief-badge-top"><span class="brief-live-dot" aria-hidden="true"></span>매일 아침 업데이트</p>
-            <p class="brief-badge-date"><span class="brief-badge-month">12월</span><strong class="brief-badge-day">30</strong><span class="brief-badge-dow">수요일</span></p>
-            <p class="brief-badge-sub">2026년 12월 30일(수) · 09:05 KST 기준</p>
+            <p class="brief-badge-date"><span class="brief-badge-month">12월</span><strong class="brief-badge-day">31</strong><span class="brief-badge-dow">목요일</span></p>
+            <p class="brief-badge-sub">2026년 12월 31일(목) · 09:05 KST 기준</p>
           </div>
         </div>
 
         <div class="brief-grid">
           <article class="brief-card">
             <div class="brief-card-top">
-              <span class="brief-cat">연말정산 · 월세 세액공제</span>
-              <span class="brief-when">2026년 귀속 · 간소화 2027.1.15 예정</span>
+              <span class="brief-cat">난방 · 새해 한파 대비</span>
+              <span class="brief-when">1.1(금) 아침 -7°C · 보일러 절약</span>
             </div>
-            <h3>2026년 귀속 월세액 세액공제 최대 17%…전입신고·확정일자까지 한 번에</h3>
-            <p>총급여 <strong>8,000만 원</strong>(종합소득금액 7,000만 원) 이하 무주택 세대주라면 2026년 귀속 연말정산에서 월세액 세액공제를 받을 수 있습니다. 임대차계약증서의 주소지로 전입해 주민등록표 주소지와 일치해야 하며, 공제율은 총급여 5,500만 원 이하 <strong>17%</strong>, 5,500만 원 초과~8,000만 원 이하 <strong>15%</strong>, 연 <strong>1,000만 원 한도</strong>입니다.</p>
+            <h3>새해 첫날 아침 -7°C 급강하…보일러 '외출모드'보다 2~3°C 낮추기가 유리</h3>
+            <p>2027년 1월 1일(금) 진주는 맑음 <strong>-7~1°C</strong>로 아침 기온이 크게 떨어지고 북풍이 강해집니다. 겨울철 적정 실내 난방온도는 <strong>18~20°C</strong>(정부 권장 20°C 이하)이며, 설정온도를 <strong>1°C</strong> 낮추면 에너지 소비가 약 <strong>7%</strong> 줄어듭니다. 짧은 외출에는 보일러를 끄거나 외출모드로 두기보다 평소 설정온도보다 <strong>2~3°C</strong> 낮춰 두는 편이 효율적이고, 외출모드는 <strong>3일 이상</strong> 장기간 집을 비울 때 활용하는 것이 좋습니다.</p>
             <ul class="brief-list">
-              <li><span class="brief-list-when">대상</span><span>총급여 8,000만 원(종합소득금액 7,000만 원) 이하 무주택 세대주(세대주 미공제 시 세대원) · 임대차계약증서 주소지로 전입해 주민등록표 주소지와 일치</span></li>
-              <li><span class="brief-list-when">대상 주택</span><span>국민주택규모(85㎡, 비도시·수도권 외 100㎡) 또는 기준시가 4억 원 이하 주택(주거용 오피스텔·고시원 포함, 3자녀 이상 100㎡ 이하)</span></li>
-              <li><span class="brief-list-when">공제율·한도</span><span>총급여 5,500만 원 이하 17% · 5,500만 원 초과~8,000만 원 이하 15% · 연 1,000만 원 한도</span></li>
-              <li><span class="brief-list-when">맞벌이 주말부부</span><span>'26년 귀속부터 주소지가 다른 무주택 맞벌이 주말부부 각자 공제 가능(부부 합산 연 1,000만 원 한도)</span></li>
-              <li><span class="brief-list-when">요건·일정</span><span>12.31. 기준 무주택 요건 판단 · 간소화 서비스 2027.1.15.(금) 개통 예정(공제자료 46종) · 국세상담센터 126</span></li>
-              <li><span class="brief-list-when">전입신고</span><span>전입일부터 14일 이내(주민등록법 제16조① · 미이행 시 5만 원 이하 과태료) · 대항력은 인도+전입신고 다음 날 0시부터</span></li>
-              <li><span class="brief-list-when">확정일자</span><span>수수료 1건 600원(4장 초과 시 4장마다 100원 추가)</span></li>
+              <li><span class="brief-list-when">한파 예보</span><span>1.1(금) 신정 아침 -7°C · 낮 1°C · 맑음 · 북풍 강해짐</span></li>
+              <li><span class="brief-list-when">적정 실내온도</span><span>18~20°C(정부 권장 20°C 이하) · 1°C 낮추면 에너지 소비 약 7% 절감</span></li>
+              <li><span class="brief-list-when">짧은 외출</span><span>끄지 말고 평소 설정온도보다 2~3°C 낮춰 두기(지역난방 기준 · 개별난방도 설정온도를 낮추는 방법 고려)</span></li>
+              <li><span class="brief-list-when">장기 외출</span><span>3일 이상 집을 비울 때 외출모드 · 제조사·제품별로 작동이 달라 일부는 실내 8~10°C 안팎까지 떨어져야 가동</span></li>
+              <li><span class="brief-list-when">동파 방지</span><span>한파에 전원 플러그를 뽑으면 동파 방지 기능이 멈춤 · 플러그 꽂힘·연료밸브 열림 확인, 노출 배관은 보온재로 감싸기 · 귀가 후에는 0.5~1°C씩 올리기</span></li>
+              <li><span class="brief-list-when">틈새 단열</span><span>에어캡(뽁뽁이)+두꺼운 커튼, 문풍지, 바닥 러그·매트 → 실내온도 약 2~3°C 상승 효과</span></li>
             </ul>
-            <p class="brief-unconfirmed"><strong>원문 확인 권장</strong> · 간소화 서비스 개통일(2027.1.15.)은 예정 사항이니 개통 전 국세청 안내 원문으로 확인하세요.</p>
-            <p class="brief-source">출처 <a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=239025&amp;mi=6645" target="_blank" rel="noopener noreferrer">국세청 연말정산 종합 안내</a> · <a href="https://www.nts.go.kr/nts/na/ntt/selectNttInfo.do?nttSn=1356780" target="_blank" rel="noopener noreferrer">국세청 보도참고(2026.12.16)</a> · <a href="https://www.easylaw.go.kr/CSA/template/hwp/csm/629/2-3-1-12/parsed/content.view.html" target="_blank" rel="noopener noreferrer">찾기쉬운 생활법령정보</a> · 12/30 확인</p>
+            <p class="brief-unconfirmed"><strong>원문 확인 권장</strong> · 외출모드는 보일러 제조사·제품별로 작동 방식이 달라(일부는 온수·동파 방지만, 일부는 4시간마다 최소 난방) 사용 설명서로 설정을 확인하세요.</p>
+            <p class="brief-source">출처 <a href="https://min24.energy.or.kr/consult/info/view4.do" target="_blank" rel="noopener noreferrer">한국에너지공단 난방비 절약 실천요령</a> · <a href="https://e-policy.or.kr/web/lay1/bbs/S1T10C48/B/12/view.do?article_seq=360" target="_blank" rel="noopener noreferrer">난방비 절감 겨울철 난방설비 운전관리 가이드라인</a> · <a href="https://www.edaily.co.kr/News/Read?newsId=02397686645683112" target="_blank" rel="noopener noreferrer">이데일리(2026.12.28 · 한국에너지공단 안내 인용)</a> · 12/31 확인</p>
           </article>
 
           <article class="brief-card">
             <div class="brief-card-top">
-              <span class="brief-cat">일자리 · 최저임금</span>
-              <span class="brief-when">2027.1.1부터 · 시간급 10,700원</span>
+              <span class="brief-cat">2027 제도 변화 · 국민연금</span>
+              <span class="brief-when">2027.1.1부터 · 보험료율 9.5%→10%</span>
             </div>
-            <h3>2027년 최저임금 시간당 10,700원…1월 1일부터 모든 사업장 적용</h3>
-            <p>고용노동부 고시 제2026-60호(2026.8.5.)에 따라 2027년 1월 1일부터 12월 31일까지 최저임금은 시간급 <strong>10,700원</strong>입니다. 일급(8시간) <strong>85,600원</strong>, 월 환산(209시간) <strong>2,236,300원</strong>이며 전년 대비 <strong>3.7%(+380원)</strong> 올랐습니다.</p>
+            <h3>2027년 1월 1일부터 국민연금 보험료율 10%…2009년생 첫 보험료 1개월분 지원</h3>
+            <p>보건복지부가 2026년 12월 30일 발표한 '2027년부터 달라지는 국민연금 제도'에 따르면, 2027년 1월 1일부터 국민연금 보험료율이 <strong>9.5%에서 10%로</strong> 0.5%포인트 오릅니다. 사업장가입자는 근로자·사용자가 절반씩(각 5%), 지역가입자는 본인이 전액 부담합니다. 같은 날부터 2009년생(만 18세) 청년에게 <strong>생애 첫 국민연금 보험료 1개월분</strong>이 지원됩니다.</p>
             <ul class="brief-list">
-              <li><span class="brief-list-when">적용 기간</span><span>2027.1.1~12.31</span></li>
-              <li><span class="brief-list-when">시간급</span><span>10,700원</span></li>
-              <li><span class="brief-list-when">일급(8시간)</span><span>85,600원</span></li>
-              <li><span class="brief-list-when">월 환산(209시간)</span><span>2,236,300원</span></li>
-              <li><span class="brief-list-when">인상률</span><span>전년 대비 +3.7% · +380원</span></li>
-              <li><span class="brief-list-when">적용 범위</span><span>업종 구분 없이 근로자 1명 이상 모든 사업장 동일 적용</span></li>
+              <li><span class="brief-list-when">보험료율</span><span>9.5% → 10%(2027.1.1부터 · 2025년 연금개혁에 따라 2033년 13%까지 매년 0.5%p 인상)</span></li>
+              <li><span class="brief-list-when">부담 비율</span><span>사업장가입자 근로자·사용자 각 5% · 지역가입자 본인 전액</span></li>
+              <li><span class="brief-list-when">18세 첫 보험료</span><span>2009년생(만 18세) 생애 첫 국민연금 보험료 1개월분 지원 · 대상 약 45만 1,000명(12.29 기준 사전 신청 14만 130명)</span></li>
+              <li><span class="brief-list-when">출산·군 크레딧</span><span>둘째 자녀 가입기간 인정 12개월 → 15개월 · 군 복무 크레딧 최대 12개월 → 실제 복무기간 전체(2027.1.1 이후 출산·입양·전역자부터)</span></li>
+              <li><span class="brief-list-when">저소득 지역가입자</span><span>지원 기준소득월액 80만 원 미만 → 100만 원 미만 · 소득·재산기준 정비 · 월 최대 4만 9,950원 지원(대상 73만 6,000명 → 98만 5,000명 전망)</span></li>
             </ul>
-            <p class="brief-source">출처 <a href="https://www.minimumwage.go.kr/customer/notice/view.do?bultnId=4774" target="_blank" rel="noopener noreferrer">최저임금위원회 고시</a> · <a href="https://www.minimumwage.go.kr/minWage/policy/decisionMain.do" target="_blank" rel="noopener noreferrer">최저임금 결정 안내</a> · 고용노동부(044-202-8410) · 12/30 확인</p>
+            <p class="brief-source">출처 <a href="https://www.korea.kr/briefing/pressReleaseView.do?newsId=156795959" target="_blank" rel="noopener noreferrer">보건복지부 보도참고자료(2026.12.30)</a> · <a href="https://eiec.kdi.re.kr/policy/materialView.do?num=292341" target="_blank" rel="noopener noreferrer">KDI 경제교육·정보센터 요약</a> · 12/31 확인</p>
           </article>
 
           <article class="brief-card">
             <div class="brief-card-top">
-              <span class="brief-cat">안전 · 겨울 난방용품</span>
-              <span class="brief-when">겨울철 · 1월 접수 최다</span>
+              <span class="brief-cat">신정 연휴 · 병원·약국</span>
+              <span class="brief-when">1.1(금)~1.3(일) · 방문 전 전화</span>
             </div>
-            <h3>전기장판·온수매트·전기히터 화재·저온화상…1월에 사고 가장 많아</h3>
-            <p>공정거래위원회·한국소비자원이 최근 5년(2020~2024) 접수된 난방용품 관련 안전사고 <strong>4,154건</strong>을 분석했습니다. 원인은 화재·과열이 <strong>49.2%</strong>(2,043건)로 가장 많았고, 1월 사고가 <strong>17.8%</strong>(741건)로 최다였습니다. 품목은 전기장판·전기요가 <strong>64.2%</strong>(2,666건)를 차지했고, 신체적 위해가 확인된 579건 중 화상이 85.3%(494건)였습니다.</p>
+            <h3>신정 연휴 문 여는 병원·약국…E-Gen·129·119로 확인하고 방문 전 전화</h3>
+            <p>2027년 1월 1일(금) 신정부터 3일(일)까지 사흘 연휴입니다. 연휴에 문 여는 병·의원과 약국은 응급의료포털 <strong>E-Gen(e-gen.or.kr)</strong>의 병원 찾기·약국 찾기에서 요일 <strong>'공휴일'</strong>로 검색하거나, 보건복지부 콜센터 <strong>129</strong>·시·도 콜센터 120·<strong>119</strong>에 전화해 확인할 수 있습니다. E-Gen은 "반드시 전화로 진료시간 확인 후 방문"하라고 안내합니다.</p>
             <ul class="brief-list">
-              <li><span class="brief-list-when">접수 규모</span><span>최근 5년(2020~2024) 4,154건 · 1월 17.8%(741건) 최다</span></li>
-              <li><span class="brief-list-when">원인</span><span>화재·과열 49.2%(2,043건) · 제품 불량 36.1%(1,501건)</span></li>
-              <li><span class="brief-list-when">품목</span><span>전기장판·전기요 64.2%(2,666건) · 온수매트 16.5% · 전기히터 6.6%</span></li>
-              <li><span class="brief-list-when">화상</span><span>신체적 위해 확인 579건 중 화상 85.3%(494건) · 저온화상 주의</span></li>
-              <li><span class="brief-list-when">수칙</span><span>KC 인증 확인 · 라텍스·두꺼운 이불 위 사용 금지 · 외출 시 플러그 뽑기 · 접지 말고 둥글게 말아 보관 · 맨살 장시간 접촉 주의</span></li>
+              <li><span class="brief-list-when">연휴 기간</span><span>2027.1.1(금) 신정 ~ 1.3(일) 사흘 · 12.31(목)은 평일</span></li>
+              <li><span class="brief-list-when">인터넷</span><span>E-Gen(e-gen.or.kr) → 병원 찾기·약국 찾기 → 요일 '공휴일' 선택(지도 검색은 지금 진료 중인 곳만 표시)</span></li>
+              <li><span class="brief-list-when">전화</span><span>129(보건복지상담센터) · 120(시·도 콜센터) · 119(응급 신고·의학 상담)</span></li>
+              <li><span class="brief-list-when">진주 응급실</span><span>진주시 보건소 '휴일의료기관안내' 기준 24시간 응급실: 반도병원(747-6000) · 바른병원(790-3000) · 진주복음병원(743-2580) · 진주세란병원(760-7578) · 한일병원(759-7777) / 24시간 응급분만: 진주미래여성병원(760-8000)</span></li>
+              <li><span class="brief-list-when">약국</span><span>휴일 운영 약국은 E-Gen·휴일지킴이약국(pharm114.or.kr)에서 확인 · 공공야간심야약국 샘터약국(진주대로 883, 22:00~01:00, 055-762-7228)</span></li>
             </ul>
-            <p class="brief-source">출처 <a href="https://www.korea.kr/briefing/pressReleaseView.do?newsId=156735782" target="_blank" rel="noopener noreferrer">대한민국 정책브리핑 보도자료</a> · <a href="https://www.kca.go.kr/home/sub.do?menukey=4006&amp;mode=view&amp;no=1003983525" target="_blank" rel="noopener noreferrer">한국소비자원 소비자안전주의보</a> · 12/30 확인</p>
+            <p class="brief-unconfirmed"><strong>원문 확인 필요</strong> · 진주시 2027-01-01 신정 당번 약국·병원 별도 명단은 공개 확인되지 않았습니다. 방문 전 전화로 진료·영업 시간을 확인하세요.</p>
+            <p class="brief-source">출처 <a href="https://www.e-gen.or.kr/egen/holiday_medical.do?searchType=general&amp;popclsY=Y&amp;emergencyViewYn=Y" target="_blank" rel="noopener noreferrer">E-Gen 문여는 병의원·약국 검색</a> · <a href="https://www.jinju.go.kr/05891/05978.web" target="_blank" rel="noopener noreferrer">진주시 보건소 휴일의료기관안내</a> · <a href="https://www.jinju.go.kr/05891/05979.web" target="_blank" rel="noopener noreferrer">진주시 보건소 휴일운영약국안내</a> · <a href="https://www.korea.kr/news/policyNewsView.do?newsId=148938993" target="_blank" rel="noopener noreferrer">보건복지부 연휴 의료기관 이용 안내</a> · 12/31 확인</p>
           </article>
 
           <article class="brief-card">
             <div class="brief-card-top">
-              <span class="brief-cat">진주 날씨 · 신정 연휴</span>
-              <span class="brief-when">12.30(수) 흐림 -5~6°C · 1.1(금) 신정</span>
+              <span class="brief-cat">오늘 체크 · 마감·신청</span>
+              <span class="brief-when">12.31(목) 10:00 · 18:00</span>
             </div>
-            <h3>오늘 진주 흐림 -5~6°C…신정(1/1) -6~1°C 맑음·강풍, 야간·휴일 약국·병원 찾는 법</h3>
-            <p>오늘(12월 30일) 진주 가좌동은 대체로 흐림 <strong>-5~6°C</strong>(강수확률 0%)이며 미세먼지는 PM10 35·PM2.5 18(보통~좋음)입니다. 12월 31일(목)은 -1~8°C(강수확률 46%), 2027년 1월 1일(금) 신정은 <strong>-6~1°C</strong> 맑음에 강풍이 예상됩니다. 진주 공공야간심야약국은 <strong>샘터약국</strong>(진주대로 883, 22:00~01:00)이며, 휴일 병원·약국은 E-gen·휴일지킴이약국·119/129에서 당일 확인하세요.</p>
+            <h3>오늘 18시 소상공인 경영안정 바우처 마감…10시부터 경상대 수시 신입생 생활관 신청</h3>
+            <p>2026년 마지막 날인 오늘(12월 31일), 소상공인 경영안정 바우처 신청이 <strong>18시</strong>에 마감됩니다. 소상공인시장진흥공단은 마감 기한 내 <strong>'최종 제출'</strong>까지 완료해야 접수된다며 당일 접속 지연에 대비해 미리 신청하라고 안내했습니다. 경상국립대 가좌캠퍼스 학생생활관은 오늘 <strong>10시</strong>부터 2027년 1월 6일(수) 18시까지 수시·재외국민 전형 학부 신입생 관생을 모집합니다.</p>
             <ul class="brief-list">
-              <li><span class="brief-list-when">오늘(12.30)</span><span>대체로 흐림 -5~6°C · 강수 0% · PM10 35 / PM2.5 18(보통~좋음)</span></li>
-              <li><span class="brief-list-when">12.31(목)</span><span>-1~8°C · 강수확률 46%</span></li>
-              <li><span class="brief-list-when">1.1(금) 신정</span><span>-6~1°C · 맑음 · 강풍 유의</span></li>
-              <li><span class="brief-list-when">야간 심야약국</span><span>샘터약국(진주대로 883, 22:00~01:00, 055-762-7228)</span></li>
-              <li><span class="brief-list-when">휴일 확인</span><span>E-gen(e-gen.or.kr) · 휴일지킴이약국(pharm114.or.kr) · 119/129</span></li>
+              <li><span class="brief-list-when">바우처 마감</span><span>오늘(12.31) 18:00 · '최종 제출'까지 완료해야 접수 · 마감 당일 접속 지연 주의(12.29 공단 공지)</span></li>
+              <li><span class="brief-list-when">바우처 대상·금액</span><span>'25년 연 매출 0원 초과 1억 400만 원 미만 영업 중 소상공인 · 1개사당 25만 원 한도 · 사용기한 2027.2.26(금) · 중기부 공고 제2026-673호(2026.12.15 수정)</span></li>
+              <li><span class="brief-list-when">바우처 문의</span><span>voucher.sbiz24.kr · 소상공인24(sbiz24.kr) · 전용 콜센터 1533-0600</span></li>
+              <li><span class="brief-list-when">생활관 신청</span><span>오늘 10:00 ~ 2027.1.6(수) 18:00 · 가좌캠퍼스 수시·재외국민 학부 신입생 · 성명·생년월일(8자리)·수험번호로 로그인 → 학생생활관 → 생활관 신청 → 가좌(신입생) 입실신청 → 원서작성·저장(제출)</span></li>
+              <li><span class="brief-list-when">생활관 발표</span><span>2027.1.19(화) 온라인 조회 · 문의 학생생활관 행정실 055-772-0704~0708 · 접수 후 재로그인해 접수번호 확인</span></li>
             </ul>
-            <p class="brief-unconfirmed"><strong>원문 확인 필요</strong> · 진주시 2027-01-01 신정 당번 약국·병원 별도 명단은 미확인입니다. 방문 전 전화로 확인하세요.</p>
-            <p class="brief-source">출처 <a href="https://www.jinju.go.kr/05891/05979.web" target="_blank" rel="noopener noreferrer">진주시</a> · <a href="https://www.e-gen.or.kr" target="_blank" rel="noopener noreferrer">E-gen</a> · 기상청 · AirKorea · 12/30 확인</p>
+            <p class="brief-source">출처 <a href="https://voucher.sbiz24.kr/board-view?id=68" target="_blank" rel="noopener noreferrer">소상공인 경영안정 바우처 신청 마감 안내(2026.12.29)</a> · <a href="https://www.sbiz24.kr" target="_blank" rel="noopener noreferrer">소상공인24</a> · <a href="https://dorm.gnu.ac.kr/dorm/na/ntt/selectNttInfo.do?mi=7285&amp;nttSn=9789761" target="_blank" rel="noopener noreferrer">경상국립대 학생생활관(가좌) 모집 공지(2026.12.23)</a> · 12/31 확인</p>
           </article>
         </div>
 
         <div class="brief-weather">
           <span class="brief-weather-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15 13V5c0-1.66-1.34-3-3-3S9 3.34 9 5v8c-1.21.91-2 2.37-2 4 0 2.76 2.24 5 5 5s5-2.24 5-5c0-1.63-.79-3.09-2-4Zm-3 8c-1.66 0-3-1.34-3-3 0-.98.47-1.85 1.2-2.4l.8-.57V5h2v10.03l.8.57c.73.55 1.2 1.42 1.2 2.4 0 1.66-1.34 3-3 3Z"/></svg></span>
           <div class="brief-weather-body">
-            <p class="brief-weather-label">오늘의 날씨 · 생활 안내</p>
-            <p class="brief-weather-text">가좌동·진주 오늘(12월 30일)은 대체로 흐림 <strong>-5~6°C</strong>(강수 0%), 미세먼지는 PM10 35·PM2.5 18(보통~좋음)입니다. 12월 31일(목)은 -1~8°C(강수확률 46%), 2027년 1월 1일(금) 신정은 <strong>-6~1°C</strong> 맑음에 강풍이 예상됩니다.</p>
-            <p class="brief-weather-tip">신정 연휴에 문 여는 약국·병원은 방문 전 E-gen·휴일지킴이약국에서 확인하고, 1월 1일 강풍에 대비해 외출과 야외 시설물을 점검하세요.</p>
+            <p class="brief-weather-label">오늘의 날씨 · 한파 대비</p>
+            <p class="brief-weather-text">가좌동·진주 오늘(12월 31일)은 흐림 <strong>-1~8°C</strong>(08:56 기준 1°C), 미세먼지는 PM10 36·PM2.5 20(보통)입니다. 2027년 1월 1일(금) 신정은 맑음 <strong>-7~1°C</strong>로 아침 기온이 크게 떨어지고 북풍이 강해집니다.</p>
+            <p class="brief-weather-tip">1월 1일 아침 -7°C에 대비해 보일러는 끄지 말고 외출 시 2~3°C만 낮춰 두고, 전원 플러그와 노출 배관 보온 상태를 오늘 점검하세요.</p>
           </div>
-          <p class="brief-weather-source">출처 <a href="https://www.weather.go.kr/w/forecast/notice.do?stnId=159" target="_blank" rel="noopener noreferrer">기상청</a> · <a href="https://www.airkorea.or.kr/" target="_blank" rel="noopener noreferrer">AirKorea</a><br>2026-12-30 09:05 KST 기준</p>
+          <p class="brief-weather-source">출처 <a href="https://www.weather.go.kr/w/forecast/notice.do?stnId=159" target="_blank" rel="noopener noreferrer">기상청</a> · <a href="https://www.airkorea.or.kr/" target="_blank" rel="noopener noreferrer">AirKorea</a><br>2026-12-31 09:05 KST 기준</p>
         </div>
 
         <div class="brief-foot">
-          <p class="brief-foot-meta"><strong>기준일</strong> 2026년 12월 30일(수) 09:05 KST 기준 · <strong>업데이트</strong> 매일 아침</p>
+          <p class="brief-foot-meta"><strong>기준일</strong> 2026년 12월 31일(목) 09:05 KST 기준 · <strong>업데이트</strong> 매일 아침</p>
           <p class="brief-foot-note">이 코너는 공개된 기관 공지와 자료를 확인해 정리한 참고 자료입니다. 일정·금액·조건은 달라질 수 있으니 신청·방문 전에 각 기관의 공식 안내를 꼭 확인해 주세요.</p>
         </div>
 
@@ -794,61 +800,90 @@
             </div>
 
             <div class="location-actions">
-              <a class="btn btn-gold" href="https://map.naver.com/p/search/경상남도%20진주시%20가좌길%2082" target="_blank" rel="noopener noreferrer">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2 3 4.5v17L9 19l6 3 6-2.5v-17L15 5 9 2Zm0 2.2 6 3v12.6l-6-3V4.2Z"/></svg>
-                <span>네이버 지도에서 보기</span>
-                <svg class="icon-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              </a>
-              <a class="btn btn-outline-light" href="tel:010-3596-3787">
+              <a class="btn btn-gold" href="tel:010-3596-3787">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2Z"/></svg>
-                <span>전화 상담</span>
+                <span>전화 상담 010-3596-3787</span>
+              </a>
+              <a class="btn btn-outline-light" href="mailto:tooga79@naver.com">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2Zm0 4-8 5-8-5V6l8 5 8-5v2Z"/></svg>
+                <span>이메일 문의</span>
               </a>
             </div>
           </div>
 
           <div class="office-card">
-            <div class="office-card-head">
-              <p class="card-kicker">OFFICE INFORMATION</p>
-              <h3>사무소 정보</h3>
-            </div>
-            <dl class="office-list">
-              <div>
-                <dt>상호</dt>
-                <dd>슈퍼맨 공인중개사 사무소<small>Superman Real Estate</small></dd>
-              </div>
-              <div>
-                <dt>대표</dt>
-                <dd>최상진<small>대표 공인중개사 · CEO Sang Jin Choi</small></dd>
-              </div>
-              <div>
-                <dt>등록번호</dt>
-                <dd>48170-2026-00034</dd>
-              </div>
-              <div>
-                <dt>주소</dt>
-                <dd>경상남도 진주시 가좌길 82 (1층)</dd>
-              </div>
-              <div>
-                <dt>전화·문자</dt>
-                <dd><a href="tel:010-3596-3787">010-3596-3787</a></dd>
-              </div>
-              <div>
-                <dt>이메일</dt>
-                <dd><a href="mailto:tooga79@naver.com">tooga79@naver.com</a></dd>
-              </div>
-              <div>
-                <dt>공식 블로그</dt>
-                <dd><a href="https://blog.naver.com/tooga79" target="_blank" rel="noopener noreferrer">blog.naver.com/tooga79 <span aria-hidden="true">↗</span></a></dd>
-              </div>
-              <div>
-                <dt>인스타그램</dt>
-                <dd><a href="https://www.instagram.com/jinju_estate/" target="_blank" rel="noopener noreferrer">@jinju_estate <span aria-hidden="true">↗</span></a></dd>
-              </div>
-              <div>
-                <dt>유튜브</dt>
-                <dd><a href="https://www.youtube.com/@supermanjinju" target="_blank" rel="noopener noreferrer">@supermanjinju <span aria-hidden="true">↗</span></a></dd>
-              </div>
-            </dl>
+                      <div class="office-card-head">
+                        <p class="card-kicker">OFFICE INFORMATION</p>
+                        <h3>사무소 정보</h3>
+                      </div>
+                      <dl class="office-list">
+                        <div>
+                          <dt>상호</dt>
+                          <dd>슈퍼맨 공인중개사 사무소<small>Superman Real Estate</small></dd>
+                        </div>
+                        <div>
+                          <dt>대표</dt>
+                          <dd>최상진<small>대표 공인중개사 · CEO Sang Jin Choi</small></dd>
+                        </div>
+                        <div>
+                          <dt>등록번호</dt>
+                          <dd>48170-2026-00034</dd>
+                        </div>
+                        <div>
+                          <dt>주소</dt>
+                          <dd>경상남도 진주시 가좌길 82 (1층)</dd>
+                        </div>
+                        <div>
+                          <dt>전화·문자</dt>
+                          <dd><a href="tel:010-3596-3787">010-3596-3787</a></dd>
+                        </div>
+                        <div>
+                          <dt>이메일</dt>
+                          <dd><a href="mailto:tooga79@naver.com">tooga79@naver.com</a></dd>
+                        </div>
+                        <div>
+                          <dt>공식 블로그</dt>
+                          <dd><a href="https://blog.naver.com/tooga79" target="_blank" rel="noopener noreferrer">blog.naver.com/tooga79 <span aria-hidden="true">↗</span></a></dd>
+                        </div>
+                        <div>
+                          <dt>인스타그램</dt>
+                          <dd><a href="https://www.instagram.com/jinju_estate/" target="_blank" rel="noopener noreferrer">@jinju_estate <span aria-hidden="true">↗</span></a></dd>
+                        </div>
+                        <div>
+                          <dt>유튜브</dt>
+                          <dd><a href="https://www.youtube.com/@supermanjinju" target="_blank" rel="noopener noreferrer">@supermanjinju <span aria-hidden="true">↗</span></a></dd>
+                        </div>
+                      </dl>
+                    </div>
+        </div>
+
+        <div class="hp-trust" aria-label="신뢰 정보">
+          <div class="hp-trust-item">
+            <span class="hp-trust-label">영업시간</span>
+            <strong>방문 상담 사전 연락제</strong>
+            <small>전화·문자로 상담 가능 시간을 확인해 주세요</small>
+          </div>
+          <div class="hp-trust-item">
+            <span class="hp-trust-label">방문 상담</span>
+            <strong>사전 연락 권장</strong>
+            <small>010-3596-3787</small>
+          </div>
+          <div class="hp-trust-item">
+            <span class="hp-trust-label">중개사무소 등록번호</span>
+            <strong>제48170-2026-00034호</strong>
+            <small>대표 공인중개사 최상진</small>
+          </div>
+          <div class="hp-trust-maps">
+            <a class="btn btn-gold" href="https://map.naver.com/p/search/경상남도%20진주시%20가좌길%2082" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2 3 4.5v17L9 19l6 3 6-2.5v-17L15 5 9 2Zm0 2.2 6 3v12.6l-6-3V4.2Z"/></svg>
+              <span>네이버 지도</span>
+              <svg class="icon-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a class="btn btn-outline-light" href="https://map.kakao.com/?q=경상남도%20진주시%20가좌길%2082" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.8 5.3 4.6 6.8L5.7 21l4-2.3c.8.1 1.5.2 2.3.2 5.5 0 10-3.6 10-8S17.5 3 12 3Z"/></svg>
+              <span>카카오맵</span>
+              <svg class="icon-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
           </div>
         </div>
       </div>
@@ -863,32 +898,30 @@
         <p class="footer-tagline">경상국립대 가좌캠퍼스 인근 원룸·투룸·상가(점포) 중개</p>
       </div>
       <nav class="footer-nav" aria-label="하단 메뉴">
-        <a href="#services">전문 분야</a>
         <a href="./listings/">매물판</a>
-        <a href="./franchise/">가맹 모집</a>
-        <a href="#listing-request">매물 접수</a>
+        <a href="#tools">계산기·가이드</a>
         <a href="#jinju-brief">오늘의 소식</a>
-        <a href="#gajwa-guide">시세·일정 가이드</a>
-        <a href="#faq">FAQ</a>
+        <a href="./franchise/">가맹 모집</a>
+        <a href="./listings/request.html">매물 의뢰</a>
         <a href="#location">오시는 길</a>
       </nav>
       <div class="footer-channels" role="group" aria-label="공식 채널">
-        <span class="footer-channels-label">공식 채널</span>
-        <div class="footer-channel-list">
-          <a class="footer-channel" href="https://blog.naver.com/tooga79" target="_blank" rel="noopener noreferrer" aria-label="공식 네이버 블로그 blog.naver.com/tooga79 (새 창에서 열림)">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5.4" fill="#03C75A"/><path fill="#FFFFFF" d="M6.6 6.6h3L14.4 13.5V6.6h3v10.8h-3L9.6 10.5v6.9H6.6z"/></svg>
-            <span>네이버 블로그</span>
-          </a>
-          <a class="footer-channel" href="https://www.instagram.com/jinju_estate/" target="_blank" rel="noopener noreferrer" aria-label="공식 인스타그램 @jinju_estate (새 창에서 열림)">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="footer-ig-grad" x1="2" y1="22" x2="22" y2="2" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FEDA75"/><stop offset=".25" stop-color="#FA7E1E"/><stop offset=".5" stop-color="#D62976"/><stop offset=".75" stop-color="#962FBF"/><stop offset="1" stop-color="#4F5BD5"/></linearGradient></defs><rect width="24" height="24" rx="5.4" fill="url(#footer-ig-grad)"/><rect x="5.4" y="5.4" width="13.2" height="13.2" rx="3.9" fill="none" stroke="#FFFFFF" stroke-width="1.75"/><circle cx="12" cy="12" r="2.95" fill="none" stroke="#FFFFFF" stroke-width="1.75"/><circle cx="16" cy="8" r="0.95" fill="#FFFFFF"/></svg>
-            <span>인스타그램</span>
-          </a>
-          <a class="footer-channel" href="https://www.youtube.com/@supermanjinju" target="_blank" rel="noopener noreferrer" aria-label="공식 유튜브 @supermanjinju (새 창에서 열림)">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#FF0000" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814z"/><path fill="#FFFFFF" d="M9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-            <span>유튜브</span>
-          </a>
-        </div>
-      </div>
+              <span class="footer-channels-label">공식 채널</span>
+              <div class="footer-channel-list">
+                <a class="footer-channel" href="https://blog.naver.com/tooga79" target="_blank" rel="noopener noreferrer" aria-label="공식 네이버 블로그 blog.naver.com/tooga79 (새 창에서 열림)">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5.4" fill="#03C75A"/><path fill="#FFFFFF" d="M6.6 6.6h3L14.4 13.5V6.6h3v10.8h-3L9.6 10.5v6.9H6.6z"/></svg>
+                  <span>네이버 블로그</span>
+                </a>
+                <a class="footer-channel" href="https://www.instagram.com/jinju_estate/" target="_blank" rel="noopener noreferrer" aria-label="공식 인스타그램 @jinju_estate (새 창에서 열림)">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="footer-ig-grad" x1="2" y1="22" x2="22" y2="2" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FEDA75"/><stop offset=".25" stop-color="#FA7E1E"/><stop offset=".5" stop-color="#D62976"/><stop offset=".75" stop-color="#962FBF"/><stop offset="1" stop-color="#4F5BD5"/></linearGradient></defs><rect width="24" height="24" rx="5.4" fill="url(#footer-ig-grad)"/><rect x="5.4" y="5.4" width="13.2" height="13.2" rx="3.9" fill="none" stroke="#FFFFFF" stroke-width="1.75"/><circle cx="12" cy="12" r="2.95" fill="none" stroke="#FFFFFF" stroke-width="1.75"/><circle cx="16" cy="8" r="0.95" fill="#FFFFFF"/></svg>
+                  <span>인스타그램</span>
+                </a>
+                <a class="footer-channel" href="https://www.youtube.com/@supermanjinju" target="_blank" rel="noopener noreferrer" aria-label="공식 유튜브 @supermanjinju (새 창에서 열림)">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#FF0000" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814z"/><path fill="#FFFFFF" d="M9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                  <span>유튜브</span>
+                </a>
+              </div>
+            </div>
       <div class="footer-install" aria-label="홈 화면에 추가">
         <div class="footer-install-copy">
           <p class="footer-install-title">폰 홈 화면에 바로가기</p>
@@ -900,8 +933,17 @@
         </button>
       </div>
       <div class="footer-bottom">
-        <p>© 2026 슈퍼맨 공인중개사 사무소. All rights reserved.</p>
-        <p class="footer-note">슈퍼맨 공인중개사 사무소 · 대표 최상진 · 중개사무소 등록번호 제48170-2026-00034호 · 경상남도 진주시 가좌길 82 (1층). 본 페이지의 시세 정보는 참고용이며 실제 거래 조건과 다를 수 있습니다.</p>
+        <div class="footer-legal-wrap">
+          <ul class="footer-legal" aria-label="사무소 표시·광고 정보">
+            <li><span>상호</span>슈퍼맨 공인중개사 사무소</li>
+            <li><span>소재지</span>경상남도 진주시 가좌길 82 (1층)</li>
+            <li><span>대표자</span>최상진</li>
+            <li><span>등록번호</span>제48170-2026-00034호</li>
+            <li><span>등록관청 신고 연락처</span>010-3596-3787</li>
+          </ul>
+          <p class="footer-copy">© 2026 슈퍼맨 공인중개사 사무소. All rights reserved.</p>
+        </div>
+        <p class="footer-note">본 페이지의 시세 정보는 참고용이며 실제 거래 조건과 다를 수 있습니다.</p>
       </div>
     </div>
   </footer>
@@ -914,7 +956,7 @@
       <ol class="install-guide-list">
         <li><strong>안드로이드 크롬·삼성 인터넷</strong><span>오른쪽 위 <b class="guide-key">⋮</b> 또는 아래 <b class="guide-key">≡</b> 메뉴 → <b>홈 화면에 추가</b></span></li>
         <li><strong>카카오톡에서 열었다면</strong><span>오른쪽 아래 <b class="guide-key">⋮</b> → <b>다른 브라우저로 열기</b> 후 다시 추가</span></li>
-        <li><strong>아이폰 사파리</strong><span>공유 버튼 <b class="guide-key">□↑</b> → <b>홈 화면에 추가</b></span></li>
+        <li><strong>아이폰 사파리</strong><span>최신: 주소창 옆 <b class="guide-key">•••</b>(또는 왼쪽 <b class="guide-key">≡</b>) → <b>공유</b> → <b>더 보기</b> → <b>홈 화면에 추가</b><br>구버전: 공유 버튼 <b class="guide-key">□↑</b> → <b>홈 화면에 추가</b></span></li>
       </ol>
       <button type="button" class="install-guide-close" id="install-guide-close">확인했어요</button>
     </div>
@@ -941,211 +983,6 @@
           summary.focus();
         }
       });
-    })();
-
-    // 매물 접수: 서버 없이 입력 내용을 문자(sms:)·메일(mailto:)로 전달합니다.
-    (function () {
-      var form = document.getElementById('listing-form');
-      if (!form) return;
-
-      var OFFICE_PHONE = '01035963787';
-      var OFFICE_EMAIL = 'tooga79@naver.com';
-      var statusEl = document.getElementById('listing-status');
-      var mailBtn = document.getElementById('listing-mail');
-      var copyBtn = document.getElementById('listing-copy');
-
-      function radioValue(name) {
-        var checked = form.querySelector('input[name="' + name + '"]:checked');
-        return checked ? checked.value : '';
-      }
-
-      function oneLine(value) {
-        return value.replace(/\s+/g, ' ').trim();
-      }
-
-      function phoneDigits(value) {
-        return value.replace(/\D/g, '');
-      }
-
-      function readForm() {
-        return {
-          tradeType: radioValue('tradeType'),
-          propertyType: radioValue('propertyType'),
-          location: oneLine(form.elements.location.value),
-          price: oneLine(form.elements.price.value),
-          phone: oneLine(form.elements.phone.value),
-          memo: form.elements.memo.value.replace(/\r\n/g, '\n').trim(),
-          agree: form.elements.agree.checked
-        };
-      }
-
-      function buildMessage(d) {
-        var lines = ['[매물 접수] 슈퍼맨 공인중개사 사무소'];
-        if (d.tradeType) lines.push('- 거래 유형: ' + d.tradeType);
-        if (d.propertyType) lines.push('- 매물 종류: ' + d.propertyType);
-        lines.push('- 매물 위치: ' + d.location);
-        lines.push('- 희망 금액: ' + d.price);
-        lines.push('- 연락처: ' + d.phone);
-        if (d.memo) lines.push('- 간단 메모: ' + d.memo.replace(/\n/g, '\n  '));
-        return lines.join('\n');
-      }
-
-      function buildSubject(d) {
-        var parts = ['[매물 접수]'];
-        var kind = [d.tradeType, d.propertyType].filter(Boolean).join(' · ');
-        if (kind) parts.push(kind);
-        if (d.location) parts.push(d.location.length > 30 ? d.location.slice(0, 30) + '…' : d.location);
-        return parts.join(' ');
-      }
-
-      function buildSmsUrl(d) {
-        return 'sms:' + OFFICE_PHONE + '?body=' + encodeURIComponent(buildMessage(d));
-      }
-
-      function buildMailtoUrl(d) {
-        return 'mailto:' + OFFICE_EMAIL + '?subject=' + encodeURIComponent(buildSubject(d)) + '&body=' + encodeURIComponent(buildMessage(d));
-      }
-
-      var rules = {
-        location: function (d) {
-          return d.location ? '' : '매물 위치를 입력해 주세요. 예: 진주시 가좌동 경상대 정문 인근';
-        },
-        price: function (d) {
-          return d.price ? '' : '희망 금액을 입력해 주세요. 예: 보증금 300 / 월세 35';
-        },
-        phone: function (d) {
-          if (!d.phone) return '연락처를 입력해 주세요.';
-          var digits = phoneDigits(d.phone);
-          if (digits.indexOf('82') === 0 && digits.length >= 11) digits = '0' + digits.slice(2);
-          if (!/^0\d{8,10}$/.test(digits)) return '연락처를 010-1234-5678 형식으로 입력해 주세요.';
-          return '';
-        },
-        agree: function (d) {
-          return d.agree ? '' : '개인정보 수집·이용에 동의해 주셔야 접수할 수 있습니다.';
-        }
-      };
-
-      function fieldWrap(name) {
-        return form.querySelector('.field[data-field="' + name + '"]');
-      }
-
-      function focusControl(name) {
-        var wrap = fieldWrap(name);
-        if (!wrap) return;
-        var control = wrap.querySelector('.field-input, .field-textarea, input[type="checkbox"]');
-        if (control) control.focus();
-      }
-
-      function setError(name, message) {
-        var wrap = fieldWrap(name);
-        var err = document.getElementById('err-' + name);
-        if (!wrap || !err) return;
-        var controls = wrap.querySelectorAll('.field-input, .field-textarea, input[type="checkbox"]');
-        var i;
-        if (message) {
-          wrap.classList.add('is-invalid');
-          err.textContent = message;
-          err.hidden = false;
-          for (i = 0; i < controls.length; i++) controls[i].setAttribute('aria-invalid', 'true');
-        } else {
-          wrap.classList.remove('is-invalid');
-          err.textContent = '';
-          err.hidden = true;
-          for (i = 0; i < controls.length; i++) controls[i].removeAttribute('aria-invalid');
-        }
-      }
-
-      function validate(d) {
-        var firstInvalid = '';
-        var names = ['location', 'price', 'phone', 'agree'];
-        for (var i = 0; i < names.length; i++) {
-          var message = rules[names[i]](d);
-          setError(names[i], message);
-          if (message && !firstInvalid) firstInvalid = names[i];
-        }
-        return firstInvalid;
-      }
-
-      function setStatus(kind, text) {
-        if (!statusEl) return;
-        statusEl.classList.remove('is-success', 'is-error');
-        if (kind) statusEl.classList.add('is-' + kind);
-        statusEl.textContent = text || '';
-      }
-
-      function focusFirstInvalid(name) {
-        focusControl(name);
-        setStatus('error', '필수 항목을 확인해 주세요. 빨간색으로 표시된 칸을 고쳐 주시면 접수할 수 있습니다.');
-      }
-
-      form.addEventListener('submit', function (event) {
-        event.preventDefault();
-        var data = readForm();
-        var invalid = validate(data);
-        if (invalid) { focusFirstInvalid(invalid); return; }
-        setStatus('success', '문자 앱을 여는 중입니다. 앱이 열리지 않거나 PC라면 「내용 복사하기」로 복사해 문자에 붙여넣어 보내 주세요.');
-        window.location.href = buildSmsUrl(data);
-      });
-
-      if (mailBtn) {
-        mailBtn.addEventListener('click', function () {
-          var data = readForm();
-          var invalid = validate(data);
-          if (invalid) { focusFirstInvalid(invalid); return; }
-          setStatus('success', '메일 앱을 여는 중입니다. 앱이 열리지 않으면 「내용 복사하기」로 복사해 ' + OFFICE_EMAIL + '으로 보내 주세요.');
-          window.location.href = buildMailtoUrl(data);
-        });
-      }
-
-      function copyText(text) {
-        if (navigator.clipboard && window.isSecureContext) {
-          return navigator.clipboard.writeText(text);
-        }
-        return new Promise(function (resolve, reject) {
-          var area = document.createElement('textarea');
-          area.value = text;
-          area.setAttribute('readonly', '');
-          area.style.position = 'fixed';
-          area.style.top = '-1000px';
-          area.style.opacity = '0';
-          document.body.appendChild(area);
-          area.select();
-          var ok = false;
-          try { ok = document.execCommand('copy'); } catch (error) { ok = false; }
-          document.body.removeChild(area);
-          if (ok) resolve(); else reject(new Error('copy-failed'));
-        });
-      }
-
-      if (copyBtn) {
-        copyBtn.addEventListener('click', function () {
-          var data = readForm();
-          var invalid = validate(data);
-          if (invalid) { focusFirstInvalid(invalid); return; }
-          copyText(buildMessage(data)).then(function () {
-            setStatus('success', '복사되었습니다. 문자·카카오톡·메일에 붙여넣어 보내 주세요.');
-          }).catch(function () {
-            setStatus('error', '복사가 되지 않았습니다. 입력한 내용을 길게 눌러 직접 복사해 주세요.');
-          });
-        });
-      }
-
-      function handleEdit(event) {
-        var wrap = event.target.closest ? event.target.closest('.field[data-field]') : null;
-        if (wrap && wrap.classList.contains('is-invalid')) setError(wrap.getAttribute('data-field'), '');
-        if (statusEl && statusEl.classList.contains('is-error')) setStatus('', '');
-      }
-      form.addEventListener('input', handleEdit);
-      form.addEventListener('change', handleEdit);
-
-      // 검증·링크 형식 확인용 읽기 전용 도우미
-      window.supermanListing = {
-        readForm: readForm,
-        buildMessage: buildMessage,
-        buildSubject: buildSubject,
-        buildSmsUrl: buildSmsUrl,
-        buildMailtoUrl: buildMailtoUrl
-      };
     })();
   </script>
 
@@ -1235,5 +1072,8 @@
       });
     }
   </script>
+
+  <script src="listings/assets/db-config.js"></script>
+  <script src="home.js?v=1"></script>
 </body>
 </html>
