@@ -933,6 +933,95 @@
   cursor: pointer;
 }
 
+/* ---------- 페이지네이션 (< 1 2 3 >) — 2026-12-31, 모든 탭 25건 단위 ---------- */
+.pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 20px;
+  max-width: 100%;
+}
+
+.pagination[hidden] {
+  display: none;
+}
+
+.pg-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 36px;
+  height: 36px;
+  min-height: 36px;
+  padding: 0 6px;
+  border: 1px solid #CBD5E1;
+  border-radius: 10px;
+  background: #fff;
+  color: #0F294D;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.pg-btn.is-active {
+  background: #0F294D;
+  border-color: #0F294D;
+  color: #fff;
+  cursor: default;
+}
+
+.pg-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.pg-btn .ic {
+  width: 16px;
+  height: 16px;
+  display: block;
+}
+
+.pg-gap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 36px;
+  color: #64748B;
+  font-size: 14px;
+  font-weight: 800;
+  user-select: none;
+}
+
+@media (hover: hover) {
+  .pg-btn:not(.is-active):not(:disabled):hover {
+    background: #EEF3FA;
+    border-color: #0F294D;
+  }
+}
+
+@media (max-width: 420px) {
+  .pagination {
+    gap: 5px;
+  }
+  .pg-btn {
+    min-width: 34px;
+    height: 34px;
+    min-height: 34px;
+    font-size: 13.5px;
+  }
+  .pg-gap {
+    min-width: 16px;
+    height: 34px;
+  }
+}
+
 /* ---------- 상세 보기 모달 ---------- */
 body.modal-open {
   overflow: hidden;

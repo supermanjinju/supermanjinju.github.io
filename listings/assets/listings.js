@@ -6,7 +6,9 @@
   'use strict';
 
   var S = window.SupermanStore;
-  var state = { filter: 'all', sort: 'new', query: '' };
+  var state = { filter: 'all', sort: 'new', query: '', page: 1 };
+  /* 2026-12-31 대표님 지시: 모든 탭/필터·검색·정렬 결과에 동일하게 한 페이지 25건 */
+  var PAGE_SIZE = 25;
   /* 필터 칩 정의 (2026-12-30 개편: 전체 · 원·투룸 · 상가 · 건물·토지 · 경매)
      - cats: null이면 전체, 배열이면 해당 분류들을 함께 보여 준다.
      - 'building'/'land'는 2x2 타일 바로가기에서 쓰는 단일 분류 필터(칩은 'building_land'로 묶임). */
@@ -34,6 +36,7 @@
       listSummary: $('listSummary'),
       sort: $('sort'),
       filterRow: $('filterRow'),
+      pagination: $('pagination'),
       sampleNote: $('sampleNote'),
       tiles: $('tiles'),
       modal: $('modal'),
@@ -55,6 +58,7 @@
       if (!btn) return;
       state.filter = btn.getAttribute('data-filter') || 'all';
       state.query = '';
+      state.page = 1;
       els.q.value = '';
       render();
     });
@@ -67,6 +71,7 @@
       if (!S.CATS[cat]) return;
       state.filter = cat;
       state.query = '';
+      state.page = 1;
       els.q.value = '';
       render();
       scrollToList();
@@ -75,6 +80,7 @@
     // 정렬
     els.sort.addEventListener('change', function () {
       state.sort = els.sort.value;
+      state.page = 1;
       renderGrid();
     });
 
@@ -82,6 +88,7 @@
     els.q.addEventListener('input', function () {
       state.query = els.q.value;
       if (state.query.trim() && state.filter !== 'all') state.filter = 'all';
+      state.page = 1;
       render();
     });
 
@@ -90,10 +97,25 @@
       e.preventDefault();
       state.query = els.q.value;
       if (state.query.trim()) state.filter = 'all';
+      state.page = 1;
       render();
       els.q.blur();
       scrollToList();
     });
+
+    // 페이지 번호(< 1 2 3 >) 클릭 → 해당 페이지 그리기 + 목록 상단으로 부드럽게 스크롤
+    if (els.pagination) {
+      els.pagination.addEventListener('click', function (e) {
+        var btn = e.target.closest('.pg-btn');
+        if (!btn || btn.disabled) return;
+        if (btn.classList.contains('is-active')) return;
+        var p = parseInt(btn.getAttribute('data-page'), 10);
+        if (!p || p === state.page) return;
+        state.page = p;
+        render();
+        scrollToList();
+      });
+    }
 
     // 검색어 지우기
     els.searchStatus.addEventListener('click', function (e) {
@@ -109,6 +131,7 @@
       else if (act === 'show-all') {
         state.filter = 'all';
         state.query = '';
+        state.page = 1;
         els.q.value = '';
         render();
       }
@@ -158,6 +181,7 @@
       els.q.value = initQ;
       state.query = initQ;
       state.filter = 'all';
+      state.page = 1;
       render();
       scrollToList();
     }
@@ -187,6 +211,7 @@
 
   function clearQuery() {
     state.query = '';
+    state.page = 1;
     els.q.value = '';
     render();
     if (els.q.focus) els.q.focus();
@@ -383,7 +408,9 @@
     els.listSummary.textContent = summary;
 
     if (!arr.length) {
+      state.page = 1;
       els.grid.innerHTML = '';
+      renderPagination(0);
       els.empty.hidden = false;
       if (q) {
         els.empty.innerHTML =
@@ -405,7 +432,67 @@
     }
 
     els.empty.hidden = true;
-    els.grid.innerHTML = arr.map(cardHTML).join('');
+
+    // 페이지네이션 — 모든 탭/필터·검색·정렬 결과에 동일하게 25건 단위
+    var totalPages = Math.max(1, Math.ceil(arr.length / PAGE_SIZE));
+    if (state.page > totalPages) state.page = totalPages;
+    if (state.page < 1) state.page = 1;
+    var start = (state.page - 1) * PAGE_SIZE;
+    var pageArr = arr.slice(start, start + PAGE_SIZE);
+
+    els.grid.innerHTML = pageArr.map(cardHTML).join('');
+    renderPagination(totalPages);
+  }
+
+  /* 페이지 번호 목록: 현재 페이지 주변 ±2 + 첫/끝 + '…' 축약.
+     7페이지 이하이면 모두 표시(예: 30건 → 2페이지 → 1, 2). 12페이지 이상 모바일에서도 가로 넘침 없음. */
+  function pageItems(cur, total) {
+    if (total <= 7) {
+      var all = [];
+      for (var i = 1; i <= total; i++) all.push(i);
+      return all;
+    }
+    var set = {};
+    set[1] = true;
+    set[total] = true;
+    for (var j = cur - 2; j <= cur + 2; j++) {
+      if (j >= 1 && j <= total) set[j] = true;
+    }
+    var nums = Object.keys(set).map(Number).sort(function (a, b) { return a - b; });
+    var out = [];
+    for (var k = 0; k < nums.length; k++) {
+      if (k > 0 && nums[k] - nums[k - 1] > 1) out.push('gap');
+      out.push(nums[k]);
+    }
+    return out;
+  }
+
+  function renderPagination(totalPages) {
+    var el = els.pagination;
+    if (!el) return;
+    // 페이지가 1개뿐이면 숨김
+    if (totalPages <= 1) {
+      el.hidden = true;
+      el.innerHTML = '';
+      return;
+    }
+    el.hidden = false;
+    var cur = state.page;
+    var icPrev = '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 6l-6 6 6 6"/></svg>';
+    var icNext = '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6"/></svg>';
+    var html = '<button type="button" class="pg-btn pg-nav" data-page="' + (cur - 1) + '" aria-label="이전 페이지"' + (cur <= 1 ? ' disabled' : '') + '>' + icPrev + '</button>';
+    var items = pageItems(cur, totalPages);
+    for (var i = 0; i < items.length; i++) {
+      if (items[i] === 'gap') {
+        html += '<span class="pg-gap" aria-hidden="true">…</span>';
+      } else {
+        var n = items[i];
+        var on = n === cur;
+        html += '<button type="button" class="pg-btn' + (on ? ' is-active' : '') + '" data-page="' + n + '" aria-label="' + n + '페이지"' + (on ? ' aria-current="page"' : '') + '>' + n + '</button>';
+      }
+    }
+    html += '<button type="button" class="pg-btn pg-nav" data-page="' + (cur + 1) + '" aria-label="다음 페이지"' + (cur >= totalPages ? ' disabled' : '') + '>' + icNext + '</button>';
+    el.innerHTML = html;
   }
 
   function openModal(id) {
