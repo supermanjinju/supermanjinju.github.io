@@ -1862,7 +1862,8 @@ fieldset.field {
   letter-spacing: -0.035em;
 }
 
-.brief-card > p {
+.brief-card > p,
+.brief-acc-body > p {
   margin: 0;
   color: #4b6078;
   font-size: 14.5px;
@@ -1903,7 +1904,8 @@ fieldset.field {
   letter-spacing: -0.015em;
 }
 
-.brief-card > p.brief-source {
+.brief-card > p.brief-source,
+.brief-acc-body > p.brief-source {
   margin-top: auto;
   padding-top: 16px;
   color: #7d8ea3;
@@ -1922,6 +1924,114 @@ fieldset.field {
 
 .brief-source a:hover {
   text-decoration-color: var(--blue-700);
+}
+
+/* 오늘의 생활꿀팁 — FAQ형 접이식 아코디언 (home.js가 .brief-acc 를 붙임 · 기본 전부 접힘) */
+
+.brief-card.brief-acc {
+  position: relative;
+}
+
+.brief-card.brief-acc h3.brief-acc-h {
+  margin: 0;
+}
+
+.brief-acc-toggle {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.brief-acc-toggle:focus-visible {
+  outline: 2px solid var(--blue-700);
+  outline-offset: 6px;
+}
+
+.brief-acc-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+}
+
+.brief-acc-icon {
+  position: relative;
+  flex: 0 0 auto;
+  width: 22px;
+  height: 22px;
+}
+
+.brief-acc-icon::before,
+.brief-acc-icon::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 12px;
+  height: 2px;
+  border-radius: 2px;
+  background: #647991;
+  transition: transform 0.2s ease, opacity 0.2s ease, background-color 0.2s ease;
+}
+
+.brief-acc-icon::before {
+  transform: translate(-50%, -50%);
+}
+
+.brief-acc-icon::after {
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+
+.brief-acc-toggle:hover .brief-acc-icon::before,
+.brief-acc-toggle:hover .brief-acc-icon::after {
+  background: var(--navy-900);
+}
+
+.brief-acc.is-open .brief-acc-icon::after {
+  opacity: 0;
+  transform: translate(-50%, -50%) rotate(0deg);
+}
+
+.brief-acc-title {
+  display: block;
+  color: var(--navy-900);
+}
+
+.brief-acc-body {
+  display: none;
+}
+
+.brief-acc.is-open .brief-acc-body {
+  display: block;
+  margin-top: 14px;
+  animation: briefAccReveal 0.24s ease both;
+}
+
+@keyframes briefAccReveal {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: none; }
+}
+
+.brief-acc .brief-when {
+  margin: 0 0 12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brief-acc.is-open .brief-acc-body { animation: none; }
+  .brief-acc-icon::before,
+  .brief-acc-icon::after { transition: none; }
 }
 
 /* 날씨 · 생활 안내 */
@@ -3255,7 +3365,8 @@ fieldset.field {
     font-size: 18px;
   }
 
-  .brief-card > p {
+  .brief-card > p,
+  .brief-acc-body > p {
     font-size: 14px;
     line-height: 1.75;
   }
@@ -5457,7 +5568,8 @@ html.install-guide-open body {
   line-height: 1.38;
 }
 
-.home-page .brief-card > p {
+.home-page .brief-card > p,
+.home-page .brief-acc-body > p {
   font-size: 13.5px;
   line-height: 1.65;
 }
@@ -5475,7 +5587,8 @@ html.install-guide-open body {
   line-height: 1.55;
 }
 
-.home-page .brief-card > p.brief-source {
+.home-page .brief-card > p.brief-source,
+.home-page .brief-acc-body > p.brief-source {
   padding-top: 10px;
   font-size: 11px;
 }
@@ -5781,7 +5894,8 @@ html.install-guide-open body {
     font-size: 16.5px;
   }
 
-  .home-page .brief-card > p {
+  .home-page .brief-card > p,
+  .home-page .brief-acc-body > p {
     font-size: 13.2px;
     line-height: 1.62;
   }

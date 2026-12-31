@@ -763,10 +763,84 @@
   }
 
   /* ======================================================================
+     오늘의 생활꿀팁 — FAQ형 접이식 아코디언
+     · 서버 HTML(DAILY-BRIEF 마커 안)은 건드리지 않고, 화면에서만 감싸서 접습니다.
+     · 본문 텍스트·링크는 DOM에 그대로 남겨 두어 검색·AI 크롤링에 노출됩니다.
+     · 기본 상태: 전부 접힘. 버튼을 누르면 펼침/접힘.
+     ====================================================================== */
+  function setupBriefCard(card, idx) {
+    if (card.classList.contains('brief-acc')) return;
+    var h3 = card.querySelector('h3');
+    if (!h3) return;
+
+    var top = card.querySelector('.brief-card-top');
+    var cat = top ? top.querySelector('.brief-cat') : null;
+    var when = top ? top.querySelector('.brief-when') : null;
+
+    var body = document.createElement('div');
+    body.className = 'brief-acc-body';
+    body.id = 'brief-acc-body-' + idx;
+
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'brief-acc-toggle';
+    btn.id = 'brief-acc-btn-' + idx;
+    btn.setAttribute('aria-expanded', 'false');
+    btn.setAttribute('aria-controls', body.id);
+
+    var row = document.createElement('span');
+    row.className = 'brief-acc-row';
+    if (cat) row.appendChild(cat);
+    var icon = document.createElement('span');
+    icon.className = 'brief-acc-icon';
+    icon.setAttribute('aria-hidden', 'true');
+    row.appendChild(icon);
+    btn.appendChild(row);
+
+    var title = document.createElement('span');
+    title.className = 'brief-acc-title';
+    while (h3.firstChild) title.appendChild(h3.firstChild);
+    btn.appendChild(title);
+
+    h3.classList.add('brief-acc-h');
+    h3.appendChild(btn);
+
+    body.setAttribute('role', 'region');
+    body.setAttribute('aria-labelledby', btn.id);
+
+    /* 제목 뒤의 본문(문단·목록·출처)을 전부 본문 상자로 옮깁니다 (노드 그대로 이동 → 텍스트·링크 보존). */
+    var node = h3.nextSibling;
+    while (node) {
+      var next = node.nextSibling;
+      body.appendChild(node);
+      node = next;
+    }
+    if (when) body.insertBefore(when, body.firstChild);
+    if (top && !top.children.length) card.removeChild(top);
+
+    card.appendChild(body);
+    card.classList.add('brief-acc');
+
+    btn.addEventListener('click', function () {
+      var open = card.classList.toggle('is-open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  }
+
+  function initBriefAccordion() {
+    var root = $('jinju-brief');
+    if (!root) return;
+    var cards = root.querySelectorAll('.brief-card');
+    for (var i = 0; i < cards.length; i++) setupBriefCard(cards[i], i + 1);
+  }
+
+  /* ======================================================================
      초기화
      ====================================================================== */
   function init() {
     initPreview();
+    initPreview();
+    initBriefAccordion();
     initCalcTabs();
     initFee();
     initConv();
@@ -783,6 +857,7 @@
   window.SupermanHome = {
     computeFee: computeFee,
     sanitize: sanitize,
-    state: state
+    state: state,
+    initBriefAccordion: initBriefAccordion
   };
 })();
