@@ -389,9 +389,6 @@
           '<ul class="card-meta">' + meta + '</ul>' +
           (specParts.length ? '<p class="card-area">' + specParts.join(' · ') + '</p>' : '') +
           '<div class="card-price">' + price + '</div>' +
-          '<a class="card-call" href="tel:' + S.PHONE + '" aria-label="' + title + ' 전화 상담 ' + S.PHONE_TEXT + '">' +
-            S.icon('phone') + '<span>전화 상담</span>' +
-          '</a>' +
         '</div>' +
         '<button type="button" class="card-hit" data-open="' + S.esc(l.id) + '" aria-label="' + title + ' 상세 보기"></button>' +
       '</article>';

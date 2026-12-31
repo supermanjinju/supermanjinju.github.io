@@ -854,41 +854,6 @@
   line-height: 1.4;
 }
 
-.card-call {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  /* 아이콘(17px) + 간격(8px) = 25px 만큼 오른쪽 여백을 보정해
-     '전화 상담' 글자 자체가 버튼 정중앙에 오도록 함 */
-  padding: 0 25px 0 0;
-  min-height: 48px;
-  margin-top: auto;
-  border-radius: 12px;
-  background: var(--navy-900);
-  color: #fff;
-  font-size: 15px;
-  font-weight: 800;
-  text-decoration: none;
-  transition: background 0.15s ease;
-}
-
-.card-call .ic {
-  width: 17px;
-  height: 17px;
-  color: var(--gold-soft);
-}
-
-.card-call:hover {
-  background: var(--navy-800);
-}
-
-.card-price + .card-call {
-  margin-top: 8px;
-}
-
 .card.is-done .card-media > img {
   filter: grayscale(0.75) brightness(0.9);
 }
@@ -1889,15 +1854,14 @@ html.install-guide-open body {
   }
 
   /* 경매(auction) 카드 썸네일 — 골드 법원 기둥 건물 + 흰색 굵은 '경매' / '공매'
-     왼쪽 위 상태 배지(유찰·신건)와 오른쪽 아래 원형 전화 버튼에 겹치지 않도록
-     두 요소를 피한 빈자리(오른쪽 위쪽)에 놓고 padding-bottom으로 살짝 위로 올려 배치한다 */
+     (2026-12-31 대표님 지시로 우하단 원형 전화 버튼을 삭제해 썸네일 정중앙에 배치) */
   body[data-page="index"] .card-media.cat-auction .card-icon {
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     gap: 2px;
-    padding: 0 0 24px 18px;
+    padding: 0;
     color: #fff;
     opacity: 1;
     filter: none;
@@ -2043,37 +2007,6 @@ html.install-guide-open body {
     -webkit-line-clamp: 2;
   }
 
-  /* 전화 상담 버튼 — 썸네일 오른쪽 아래 모서리의 작은 원형 버튼으로 */
-  body[data-page="index"] .card-call {
-    position: absolute;
-    z-index: 3;
-    left: calc(var(--pad) + var(--thumb) - 32px - 5px);
-    top: calc(var(--pad) + var(--thumb) - 32px - 5px);
-    width: 32px;
-    height: 32px;
-    min-height: 0;
-    margin: 0;
-    padding: 0;
-    border-radius: 50%;
-    background: var(--navy-900);
-    box-shadow: 0 2px 8px rgba(4, 18, 38, 0.35), 0 0 0 2px rgba(255, 255, 255, 0.9);
-    transition: none;
-  }
-
-  body[data-page="index"] .card-price + .card-call {
-    margin-top: 0;
-  }
-
-  body[data-page="index"] .card-call span {
-    display: none;
-  }
-
-  body[data-page="index"] .card-call .ic {
-    width: 14px;
-    height: 14px;
-    color: var(--gold-bright);
-  }
-
   body[data-page="index"] .card-hit {
     border-radius: 0;
   }
@@ -2113,7 +2046,7 @@ html.install-guide-open body {
 /* ==========================================================================
    PC(768px 이상) 매물 리스트 — 모바일 당근부동산형 가로 카드 스타일을 PC 비율로 확장
    · 2026-12-30 대표님 지시: "휴대폰 스타일로. PC도" — 모바일 /listings/ 가로 리스트(044c4da)와
-     같은 1열 가로 리스트(왼쪽 둥근 정사각형 썸네일 + 오른쪽 4줄 + 썸네일 우하단 원형 전화 버튼)를
+     같은 1열 가로 리스트(왼쪽 둥근 정사각형 썸네일 + 오른쪽 4줄)를
      PC에서도 사용한다.
    · 모든 규칙을 body[data-page="index"] 아래로 스코핑해 /franchise/·/listings/request.html 에는
      전혀 간섭하지 않는다.
@@ -2217,15 +2150,14 @@ html.install-guide-open body {
   }
 
   /* 경매(auction) 카드 썸네일 — 골드 법원 기둥 건물 + 흰색 굵은 '경매' / '공매'
-     왼쪽 위 상태 배지(유찰·신건)와 오른쪽 아래 원형 전화 버튼에 겹치지 않도록
-     오른쪽 위쪽 빈자리에 놓고 padding-bottom으로 살짝 위로 올려 배치한다 */
+     (2026-12-31 대표님 지시로 우하단 원형 전화 버튼을 삭제해 썸네일 정중앙에 배치) */
   body[data-page="index"] .card-media.cat-auction .card-icon {
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     gap: 3px;
-    padding: 0 0 28px 24px;
+    padding: 0;
     color: #fff;
     opacity: 1;
     filter: none;
@@ -2372,41 +2304,6 @@ html.install-guide-open body {
     letter-spacing: -0.01em;
     text-shadow: none;
     -webkit-line-clamp: 2;
-  }
-
-  /* 전화 상담 버튼 — 썸네일 오른쪽 아래 모서리의 원형 버튼으로 */
-  body[data-page="index"] .card-call {
-    position: absolute;
-    z-index: 3;
-    left: calc(var(--pad) + var(--thumb) - 40px - 6px);
-    top: calc(var(--pad) + var(--thumb) - 40px - 6px);
-    width: 40px;
-    height: 40px;
-    min-height: 0;
-    margin: 0;
-    padding: 0;
-    border-radius: 50%;
-    background: var(--navy-900);
-    box-shadow: 0 3px 10px rgba(4, 18, 38, 0.35), 0 0 0 2.5px rgba(255, 255, 255, 0.9);
-    transition: background 0.15s ease;
-  }
-
-  body[data-page="index"] .card-price + .card-call {
-    margin-top: 0;
-  }
-
-  body[data-page="index"] .card-call:hover {
-    background: var(--navy-800);
-  }
-
-  body[data-page="index"] .card-call span {
-    display: none;
-  }
-
-  body[data-page="index"] .card-call .ic {
-    width: 17px;
-    height: 17px;
-    color: var(--gold-bright);
   }
 
   body[data-page="index"] .card-hit {
