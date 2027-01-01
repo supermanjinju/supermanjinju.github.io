@@ -35,7 +35,7 @@
   <!-- 타이포그래피: Pretendard(CDN)가 막혀도 시스템 고딕으로 자연스럽게 대체됩니다. -->
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-  <link rel="stylesheet" href="styles.css?v=20261231f">
+  <link rel="stylesheet" href="styles.css?v=20270102">
   <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png?v=4">
   <link rel="icon" type="image/png" sizes="512x512" href="assets/icon-512.png?v=4">
 
@@ -176,7 +176,6 @@
         <a class="nav-emphasis" href="./listings/">매물판</a>
         <a href="#tools">계산기·가이드</a>
         <a href="#jinju-brief">오늘의 소식</a>
-        <a href="./franchise/">가맹 모집</a>
         <a href="#location">오시는 길</a>
       </nav>
 
@@ -192,12 +191,11 @@
             <span class="menu-bars" aria-hidden="true"><i></i><i></i><i></i></span>
           </summary>
           <nav class="mobile-panel" aria-label="모바일 메뉴">
-            <a class="mobile-panel-highlight" href="./listings/">매물판 보기</a>
+            <a class="mobile-panel-highlight" href="./listings/">매물판</a>
             <a href="#tools">계산기·가이드</a>
             <a href="#jinju-brief">오늘의 소식</a>
-            <a href="./franchise/">가맹점주 모집</a>
             <a href="#location">오시는 길</a>
-            <a href="./listings/request.html">매물 의뢰 (팝니다 · 삽니다)</a>
+            <a href="./listings/request.html">매물 접수</a>
             <a href="./coupon-gajwa/">쿠폰의 정석</a>
             <a class="mobile-panel-call" href="tel:010-3596-3787">전화 상담 · 010-3596-3787</a>
           </nav>
@@ -234,10 +232,6 @@
               <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25Zm17.71-10.21a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83Z"/></svg>
               <span>매물 접수</span>
             </a>
-            <a class="hp-chip" href="./franchise/">
-              <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V4h16v17h-5v-4h-2v4H4Zm3-11h3V7H7v3Zm0 4h3v-3H7v3Zm5-4h3V7h-3v3Zm0 4h3v-3h-3v3Z"/></svg>
-              <span>가맹점주 모집</span>
-            </a>
             <a class="hp-chip" href="./coupon-gajwa/">
               <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 6H3a1 1 0 0 0-1 1v3a2 2 0 0 1 0 4v3a1 1 0 0 0 1 1h18a1 1 0 0 0 1-1v-3a2 2 0 0 1 0-4V7a1 1 0 0 0-1-1Zm-9 2.5h2V10h-2V8.5Zm0 3h2V11.5h-2Zm0 3h2V16h-2v-1.5ZM7 8.5h2V10H7V8.5Zm0 3h2V13H7v-1.5Zm0 3h2V16H7v-1.5Z"/></svg>
               <span>쿠폰의 정석</span>
@@ -265,7 +259,7 @@
             <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2Z"/></svg>
             010-3596-3787
           </a>
-          <p class="hp-hero-side-note">대표 최상진 · 중개사무소 등록번호 제48170-2026-00034호</p>
+          <p class="hp-hero-side-note">대표 최상진 · <span class="nowrap">등록번호 제48170-2026-00034호</span></p>
         </aside>
       </div>
     </section>
@@ -275,7 +269,7 @@
       <div class="container">
         <div class="hp-sec-head">
           <div>
-            <p class="eyebrow">실시간 매물 · 경공매</p>
+            <p class="eyebrow">실시간 매물판</p>
             <h2 id="pv-title">실시간 매물 · 경공매 미리보기</h2>
             <p class="hp-sec-desc">구글 시트 매물판에 등록된 매물을 실시간으로 보여 드립니다. 카드를 누르면 매물판에서 상세 내용이 열립니다.</p>
           </div>
@@ -289,7 +283,7 @@
             <button type="button" class="hp-tab" role="tab" aria-selected="false" data-pv-tab="auction">경매·공매</button>
           </div>
           <p class="hp-pv-status" id="pv-status" role="status" aria-live="polite">최신 매물을 불러오는 중…</p>
-          <a class="hp-more" href="./listings/">전체 <span id="pv-total">22</span>건 매물판 보기 <span aria-hidden="true">→</span></a>
+          <a class="hp-more" href="./listings/">매물판 보기 <span aria-hidden="true">→</span></a>
         </div>
 
         <div class="hp-pv-grid" id="pv-grid"></div>
@@ -335,7 +329,7 @@
               </fieldset>
               <div class="hp-field" id="fee-field-price">
                 <label for="fee-price">거래금액 <span>(만원)</span></label>
-                <input id="fee-price" name="fee-price" type="number" inputmode="numeric" min="0" step="100" placeholder="예: 30000 (= 3억 원)">
+                <input id="fee-price" name="fee-price" type="number" inputmode="numeric" min="0" step="100" placeholder="예: 30000">
                 <p class="hp-field-hint" id="fee-price-hint">3억 원 = 30,000만 원</p>
               </div>
               <div class="hp-fields-monthly" id="fee-field-monthly" hidden>
@@ -355,7 +349,7 @@
               <p class="hp-result-value">—</p>
               <p class="hp-result-hint">물건·거래 종류를 고르고 금액을 입력하면 법정 상한요율 기준으로 계산해 드립니다.</p>
             </div>
-            <p class="hp-calc-note">부가세(VAT) 별도 · 참고용이며 실제 중개보수는 법정 상한 이내에서 의뢰인과 공인중개사가 협의해 결정합니다.</p>
+            <p class="hp-calc-note">부가세(VAT) 별도 · 참고용이며 실제 중개보수는 법정 상한 이내에서 의뢰인과 공인중개사가 협의해 결정합니다. 중개보수는 원칙적으로 의뢰인 쌍방이 각각 부담합니다.</p>
           </div>
 
           <div class="hp-calc-panel" id="calc-conv" role="tabpanel" aria-labelledby="calc-tab-conv" hidden>
@@ -469,17 +463,17 @@
       </div>
     </section>
 
-    <!-- 매물 의뢰 (콤팩트 배너 · GOOGLE-FORM-CTA 마커 보존) -->
+    <!-- 매물 접수 (콤팩트 배너 · GOOGLE-FORM-CTA 마커 보존) -->
     <section class="section hp-request" id="listing-request" aria-labelledby="listing-title">
       <div class="container">
         <div class="hp-request-card">
           <div class="hp-request-copy">
-            <p class="eyebrow">매물 의뢰 · 접수</p>
+            <p class="eyebrow">매물 접수</p>
             <h2 id="listing-title">내놓으실 매물,<br>간편하게 접수하세요</h2>
-            <p class="hp-request-lead">임대·매도하실 원룸·투룸·상가(점포)를 문자·전화·온라인 폼으로 접수해 주시면 확인 후 연락드립니다. 접수 내용은 서버에 저장되지 않고 문자·메일 앱으로만 전달됩니다.</p>
+            <p class="hp-request-lead">임대·매도하실 원룸·투룸·상가(점포)를 문자·전화·구글 폼으로 접수해 주시면 확인 후 연락드립니다. 문자·전화는 대표 휴대폰으로 바로 전달되고, 온라인 접수는 사무소 구글 시트에 저장됩니다.</p>
             <div class="hp-request-actions">
               <a class="btn btn-navy" href="./listings/request.html">
-                <span>매물 의뢰 페이지 바로가기</span>
+                <span>매물 접수 페이지 바로가기</span>
                 <span aria-hidden="true">→</span>
               </a>
               <a class="btn btn-outline-navy" href="sms:01035963787">
@@ -660,7 +654,7 @@
 
             <div class="source-box">
               <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 7h2v2h-2V7Zm0 4h2v6h-2v-6Zm1-9a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16Z"/></svg>
-              <p>2026년 12월 확인 기준, 국토교통부 전월세 실거래 공개자료를 <strong>house.manuz.com</strong>에서 집계한 2026년 1~12월 자료(764건)입니다. 중앙값은 참고 수치이며, 실제 매물의 보증금·월세·입주 가능일은 조건과 시기에 따라 달라질 수 있습니다.</p>
+              <p>국토교통부 전월세 실거래 공개자료를 <strong>house.manuz.com</strong>에서 집계한 자료입니다(2026년 12월 확인 기준). 중앙값은 참고 수치이며, 실제 매물의 보증금·월세·입주 가능일은 조건과 시기에 따라 달라질 수 있습니다.</p>
             </div>
           </article>
 
@@ -704,15 +698,7 @@
           </article>
         </div>
 
-        <div class="guide-notes" aria-label="기숙사 발표 전후 준비 팁">
-          <div class="guide-note">
-            <span class="note-step">발표 전</span>
-            <p>예산, 원하는 방향, 통학 동선 등 원하는 조건을 미리 정리해 보세요.</p>
-          </div>
-          <div class="guide-note">
-            <span class="note-step">발표 후</span>
-            <p>실제 매물의 보증금·월세·입주 가능일은 달라질 수 있으므로 조건을 다시 확인하세요.</p>
-          </div>
+        <div class="guide-notes" aria-label="계약 전 확인 팁">
           <div class="guide-note">
             <span class="note-step">방문·계약 전</span>
             <p>보증금과 월세 외에 관리비와 계약 기간 등 세부 조건도 꼼꼼히 확인하세요.</p>
@@ -776,7 +762,6 @@
           <div class="location-copy">
             <p class="eyebrow eyebrow-light">오시는 길</p>
             <h2 id="location-title">진주 가좌동,<br>경상국립대 가좌캠퍼스 인근</h2>
-            <p class="location-lead">방문 전 전화·문자로 연락 주시면 상담 가능 여부를 먼저 확인할 수 있습니다.</p>
 
             <div class="address-highlight">
               <span class="address-pin" aria-hidden="true">
@@ -819,48 +804,18 @@
                           <dd>48170-2026-00034</dd>
                         </div>
                         <div>
-                          <dt>주소</dt>
-                          <dd>경상남도 진주시 가좌길 82 (1층)</dd>
-                        </div>
-                        <div>
-                          <dt>전화·문자</dt>
-                          <dd><a href="tel:010-3596-3787">010-3596-3787</a></dd>
-                        </div>
-                        <div>
                           <dt>이메일</dt>
                           <dd><a href="mailto:tooga79@naver.com">tooga79@naver.com</a></dd>
-                        </div>
-                        <div>
-                          <dt>공식 블로그</dt>
-                          <dd><a href="https://blog.naver.com/tooga79" target="_blank" rel="noopener noreferrer">blog.naver.com/tooga79 <span aria-hidden="true">↗</span></a></dd>
-                        </div>
-                        <div>
-                          <dt>인스타그램</dt>
-                          <dd><a href="https://www.instagram.com/jinju_estate/" target="_blank" rel="noopener noreferrer">@jinju_estate <span aria-hidden="true">↗</span></a></dd>
-                        </div>
-                        <div>
-                          <dt>유튜브</dt>
-                          <dd><a href="https://www.youtube.com/@supermanjinju" target="_blank" rel="noopener noreferrer">@supermanjinju <span aria-hidden="true">↗</span></a></dd>
                         </div>
                       </dl>
                     </div>
         </div>
 
-        <div class="hp-trust" aria-label="신뢰 정보">
+        <div class="hp-trust" aria-label="영업시간 안내">
           <div class="hp-trust-item">
             <span class="hp-trust-label">영업시간</span>
             <strong>방문 상담 사전 연락제</strong>
             <small>전화·문자로 상담 가능 시간을 확인해 주세요</small>
-          </div>
-          <div class="hp-trust-item">
-            <span class="hp-trust-label">방문 상담</span>
-            <strong>사전 연락 권장</strong>
-            <small>010-3596-3787</small>
-          </div>
-          <div class="hp-trust-item">
-            <span class="hp-trust-label">중개사무소 등록번호</span>
-            <strong>제48170-2026-00034호</strong>
-            <small>대표 공인중개사 최상진</small>
           </div>
           <div class="hp-trust-maps">
             <a class="btn btn-gold" href="https://map.naver.com/p/search/경상남도%20진주시%20가좌길%2082" target="_blank" rel="noopener noreferrer">
@@ -890,8 +845,7 @@
         <a href="./listings/">매물판</a>
         <a href="#tools">계산기·가이드</a>
         <a href="#jinju-brief">오늘의 소식</a>
-        <a href="./franchise/">가맹 모집</a>
-        <a href="./listings/request.html">매물 의뢰</a>
+        <a href="./listings/request.html">매물 접수</a>
         <a href="#location">오시는 길</a>
       </nav>
       <div class="footer-channels" role="group" aria-label="공식 채널">
@@ -1063,6 +1017,6 @@
   </script>
 
   <script src="listings/assets/db-config.js"></script>
-  <script src="home.js?v=4"></script>
+  <script src="home.js?v=5"></script>
 </body>
 </html>

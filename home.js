@@ -46,7 +46,7 @@
   var CATS = {
     room: { key: 'room', label: '경상대 원룸', short: '원룸', c1: '#0B2545', c2: '#1B3A66', icon: 'room' },
     shop: { key: 'shop', label: '상가 · 점포', short: '상가', c1: '#0F4C81', c2: '#1D6BAA', icon: 'shop' },
-    building: { key: 'building', label: '건물 · 다가구', short: '건물', c1: '#16697A', c2: '#2A93A6', icon: 'building' },
+    building: { key: 'building', label: '건물 · 다가구', short: '건물', c1: '#0F4C57', c2: '#1A6B7B', icon: 'building' },
     land: { key: 'land', label: '토지 · 공장', short: '토지', c1: '#B5892E', c2: '#D2A446', icon: 'land' },
     auction: { key: 'auction', label: '경매 · 공매', short: '경매', c1: '#0F294D', c2: '#1F4E8C', icon: 'auction' }
   };
@@ -145,13 +145,29 @@
   /* 탭별 분류
      · 원·투룸·상가 : room · shop
      · 토지·건물    : building · land
-     · 경매·공매    : auction */
+     · 경매·공매    : auction (법원경매·온비드공매 교차 배치)
+     · 전체        : 매물판 /listings/ '전체'와 같은 기준 — 경매·공매를 뺀 일반 매물만 */
   function isGeneral(l) { return l.category === 'room' || l.category === 'shop'; }
   function isLandBuilding(l) { return l.category === 'building' || l.category === 'land'; }
+  function isAuction(l) { return l.category === 'auction'; }
+
+  /* 두 목록(법원경매·온비드공매)을 번갈아 꺼내 한쪽으로 쏠리지 않게 최대 max건 */
+  function interleave(a, b, max) {
+    var out = [];
+    var i = 0;
+    while (out.length < max && (i < a.length || i < b.length)) {
+      if (i < a.length) out.push(a[i]);
+      if (out.length < max && i < b.length) out.push(b[i]);
+      i++;
+    }
+    return out;
+  }
 
   function pickPreview() {
     if (state.tab === 'auction') {
-      return state.all.filter(function (l) { return l.category === 'auction'; }).sort(byNewest).slice(0, 6);
+      var court = state.all.filter(function (l) { return isAuction(l) && auctionKind(l) === 'court'; }).sort(byNewest);
+      var pub = state.all.filter(function (l) { return isAuction(l) && auctionKind(l) === 'public'; }).sort(byNewest);
+      return interleave(court, pub, 6);
     }
     if (state.tab === 'general') {
       return state.all.filter(isGeneral).sort(byNewest).slice(0, 6);
@@ -159,19 +175,8 @@
     if (state.tab === 'landbuilding') {
       return state.all.filter(isLandBuilding).sort(byNewest).slice(0, 6);
     }
-    /* 전체 탭: 법원경매 → 온비드공매 → 일반 매물을 번갈아 섞어 최신 6건 */
-    var court = state.all.filter(function (l) { return l.category === 'auction' && auctionKind(l) === 'court'; }).sort(byNewest);
-    var pub = state.all.filter(function (l) { return l.category === 'auction' && auctionKind(l) === 'public'; }).sort(byNewest);
-    var gen = state.all.filter(function (l) { return l.category !== 'auction'; }).sort(byNewest);
-    var out = [];
-    var i = 0;
-    while (out.length < 6 && (i < court.length || i < pub.length || i < gen.length)) {
-      if (i < court.length && out.length < 6) out.push(court[i]);
-      if (i < pub.length && out.length < 6) out.push(pub[i]);
-      if (i < gen.length && out.length < 6) out.push(gen[i]);
-      i++;
-    }
-    return out;
+    /* 전체 탭: 경매·공매 제외, 일반 매물만 최신순 (매물판 '전체'와 통일) */
+    return state.all.filter(function (l) { return !isAuction(l); }).sort(byNewest).slice(0, 6);
   }
 
   function cardHTML(l) {
@@ -194,7 +199,13 @@
         ICON_PATHS[c.icon] + '</svg><span class="hp-card-tile-label">' + esc(tileLabel) + '</span>';
     }
 
-    var meta = [l.region, l.id].filter(Boolean).join(' · ');
+    /* 매물번호는 중간에서 줄바꿈되지 않게 별도 span으로(2줄 허용 시 'SM-2026…'이 쪼개지지 않도록) */
+    var metaHTML = '';
+    if (l.region || l.id) {
+      metaHTML = (l.region ? esc(l.region) : '') +
+        (l.region && l.id ? ' · ' : '') +
+        (l.id ? '<span class="hp-card-id">' + esc(l.id) + '</span>' : '');
+    }
     var area = l.area ? (/^전용/.test(l.area) ? l.area : '전용 ' + l.area) : '';
     var spec = [area, l.floorDir].filter(Boolean).join(' · ');
 
@@ -208,7 +219,7 @@
             (l.sample ? '<span class="hp-badge hp-badge-sample">[예시]</span>' : '') +
           '</div>' +
           '<h3 class="hp-card-title">' + esc(l.title || '제목 없음') + '</h3>' +
-          (meta ? '<p class="hp-card-meta">' + esc(meta) + '</p>' : '') +
+          (metaHTML ? '<p class="hp-card-meta">' + metaHTML + '</p>' : '') +
           '<p class="hp-card-price">' +
             (l.priceTop ? '<strong>' + esc(l.priceTop) + '</strong>' : '<strong>가격 문의</strong>') +
             (l.priceSub ? '<span>' + esc(l.priceSub) + '</span>' : '') +
@@ -234,7 +245,8 @@
     if (!pv.grid) return;
 
     var total = state.all.length;
-    var auctionCount = state.all.filter(function (l) { return l.category === 'auction'; }).length;
+    var auctionCount = state.all.filter(isAuction).length;
+    var generalAll = total - auctionCount;
     var generalCount = state.all.filter(isGeneral).length;
     var landBuildingCount = state.all.filter(isLandBuilding).length;
 
@@ -271,13 +283,18 @@
 
     showEmpty('');
     if (state.tab === 'auction') {
-      setPvStatus('경매·공매 ' + auctionCount + '건 중 최신 ' + items.length + '건');
+      var shownCourt = items.filter(function (l) { return auctionKind(l) === 'court'; }).length;
+      var shownPub = items.length - shownCourt;
+      var parts = [];
+      if (shownCourt) parts.push('법원경매 ' + shownCourt + '건');
+      if (shownPub) parts.push('온비드공매 ' + shownPub + '건');
+      setPvStatus('경매·공매 전체 ' + auctionCount + '건 중 ' + parts.join(' · '));
     } else if (state.tab === 'general') {
       setPvStatus('원·투룸·상가 ' + generalCount + '건' + (items.length < generalCount ? ' 중 최신 ' + items.length + '건' : ''));
     } else if (state.tab === 'landbuilding') {
       setPvStatus('토지·건물 ' + landBuildingCount + '건' + (items.length < landBuildingCount ? ' 중 최신 ' + items.length + '건' : ''));
     } else {
-      setPvStatus('전체 ' + total + '건 중 최신 ' + items.length + '건 · 법원경매·온비드공매·일반 매물');
+      setPvStatus('일반 매물 ' + generalAll + '건' + (items.length < generalAll ? ' 중 최신 ' + items.length + '건' : ''));
     }
   }
 
@@ -520,12 +537,12 @@
     rows.push('<li><span>적용 구간</span><strong>' + esc(r.bracket) + '</strong></li>');
 
     var sub = r.fee >= 10000 ? '약 ' + (Math.round(r.fee / 100) / 100).toLocaleString('ko-KR') + '만 원' : '';
+    /* 부가세·참고 안내는 결과 박스 아래 .hp-calc-note 한 곳에만 표시(중복 제거) */
     box.innerHTML =
       '<p class="hp-result-kicker">' + (r.asset === 'commercial' ? '예상 중개보수 상한 (협의)' : '예상 중개보수 상한') + '</p>' +
       '<p class="hp-result-value">' + won(r.fee) + '<small>원</small></p>' +
       (sub ? '<p class="hp-result-amount">' + sub + '</p>' : '') +
-      '<ul class="hp-result-rows">' + rows.join('') + '</ul>' +
-      '<p class="hp-result-note">부가세(VAT) 별도 · 참고용이며 실제 중개보수는 법정 상한 이내에서 의뢰인과 공인중개사가 협의해 결정합니다. 중개보수는 원칙적으로 의뢰인 쌍방이 각각 부담합니다.</p>';
+      '<ul class="hp-result-rows">' + rows.join('') + '</ul>';
   }
 
   function initFee() {
@@ -591,9 +608,8 @@
         '<li><span>계산식</span><strong>' + formatMan(absDiff) + ' × ' + rate + '% ÷ 12</strong></li>' +
       '</ul>' +
       '<p class="hp-result-note">' + (loweredDeposit
-        ? '보증금을 낮추고 그 차액을 월세로 바꾼 경우입니다. '
-        : '보증금을 올리고 그 차액만큼 월세를 낮춘 경우입니다. ') +
-        '법정 전월세전환율 상한(한국은행 기준금리 + 2%p, 최대 10%) 이내인지 확인하세요. 실제 적용은 임대인·임차인 협의에 따릅니다.</p>';
+        ? '보증금을 낮추고 그 차액을 월세로 바꾼 경우입니다.'
+        : '보증금을 올리고 그 차액만큼 월세를 낮춘 경우입니다.') + '</p>';
   }
 
   function initConv() {

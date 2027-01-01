@@ -4384,7 +4384,7 @@ html.install-guide-open body {
   --hp-line: #e1e8f1;
   --hp-line-strong: #cbd8e8;
   --hp-ink: #12233a;
-  --hp-muted: #5c7088;
+  --hp-muted: #52657c;
   --hp-surface: #f4f7fb;
   --hp-radius: 16px;
 }
@@ -4412,7 +4412,13 @@ html.install-guide-open body {
 }
 
 .home-page .brand-sub {
-  font-size: 9px;
+  color: #52657c;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+}
+
+.home-page .brand {
+  min-height: 44px;
 }
 
 .home-page .desktop-nav {
@@ -4444,8 +4450,9 @@ html.install-guide-open body {
 }
 
 .home-page .mobile-panel {
-  top: 72px;
-  max-height: calc(100vh - 88px);
+  /* 헤더(min-height 64px + 아래 테두리 1px)에 딱 붙게 — 뜬 틈 없음 */
+  top: 65px;
+  max-height: calc(100vh - 81px);
   overflow-y: auto;
 }
 
@@ -4549,7 +4556,7 @@ html.install-guide-open body {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  min-height: 42px;
+  min-height: 44px;
   padding: 0 15px;
   border: 1px solid rgba(255, 255, 255, 0.22);
   border-radius: 999px;
@@ -4603,9 +4610,9 @@ html.install-guide-open body {
 .home-page .hp-hero-side-kicker {
   margin: 0 0 12px;
   color: var(--hp-gold);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 800;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.1em;
 }
 
 .home-page .hp-hero-side-stats {
@@ -4624,7 +4631,7 @@ html.install-guide-open body {
 .home-page .hp-hero-side-stats dt {
   margin-bottom: 2px;
   color: #a9bdd6;
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 600;
 }
 
@@ -4671,6 +4678,7 @@ html.install-guide-open body {
 .home-page .hp-hero-side-phone {
   display: inline-flex;
   align-items: center;
+  min-height: 44px;
   gap: 7px;
   color: #ffffff;
   font-size: 20px;
@@ -4686,10 +4694,14 @@ html.install-guide-open body {
 }
 
 .home-page .hp-hero-side-note {
-  margin: 9px 0 0;
-  color: #91a8c3;
-  font-size: 11px;
+  margin: 4px 0 0;
+  color: #b3c6dc;
+  font-size: 12px;
   line-height: 1.5;
+}
+
+.home-page .hp-hero-side-note .nowrap {
+  white-space: nowrap;
 }
 
 /* ---------- 실시간 매물 · 경공매 미리보기 ---------- */
@@ -4714,7 +4726,7 @@ html.install-guide-open body {
 }
 
 .home-page .hp-tab {
-  min-height: 36px;
+  min-height: 44px;
   padding: 0 16px;
   border: 0;
   border-radius: 9px;
@@ -4746,6 +4758,9 @@ html.install-guide-open body {
 }
 
 .home-page .hp-more {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   margin-left: auto;
   color: var(--hp-blue);
   font-size: 14px;
@@ -4756,6 +4771,10 @@ html.install-guide-open body {
 
 .home-page .hp-more:hover {
   text-decoration: underline;
+}
+
+.home-page .hp-more span {
+  margin-left: 4px;
 }
 
 .home-page .hp-pv-grid {
@@ -4842,10 +4861,19 @@ html.install-guide-open body {
 
 .home-page .hp-card-tile-label {
   color: var(--hp-gold);
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 800;
   line-height: 1.1;
   letter-spacing: 0.02em;
+}
+
+/* 건물(틸)·토지(골드) 타일은 바탕이 밝아 글자색을 따로 둡니다(대비 확보) */
+.home-page .hp-card-media.cat-building .hp-card-tile-label {
+  color: #ffffff;
+}
+
+.home-page .hp-card-media.cat-land .hp-card-tile-label {
+  color: #0b2545;
 }
 
 .home-page .hp-card-body {
@@ -4863,10 +4891,10 @@ html.install-guide-open body {
 .home-page .hp-badge {
   display: inline-flex;
   align-items: center;
-  height: 21px;
-  padding: 0 7px;
+  height: 22px;
+  padding: 0 8px;
   border-radius: 6px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 750;
   line-height: 1;
   letter-spacing: -0.01em;
@@ -4900,7 +4928,7 @@ html.install-guide-open body {
 
 .home-page .hp-badge-st.is-done {
   background: #eceff3;
-  color: #7a8899;
+  color: #586a7d;
 }
 
 .home-page .hp-badge-sample {
@@ -4922,13 +4950,15 @@ html.install-guide-open body {
 }
 
 .home-page .hp-card-meta {
+  display: -webkit-box;
   margin: 0 0 4px;
   overflow: hidden;
-  color: #7b8da3;
-  font-size: 11.5px;
+  color: #56697f;
+  font-size: 12px;
   font-weight: 600;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  line-height: 1.45;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
 }
 
 .home-page .hp-card-price {
@@ -4957,14 +4987,20 @@ html.install-guide-open body {
   white-space: nowrap;
 }
 
+.home-page .hp-card-id {
+  white-space: nowrap;
+}
+
 .home-page .hp-card-spec {
+  /* 매각·입찰 일시가 …로 잘리지 않도록 두 줄까지 허용 */
+  display: -webkit-box;
   margin: 3px 0 0;
   overflow: hidden;
-  color: #7b8da3;
-  font-size: 11.5px;
+  color: #56697f;
+  font-size: 12px;
   line-height: 1.5;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
 }
 
 .home-page .hp-pv-empty {
@@ -4993,7 +5029,7 @@ html.install-guide-open body {
 
 .home-page .hp-pv-note {
   margin: 12px 0 0;
-  color: #8b9bb0;
+  color: var(--hp-muted);
   font-size: 12px;
   line-height: 1.6;
 }
@@ -5021,7 +5057,7 @@ html.install-guide-open body {
 }
 
 .home-page .hp-calc-tab {
-  min-height: 40px;
+  min-height: 44px;
   padding: 0 18px;
   border: 0;
   border-radius: 9px;
@@ -5094,7 +5130,7 @@ html.install-guide-open body {
 .home-page .hp-seg span {
   display: inline-flex;
   align-items: center;
-  min-height: 36px;
+  min-height: 44px;
   padding: 0 13px;
   border: 1px solid var(--hp-line-strong);
   border-radius: 9px;
@@ -5131,7 +5167,7 @@ html.install-guide-open body {
 }
 
 .home-page .hp-field label span {
-  color: #8798ad;
+  color: #52657c;
   font-weight: 600;
 }
 
@@ -5156,14 +5192,14 @@ html.install-guide-open body {
 }
 
 .home-page .hp-field input::placeholder {
-  color: #a3b2c4;
+  color: #64768c;
   font-size: 13px;
   font-weight: 500;
 }
 
 .home-page .hp-field-hint {
   margin: 0;
-  color: #7a8da4;
+  color: var(--hp-muted);
   font-size: 12px;
   line-height: 1.55;
 }
@@ -5271,15 +5307,15 @@ html.install-guide-open body {
   margin: 10px 0 0;
   padding-top: 10px;
   border-top: 1px solid rgba(255, 255, 255, 0.14);
-  color: #9fb5ce;
-  font-size: 11.5px;
+  color: #b3c6dc;
+  font-size: 12px;
   line-height: 1.6;
 }
 
 .home-page .hp-calc-note {
   grid-column: 1 / -1;
   margin: 0;
-  color: #7589a1;
+  color: var(--hp-muted);
   font-size: 12px;
   line-height: 1.6;
 }
@@ -5372,7 +5408,7 @@ html.install-guide-open body {
 }
 
 .home-page .hp-check-tab {
-  min-height: 36px;
+  min-height: 44px;
   padding: 0 14px;
   border: 0;
   border-radius: 9px;
@@ -5401,6 +5437,7 @@ html.install-guide-open body {
   display: flex;
   align-items: flex-start;
   gap: 9px;
+  min-height: 44px;
   padding: 11px 12px;
   border: 1px solid var(--hp-line);
   border-radius: 11px;
@@ -5449,7 +5486,7 @@ html.install-guide-open body {
 
 .home-page .hp-check-note {
   margin: 10px 0 0;
-  color: #8b9bb0;
+  color: var(--hp-muted);
   font-size: 12px;
   line-height: 1.6;
 }
@@ -5509,7 +5546,16 @@ html.install-guide-open body {
 .home-page .brief-card > p.brief-source,
 .home-page .brief-acc-body > p.brief-source {
   padding-top: 10px;
-  font-size: 11px;
+  color: #52657c;
+  font-size: 12px;
+}
+
+.home-page .brief-when {
+  font-size: 12px;
+}
+
+.home-page .note-step {
+  font-size: 12px;
 }
 
 .home-page .brief-weather {
@@ -5534,6 +5580,15 @@ html.install-guide-open body {
 
 .home-page .brief-archive-cta {
   margin-top: 12px;
+}
+
+/* 2027-01-02 중복 정리 — DAILY-BRIEF 마커 안 HTML은 매일 아침 교체되므로
+   손대지 않고 화면(CSS)에서만 겹치는 부분을 숨깁니다.
+   · 날짜 배지 아래 기준시각 줄  · 아코디언(오늘 날씨·한파 카드)과 겹치는 날씨 박스  · 맨 아래 기준일 줄 */
+.home-page .brief-badge-sub,
+.home-page .brief-foot-meta,
+.home-page .brief-weather {
+  display: none;
 }
 
 /* ---------- 매물 의뢰 (콤팩트 배너) ---------- */
@@ -5581,6 +5636,23 @@ html.install-guide-open body {
   font-size: 14px;
 }
 
+/* '전화 접수' 버튼: 연회색 안내문처럼 보이지 않게 진한 테두리·글자로(비활성 오해 방지) */
+.home-page .hp-request-actions .btn-soft {
+  border-color: var(--hp-navy);
+  background: #eef4fc;
+  color: var(--hp-navy);
+}
+
+.home-page .hp-request-actions .btn-soft:hover {
+  border-color: var(--hp-blue);
+  background: #e1ecfa;
+  color: var(--hp-blue);
+}
+
+.home-page .hp-request-actions .btn-soft svg {
+  fill: var(--hp-blue);
+}
+
 .home-page .hp-request-side .listing-googleform {
   padding: 22px 22px 20px;
   border-radius: 18px;
@@ -5625,12 +5697,13 @@ html.install-guide-open body {
 .home-page .hp-trust {
   position: relative;
   z-index: 1;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
-  gap: 12px;
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  margin-top: 30px;
-  padding: 18px 20px;
+  justify-content: space-between;
+  gap: 12px 18px;
+  margin-top: 26px;
+  padding: 16px 20px;
   border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: 18px;
   background: rgba(255, 255, 255, 0.06);
@@ -5640,14 +5713,16 @@ html.install-guide-open body {
 
 .home-page .hp-trust-item {
   display: flex;
+  flex: 1 1 240px;
   flex-direction: column;
   gap: 2px;
+  min-width: 0;
   padding: 0 4px;
 }
 
 .home-page .hp-trust-label {
   color: var(--gold-soft);
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.02em;
 }
@@ -5661,7 +5736,7 @@ html.install-guide-open body {
 
 .home-page .hp-trust-item small {
   color: #a9bdd6;
-  font-size: 11.5px;
+  font-size: 12px;
   line-height: 1.5;
 }
 
@@ -5709,8 +5784,68 @@ html.install-guide-open body {
 
 .home-page .footer-copy {
   margin: 0;
-  color: #7b8fa7;
-  font-size: 11.5px;
+  color: #8fa3bb;
+  font-size: 12px;
+}
+
+/* 좌우 여백 없이 텍스트 폭 그대로 쓰되 세로 터치 영역은 44px 확보 */
+.home-page .footer-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.home-page .footer-channel {
+  min-height: 44px;
+}
+
+.home-page .faq-contact a {
+  min-height: 44px;
+}
+
+.home-page .card-kicker {
+  font-size: 12px;
+  letter-spacing: 0.14em;
+}
+
+.home-page .outline-chip {
+  font-size: 12px;
+}
+
+.home-page .timeline-label em {
+  font-size: 12px;
+}
+
+.home-page .address-label {
+  font-size: 12px;
+}
+
+.home-page .office-list dd small {
+  color: #52657c;
+  font-size: 12px;
+}
+
+.home-page .office-list dd a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.home-page .price-value small {
+  font-size: 12px;
+}
+
+.home-page .brief-foot-note {
+  font-size: 12px;
+}
+
+.home-page .faq-q {
+  color: #8a6a12;
+  font-size: 12px;
+}
+
+.home-page .faq-contact a span {
+  color: #8a6a12;
 }
 
 .home-page .footer-bottom {
@@ -5730,12 +5865,7 @@ html.install-guide-open body {
    메인 홈페이지 반응형
    ========================================================================== */
 @media (max-width: 1120px) {
-  .home-page .hp-trust {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
   .home-page .hp-trust-maps {
-    grid-column: 1 / -1;
     justify-content: flex-start;
   }
 }
@@ -5792,13 +5922,20 @@ html.install-guide-open body {
   }
 
   .home-page .header-phone {
-    height: 38px;
+    height: 44px;
     padding: 0 12px;
     font-size: 12.5px;
   }
 
+  .home-page .mobile-menu > summary {
+    width: 44px;
+    height: 44px;
+  }
+
   .home-page .mobile-panel {
-    top: 64px;
+    /* 모바일 헤더 높이 = min-height 58px + 아래 테두리 1px = 59px → 틈 없이 딱 붙임 */
+    top: 59px;
+    max-height: calc(100vh - 77px);
   }
 
   .home-page .brief {
@@ -5846,8 +5983,8 @@ html.install-guide-open body {
     margin-top: 18px;
   }
 
-  /* 1번째 줄 2개(전체 매물판·법원경매·온비드공매)는 반씩 꽉 채우고,
-     2번째 줄 3개(매물 의뢰·가맹점주 모집·쿠폰의 정석)는 남는 폭을 나눠 양끝을 카드 폭에 맞춘다 */
+  /* 1번째 줄 2개(매물 확인·법원경매·온비드공매)는 반씩 꽉 채우고,
+     2번째 줄 2개(매물 접수·쿠폰의 정석)는 남는 폭을 나눠 2×2로 맞춘다 */
   .home-page .hp-quick .hp-chip {
     justify-content: center;
   }
@@ -5861,7 +5998,7 @@ html.install-guide-open body {
   }
 
   .home-page .hp-chip {
-    min-height: 38px;
+    min-height: 44px;
     padding: 0 10px;
     font-size: 12.5px;
   }
@@ -5894,9 +6031,9 @@ html.install-guide-open body {
   .home-page .hp-tab {
     flex: 1 1 auto;
     min-width: 0;
-    min-height: 34px;
+    min-height: 44px;
     padding: 0 6px;
-    font-size: clamp(11.5px, 3.35vw, 13.5px);
+    font-size: clamp(12px, 3.35vw, 13.5px);
     letter-spacing: -0.03em;
     white-space: nowrap;
   }
@@ -5985,8 +6122,12 @@ html.install-guide-open body {
   }
 
   .home-page .hp-trust {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 14px;
+    gap: 12px;
+    padding: 16px;
+  }
+
+  .home-page .hp-trust-maps {
+    width: 100%;
   }
 
   .home-page .hp-trust-maps .btn {
@@ -6002,7 +6143,7 @@ html.install-guide-open body {
   }
 }
 
-/* 좁은 미니 폰(360px 미만): 히어로 칩 2+3 배열을 유지하도록 여백·글자만 조금 줄임 */
+/* 좁은 미니 폰(360px 미만): 히어로 칩 2×2 배열을 유지하도록 여백만 조금 줄임(글자는 12px 이상 유지) */
 @media (max-width: 359px) {
   .home-page .hp-quick {
     gap: 5px;
@@ -6014,7 +6155,7 @@ html.install-guide-open body {
 
   .home-page .hp-chip {
     padding: 0 6px;
-    font-size: 11.5px;
+    font-size: 12px;
   }
 
   .home-page .hp-chip svg {
@@ -6024,6 +6165,6 @@ html.install-guide-open body {
 
   .home-page .hp-tab {
     padding: 0 3px;
-    font-size: 11px;
+    font-size: 12px;
   }
 }
