@@ -2,8 +2,19 @@
   "schema": "superman-realty-brief-archive/v1",
   "site": "https://supermanjinju.github.io/",
   "archiveUrl": "https://supermanjinju.github.io/briefs/",
-  "updatedAt": "2026-12-31T09:05:00+09:00",
+  "updatedAt": "2027-01-01T09:05:00+09:00",
   "items": [
+    {
+      "date": "2027-01-01",
+      "title": "진주 · 경상대 오늘의 생활꿀팁",
+      "headline": "진주 체감 -11°C! 수도계량기·보일러 동파 예방법 … 2027년 1월 자동차세 연납 4.57% 할인, 신정 공기질·경상대 기숙사 마감 총정리",
+      "url": "https://supermanjinju.github.io/briefs/2027-01-01.html",
+      "sources": [
+        "기상청 · 서울시 · Apple Weather · AirKorea",
+        "정부민원안내콜센터 110 · 세종시청",
+        "응급의료포털 E-gen · 경상국립대 학생생활관"
+      ]
+    },
     {
       "date": "2026-12-31",
       "title": "진주 · 경상대 오늘의 생활꿀팁",
