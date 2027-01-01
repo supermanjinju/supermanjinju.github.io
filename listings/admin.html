@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <link rel="stylesheet" href="assets/common.css?v=6">
-  <link rel="stylesheet" href="assets/admin.css?v=9">
+  <link rel="stylesheet" href="assets/admin.css?v=10">
   <link rel="icon" type="image/png" sizes="192x192" href="../assets/icon-192.png?v=4">
   <link rel="icon" type="image/png" sizes="512x512" href="../assets/icon-512.png?v=4">
 </head>
@@ -65,6 +65,12 @@
         </form>
         <button type="button" class="gate-link" id="gatePinSkip">건너뛰기 (다음에도 관리자 키로 인증)</button>
       </div>
+
+      <!-- 바로가기 · 매물판 / 메인 홈페이지 (3단계 모두 항상 표시) -->
+      <nav class="gate-nav" aria-label="잠금 화면 바로가기">
+        <a class="gate-nav-btn" href="./">← 매물판으로</a>
+        <a class="gate-nav-btn" href="../">홈으로</a>
+      </nav>
 
       <p class="gate-foot">슈퍼맨 공인중개사 사무소 · 진주 경상국립대 가좌동</p>
     </div>
@@ -205,8 +211,9 @@
       <!-- 8. 전용면적, 9. 층수 / 방향 -->
       <div class="row2">
         <div class="field">
-          <label class="flabel" for="fArea">8. 전용면적</label>
-          <input class="in" id="fArea" type="text" maxlength="30" placeholder="23㎡ (7평)">
+          <label class="flabel" for="fArea">8. 전용면적 (㎡)</label>
+          <input class="in" id="fArea" type="text" maxlength="30" placeholder="예) 23 또는 23.1" aria-describedby="fAreaConv">
+          <p class="area-conv" id="fAreaConv" role="status" aria-live="polite" hidden></p>
         </div>
         <div class="field">
           <label class="flabel" for="fFloor">9. 층수 / 방향</label>
@@ -555,7 +562,7 @@
 
   <script src="assets/db-config.js?v=1"></script>
   <script src="assets/store.js?v=11"></script>
-  <script src="assets/admin.js?v=10"></script>
+  <script src="assets/admin.js?v=11"></script>
   <script src="assets/nav.js?v=1"></script>
 </body>
 </html>

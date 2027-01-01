@@ -70,6 +70,48 @@
   function isFourDigits(v) { return /^[0-9]{4}$/.test(String(v || '')); }
   function digitsOnly(v) { return String(v == null ? '' : v).replace(/[^0-9]/g, ''); }
 
+  /* 8. 전용면적 — ㎡ 입력을 평수로 환산 (1평 = 3.305785㎡ · 소수점 첫째 자리 반올림) */
+  var SQM_PER_PYEONG = 3.305785;
+
+  function parseAreaSqm(raw) {
+    var s = String(raw == null ? '' : raw).replace(/\u3000/g, ' ').trim();
+    if (!s) return null;
+    // '㎡' 표기가 있으면 그 앞의 숫자를 먼저 사용 (예: "23㎡ (약 7평)", "토지 330㎡")
+    var m = s.match(/(\d+(?:\.\d+)?)\s*(?:㎡|m²|m2)/i);
+    if (m) return parseFloat(m[1]);
+    // 순수 숫자만 적은 경우 (예: "23", "23.1")
+    if (/^\d+(?:\.\d+)?$/.test(s)) return parseFloat(s);
+    return null;
+  }
+
+  function areaDisplay(sqm) {
+    var sqmText = String(Math.round(sqm * 100) / 100);
+    var pyeong = (Math.round((sqm / SQM_PER_PYEONG) * 10) / 10).toFixed(1);
+    return sqmText + '㎡ (약 ' + pyeong + '평)';
+  }
+
+  function updateAreaConv() {
+    if (!els.fAreaConv) return;
+    var sqm = parseAreaSqm(els.fArea ? els.fArea.value : '');
+    if (sqm == null || !isFinite(sqm) || sqm <= 0) {
+      els.fAreaConv.textContent = '';
+      els.fAreaConv.hidden = true;
+      return;
+    }
+    els.fAreaConv.textContent = '→ ' + areaDisplay(sqm);
+    els.fAreaConv.hidden = false;
+  }
+
+  /* 저장 시: 순수 숫자만 적은 경우에만 ㎡·평 공식으로 바꿔 저장한다.
+     이미 ㎡·평이 적힌 기존 값·수동 입력 값은 그대로 둔다(중복 방지). */
+  function formatAreaForSave(raw) {
+    var s = String(raw == null ? '' : raw).trim();
+    if (!/^\d+(?:\.\d+)?$/.test(s)) return s;
+    var sqm = parseFloat(s);
+    if (!isFinite(sqm) || sqm <= 0) return s;
+    return areaDisplay(sqm);
+  }
+
   function init() {
     els = {
       form: $('listingForm'),
@@ -87,6 +129,7 @@
       fPriceTop: $('fPriceTop'),
       fPriceSub: $('fPriceSub'),
       fArea: $('fArea'),
+      fAreaConv: $('fAreaConv'),
       fFloor: $('fFloor'),
       fDesc: $('fDesc'),
       fOwnerName: $('fOwnerName'),
@@ -622,6 +665,10 @@
       });
     });
 
+    // 8. 전용면적 실시간 평수 환산
+    if (els.fArea) els.fArea.addEventListener('input', updateAreaConv);
+    updateAreaConv();
+
     // 저장
     els.form.addEventListener('submit', function (e) {
       e.preventDefault();
@@ -976,7 +1023,7 @@
       region: region,
       priceTop: priceTop,
       priceSub: priceSub,
-      area: els.fArea.value.trim(),
+      area: formatAreaForSave(els.fArea.value),
       floorDir: els.fFloor.value.trim(),
       status: state.status,
       desc: els.fDesc.value.trim(),
@@ -1135,6 +1182,7 @@
       els[id].classList.remove('is-error');
     });
     els.fId.value = S.nextId(S.load());
+    updateAreaConv();
     syncPicks(els.catChips, 'data-cat', state.category);
     syncPicks(els.statusChips, 'data-status', state.status);
     renderPhoto();
@@ -1168,6 +1216,7 @@
     els.fPriceTop.value = item.priceTop;
     els.fPriceSub.value = item.priceSub;
     els.fArea.value = item.area;
+    updateAreaConv();
     els.fFloor.value = item.floorDir;
     els.fDesc.value = item.desc;
 
