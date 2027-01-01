@@ -357,39 +357,169 @@
       '<button type="button" class="clear-q">검색어 지우기</button>';
   }
 
+  /* ================= 2027-01-02: 당근부동산형 초깔끔 목록용 한 줄 정리 =================
+     대표님 지시("정보가 너무 밀집되어 있어서 직관적으로 이해하기 어려워 — 보내준 것처럼 깔끔하게"):
+     목록 카드 오른쪽은 딱 4줄 — ① 분류명(조용한 글씨) ② 한 줄 가격 ③ 한 줄 스펙 ④ 따옴표 제목.
+     매물번호·긴 상태·감정가 문구는 상세 모달에 그대로 두고 목록에서는 숨긴다. */
+  var SQM_PER_PYEONG = 3.305785;
+
+  function fmtDec(n, maxDec) {
+    if (!isFinite(n)) return '';
+    var s = n.toFixed(maxDec);
+    s = s.replace(/(\.\d*?)0+$/, '$1').replace(/\.$/, '');
+    return s;
+  }
+
+  /* 글자 폭 어림값 — 한글·전각 2, 숫자·기호 1 (가격 줄이 길면 CSS 로 살짝 줄인다) */
+  function textWeight(s) {
+    var w = 0;
+    s = String(s || '');
+    for (var i = 0; i < s.length; i++) {
+      w += (s.charCodeAt(i) >= 0x1100) ? 2 : 1;
+    }
+    return w;
+  }
+
+  /* 지역명 — '진주시 ' 접두어를 떼어 짧게. 경매·공매는 동·면 이름만('평거동'). */
+  function regionLine(l) {
+    var r = String(l.region || '').trim();
+    if (!r) return '';
+    r = r.replace(/^(?:경상남도|경남)\s+/, '').replace(/^진주시\s+/, '').replace(/^진주\s+/, '');
+    if (l.category === 'auction') {
+      var m = r.match(/^([가-힣]+(?:동|읍|면|리))/);
+      if (m) return m[1];
+    }
+    return r;
+  }
+
+  /* 면적 — '23㎡ (7평)' / '23' / '전용 116.96㎡ (35.4평)' → '전용 23㎡(약 7평)'
+     경매·공매는 핵심만 남겨 '전용 116.96㎡' 로 짧게. */
+  function areaLine(l) {
+    var raw = String(l.area || '').trim();
+    if (!raw) return '';
+    var m = raw.match(/(\d+(?:\.\d+)?)\s*(?:㎡|m²|m2)/i);
+    var sqm = null;
+    if (m) sqm = parseFloat(m[1]);
+    else if (/^\d+(?:\.\d+)?$/.test(raw)) sqm = parseFloat(raw);
+    var auction = l.category === 'auction';
+    var isLand = l.category === 'land';
+    if (sqm === null || !isFinite(sqm) || sqm <= 0) {
+      if (auction) return raw;
+      return (isLand ? '' : '전용 ') + raw;
+    }
+    var sqmText = fmtDec(sqm, 2) + '㎡';
+    if (auction) return '전용 ' + sqmText;
+    var pyeong = Math.round((sqm / SQM_PER_PYEONG) * 10) / 10;
+    return (isLand ? '' : '전용 ') + sqmText + '(약 ' + fmtDec(pyeong, 1) + '평)';
+  }
+
+  /* 층 — '3층 / 남향' → '3층', '3' → '3층'. 경매는 '5층 · 매각 2027-…' → '5층',
+     온비드 공매의 입찰기간(2027-01-11 10:00~…)은 목록 3줄에서 생략. */
+  function floorLine(l) {
+    var raw = String(l.floorDir || '').trim();
+    if (!raw) return '';
+    if (l.category === 'auction') {
+      if (/^\d{4}-\d{2}-\d{2}/.test(raw)) return '';
+      return raw.split(/\s*[·/]\s*/)[0].trim();
+    }
+    var f = raw.split('/')[0].trim();
+    if (/^\d+$/.test(f)) f += '층';
+    return f;
+  }
+
+  function specLine(l) {
+    var parts = [];
+    var r = regionLine(l); if (r) parts.push(r);
+    var a = areaLine(l); if (a) parts.push(a);
+    var f = floorLine(l); if (f) parts.push(f);
+    return parts.join(' · ');
+  }
+
+  /* 가격 한 줄 — 상세 모달의 priceTop/priceSub 원문은 그대로 두고, 목록에서만 합쳐 한 줄로 보여 준다.
+     예) 보증금 300만원 + 월세 38만원 / 관리비 5만원 → '보증금 300 / 월세 38만원'
+         100 + 10 → '보증금 100 / 월세 10' · 경매 '최저가 3억 2,000만원' */
+  function wonShort(v) {
+    return String(v || '').trim().replace(/\s*만원$/, '');
+  }
+  function splitPrice(s) {
+    var m = String(s || '').trim().match(/^(보증금|전세|월세|매매가|매매|분양가|분양|임대료|임대|최저가|감정가|가격)\s*(.*)$/);
+    if (!m) return null;
+    var label = m[1];
+    if (label === '매매가') label = '매매';
+    if (label === '분양가') label = '분양';
+    if (label === '임대료') label = '임대';
+    return { label: label, value: m[2].trim() };
+  }
+  function priceLine(l) {
+    var top = String(l.priceTop || '').trim();
+    var sub = String(l.priceSub || '').trim();
+    var out = '';
+    if (l.category === 'auction') {
+      out = top || '가격 문의';
+    } else {
+      var subMain = sub ? sub.split('/')[0].trim() : '';
+      if (/^관리비/.test(subMain)) subMain = '';
+      var tp = splitPrice(top);
+      var sp = subMain ? splitPrice(subMain) : null;
+      var topLabel = tp ? tp.label : '';
+      var topVal = tp ? tp.value : top;
+      var subLabel = sp ? sp.label : '';
+      var subVal = sp ? sp.value : subMain;
+      // 매매·분양 물건 아래 칸은 '월세 수입' 같은 부가 설명일 수 있어 가격 줄에 붙이지 않는다.
+      if (topLabel === '매매' || topLabel === '분양') subMain = '';
+      if (!top && subMain) { topLabel = subLabel; topVal = subVal; subMain = ''; }
+      if (!top && !subMain) {
+        out = '가격 문의';
+      } else if (!subMain) {
+        if (!topLabel) topLabel = (l.category === 'building' || l.category === 'land') ? '매매' : '보증금';
+        out = topLabel + ' ' + topVal;
+      } else {
+        if (!topLabel) topLabel = '보증금';
+        if (!subLabel) subLabel = '월세';
+        if (topLabel === subLabel) {
+          out = topLabel + ' ' + wonShort(topVal) + ' / ' + subVal;
+        } else {
+          out = topLabel + ' ' + wonShort(topVal) + ' / ' + subLabel + ' ' + subVal;
+        }
+      }
+      out = out.replace(/\s+/g, ' ').trim();
+    }
+    return { text: out || '가격 문의', tight: textWeight(out) > 24 };
+  }
+
+  /* 목록 1줄 끝의 작은 담백한 태그 1개 — 경매·공매는 유찰 N회·신건, 일반은 거래완료·[예시]만 */
+  function listTag(l) {
+    if (l.category === 'auction') {
+      var sub = String(l.priceSub || '');
+      var m = sub.match(/유찰\s*(\d+)\s*회/);
+      if (m) return { text: '유찰 ' + m[1] + '회', cls: 'tag-yuchal' };
+      if (/신건/.test(sub) || l.status === 'new') return { text: '신건', cls: 'tag-sin' };
+      if (/입찰/.test(sub)) return { text: '입찰중', cls: 'tag-bid' };
+      return { text: statusLabel(l), cls: 'tag-auction' };
+    }
+    if (l.status === 'done') return { text: '거래완료', cls: 'tag-done' };
+    if (l.sample) return { text: '[예시]', cls: 'tag-sample' };
+    return null;
+  }
+
   function cardHTML(l) {
     var c = S.catMeta(l.category);
-    /* 경매(auction)는 법원 경매 / 온비드 공매를 나눠 타일 글씨·분류 배지·타일 색을 바꾼다. */
+    /* 경매(auction)는 법원 경매 / 온비드 공매를 나눠 타일 글씨·타일 색을 바꾼다. */
     var am = (l.category === 'auction') ? S.auctionMeta(l) : null;
-    var st = S.statusMeta(l.status);
     /* v4: 사진 최대 5장 — 대표 사진(첫 번째) 1장만 보여 주고, 2장 이상이면 썸네일 우하단에 사진 개수 배지 */
     var photos = (l.photos && l.photos.length) ? l.photos : (S.safePhotoSrc(l.photo) ? [S.safePhotoSrc(l.photo)] : []);
     var photo = photos[0] || (l.sample ? S.safeImage(l.image) : '');
     var photoCountBadge = photos.length > 1
       ? '<span class="card-photocount" aria-label="사진 ' + photos.length + '장">' + CAMERA_SVG + '<b>' + photos.length + '</b></span>'
       : '';
-    var title = S.esc(l.title || '제목 없음');
-    var region = S.esc(l.region || '');
+    var rawTitle = String(l.title || '제목 없음');
+    var title = S.esc(rawTitle);
     var catLabel = S.esc(am ? am.label : c.label);
     var c1 = am ? am.c1 : c.c1;
     var c2 = am ? am.c2 : c.c2;
-
-    var meta = '';
-    if (region) meta += '<li class="m-region">' + region + '</li>';
-    meta += '<li class="m-cat' + (am ? ' m-cat-ak m-cat-ak-' + am.key : '') + '">' + catLabel + '</li>';
-    // 매물번호(id) — 카드 태그 줄 오른쪽 끝에 표시 (2026-12-29 대표님 요청). 공개 필드만 사용.
-    if (l.id) meta += '<li class="m-id"><span class="m-id-k">매물번호</span><span class="m-id-v">' + S.esc(l.id) + '</span></li>';
-
-    var area = '';
-    if (l.area) area = /^전용/.test(l.area) ? l.area : '전용 ' + l.area;
-    var specParts = [];
-    if (area) specParts.push(S.esc(area));
-    if (l.floorDir) specParts.push(S.esc(l.floorDir));
-
-    var price = '';
-    if (l.priceTop) price += '<span class="price-top">' + S.esc(l.priceTop) + '</span>';
-    if (l.priceSub) price += '<span class="price-sub">' + S.esc(l.priceSub) + '</span>';
-    if (!price) price = '<span class="price-top">가격 문의</span>';
+    var tag = listTag(l);
+    var price = priceLine(l);
+    var spec = specLine(l);
 
     return '' +
       '<article class="card' + (l.status === 'done' ? ' is-done' : '') + '" data-id="' + S.esc(l.id) + '">' +
@@ -398,17 +528,15 @@
             ? '<img src="' + photo + '" alt="" loading="lazy">'
             : '<span class="card-icon">' + S.tileIcon(c.icon, am ? am.key : '') + '</span>') +
           photoCountBadge +
-          '<div class="card-scrim"></div>' +
-          '<div class="card-badges">' +
-            '<span class="badge ' + st.cls + '">' + S.esc(statusLabel(l)) + '</span>' +
-            (l.sample ? '<span class="badge bd-sample">[예시]</span>' : '') +
-          '</div>' +
-          '<h3 class="card-title">' + title + '</h3>' +
         '</div>' +
         '<div class="card-body">' +
-          '<ul class="card-meta">' + meta + '</ul>' +
-          (specParts.length ? '<p class="card-area">' + specParts.join(' · ') + '</p>' : '') +
-          '<div class="card-price">' + price + '</div>' +
+          '<div class="card-head">' +
+            '<span class="card-kicker">' + catLabel + '</span>' +
+            (tag ? '<span class="card-tag ' + tag.cls + '">' + S.esc(tag.text) + '</span>' : '') +
+          '</div>' +
+          '<p class="card-price-main' + (price.tight ? ' is-tight' : '') + '">' + S.esc(price.text) + '</p>' +
+          (spec ? '<p class="card-spec">' + S.esc(spec) + '</p>' : '') +
+          '<p class="card-title">“' + title + '”</p>' +
         '</div>' +
         '<button type="button" class="card-hit" data-open="' + S.esc(l.id) + '" aria-label="' + title + ' 상세 보기"></button>' +
       '</article>';

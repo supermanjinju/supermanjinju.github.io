@@ -1728,639 +1728,522 @@ html.install-guide-open body {
 }
 
 /* ==========================================================================
-   모바일 전용 매물 리스트 — 당근부동산형 가로 카드 (2026-12-30 시안)
-   · 768px 이상(PC)에서는 위의 기존 카드 스타일을 그대로 사용한다. (이 블록은 767.98px 이하에서만 적용)
-   · 2026-12-30: 이 파일은 /franchise/·/listings/request.html 에서도 함께 불러오므로
-     모든 규칙을 body[data-page="index"] 아래로 스코핑해 다른 페이지(.grid·.empty·.card 등)에 간섭하지 않게 했다.
-   · HTML·JS 마크업 변경 없이, 모바일에서만 CSS Grid로
-     왼쪽 둥근 정사각형 썸네일 + 오른쪽 4줄(종류·매물번호 / 가격 / 한줄 스펙 / 제목)로 재배치한다.
+   매물 리스트 — 당근부동산형 초깔끔 리스트 (2027-01-02 대표님 지시)
+   · 회색 바탕·테두리·그림자 박스 카드 제거 → 흰 배경 + 얇은 가로 구분선(1px #EEF2F6)
+   · 왼쪽 정사각 사진(모바일 108px · PC 116px, radius 12px) + 오른쪽 딱 4줄
+     1줄: 조용한 분류명(13px #64748B, 알약 배경 없음) + 작은 담백한 태그 1개(경매 유찰·신건 등)
+     2줄: 굵고 또렷한 한 줄 가격(17~18px · 800 · #0F172A) — '보증금 300 / 월세 38만원'
+     3줄: 한 줄 스펙(13.5px #475569) — '가좌동 · 전용 23㎡(약 7평) · 3층'
+     4줄: 따옴표 한 줄 제목(13.5px #64748B · 말줄임)
+   · 사진 위 상태 배지 오버레이 제거 (사진이 2장 이상일 때만 우하단 📷 N 배지)
+   · 이 파일은 /franchise/·request.html 도 함께 불러오므로 모든 규칙을
+     body[data-page="index"] 아래로 스코핑해 다른 페이지(.grid·.empty·.card 등)에 간섭하지 않는다.
    ========================================================================== */
-@media (max-width: 767.98px) {
-  /* 이 구역만 좌우 여백을 살짝 줄여 오른쪽 정보 칸에 여유를 준다 */
-  body[data-page="index"] .listings .wrap {
-    padding: 0 14px;
-  }
 
-  /* 필터 칩 5개(전체 | 원·투룸 | 상가 | 건물·토지 | 경매) — 모바일에서도 한 줄에 들어가게 컴팩트하게 */
-  body[data-page="index"] .filter-row {
-    flex-wrap: nowrap;
-    gap: 5px;
-    margin-top: 12px;
-  }
+body[data-page="index"] .listings {
+  background: #fff;
+  padding: 22px 0 56px;
+}
 
-  body[data-page="index"] .chip {
-    flex: 1 1 auto;
-    min-height: 40px;
-    padding: 0 9px;
-    font-size: 13px;
-    letter-spacing: -0.03em;
-    white-space: nowrap;
-  }
+body[data-page="index"] .listings .wrap {
+  padding: 0 16px;
+}
 
-  /* 목록 전체를 구분선으로만 나뉜 흰색 카드 리스트 한 덩어리로 */
-  body[data-page="index"] .grid {
-    display: block;
-    margin-top: 14px;
-    background: #fff;
-    border: 1px solid #e7ecf3;
-    border-radius: 16px;
-    overflow: hidden;
-    box-shadow: 0 8px 26px rgba(11, 37, 69, 0.06);
-  }
+/* ---------- 목록 상단: 매물 목록 / 총 N건 / 정렬 — 더 담백하고 얇게 ---------- */
+body[data-page="index"] .list-head {
+  align-items: center;
+  gap: 8px 12px;
+}
 
+body[data-page="index"] .list-head h2 {
+  color: #0F172A;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+body[data-page="index"] .list-summary {
+  margin-top: 2px;
+  color: #94A3B8;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+body[data-page="index"] .sort-wrap {
+  gap: 6px;
+  color: #94A3B8;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+body[data-page="index"] .sort-wrap select {
+  min-height: 38px;
+  padding: 0 30px 0 12px;
+  border: 1px solid #E8EDF3;
+  border-radius: 10px;
+  background-color: #fff;
+  background-position: right 9px center;
+  background-size: 15px;
+  color: #334155;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+body[data-page="index"] .sample-note {
+  margin: 12px 0 0;
+  padding: 8px 12px;
+  border: 1px solid #EEF2F6;
+  border-radius: 10px;
+  background: #F8FAFC;
+  color: #64748B;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+/* ---------- 필터 칩 5개 — 기존 색 규칙(경매 = 밝은 붉은색, 그림자 없음) 유지 + 여백 넉넉히 ---------- */
+body[data-page="index"] .filter-row {
+  flex-wrap: nowrap;
+  gap: 6px;
+  margin-top: 14px;
+}
+
+body[data-page="index"] .chip {
+  flex: 1 1 auto;
+  min-height: 42px;
+  padding: 0 10px;
+  border: 1px solid #E2E8F0;
+  border-radius: 999px;
+  background: #fff;
+  color: #475569;
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  box-shadow: none;
+}
+
+body[data-page="index"] .chip.is-active {
+  background: var(--navy-900);
+  border-color: var(--navy-900);
+  color: #ffd86b;
+}
+
+/* 경매 칩 — 밝은 붉은색(#ef4444) / 선택(#dc2626) · 흰 글씨 · 그림자 없음 (기존 규칙 그대로) */
+body[data-page="index"] .chip[data-filter="auction"] {
+  background: #ef4444;
+  border-color: #ef4444;
+  color: #fff;
+  box-shadow: none !important;
+}
+
+body[data-page="index"] .chip[data-filter="auction"]:hover {
+  background: #e53e3e;
+  border-color: #e53e3e;
+  box-shadow: none !important;
+}
+
+body[data-page="index"] .chip[data-filter="auction"].is-active,
+body[data-page="index"] .chip[data-filter="auction"].is-active:hover {
+  background: #dc2626;
+  border-color: #dc2626;
+  color: #fff;
+  box-shadow: none !important;
+}
+
+/* ---------- 목록 — 카드 박스 없이 흰 배경 + 얇은 구분선 ---------- */
+body[data-page="index"] .grid {
+  display: block;
+  margin-top: 6px;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  overflow: visible;
+  box-shadow: none;
+}
+
+body[data-page="index"] .card {
+  --thumb: 108px;
+  --gap: 14px;
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--thumb) minmax(0, 1fr);
+  column-gap: var(--gap);
+  align-items: start;
+  padding: 17px 0;
+  border: 0;
+  border-radius: 0;
+  background: #fff;
+  box-shadow: none;
+  overflow: visible;
+  transition: background 0.15s ease;
+}
+
+body[data-page="index"] .card + .card {
+  border-top: 1px solid #EEF2F6;
+}
+
+body[data-page="index"] .card:hover {
+  transform: none;
+  background: #FAFBFC;
+  box-shadow: none;
+}
+
+body[data-page="index"] .card:active {
+  background: #F5F7FA;
+}
+
+body[data-page="index"] .card.is-done {
+  box-shadow: none;
+}
+
+body[data-page="index"] .card-hit {
+  border-radius: 0;
+}
+
+/* 왼쪽: 정사각 사진 (radius 12px). 사진이 없으면 분류 색 타일 + 아이콘 */
+body[data-page="index"] .card-media {
+  position: relative;
+  grid-column: 1;
+  width: var(--thumb);
+  height: var(--thumb);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--c1, #0b2545) 0%, var(--c2, #12335f) 100%);
+}
+
+body[data-page="index"] .card-media > img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+body[data-page="index"] .card-icon {
+  position: static;
+  top: auto;
+  right: auto;
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  color: #fff;
+  opacity: 1;
+  pointer-events: none;
+}
+
+body[data-page="index"] .card-icon .ic {
+  width: 100%;
+  height: 100%;
+  stroke-width: 1.5;
+}
+
+/* 경매(auction) 사진 없는 카드 — 골드 법원 기둥 건물 + 흰색 굵은 '경매' / '공매' */
+body[data-page="index"] .card-media.cat-auction .card-icon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  width: auto;
+  height: auto;
+  filter: none;
+}
+
+body[data-page="index"] .card-media.cat-auction .card-icon .auction-court {
+  width: 34px;
+  height: 30px;
+}
+
+body[data-page="index"] .card-media.cat-auction .card-icon .auction-court-label {
+  font-size: 12.5px;
+  letter-spacing: 0.04em;
+}
+
+/* 사진 개수 배지 — 사진 2장 이상일 때만 우하단에 아주 작게 (전화 아이콘 아님) */
+body[data-page="index"] .card-photocount {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px 6px 2px 4px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.6);
+  color: #fff;
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+
+body[data-page="index"] .card-photocount .ic {
+  display: block;
+  width: 12px;
+  height: 12px;
+}
+
+/* ---------- 오른쪽: 딱 4줄 ---------- */
+body[data-page="index"] .card-body {
+  grid-column: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  flex: initial;
+  gap: 0;
+  align-self: center;
+  min-width: 0;
+  padding: 0;
+}
+
+/* 1줄: 조용한 분류명 + 작은 태그 1개 */
+body[data-page="index"] .card-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  margin: 0 0 1px;
+}
+
+body[data-page="index"] .card-kicker {
+  margin: 0;
+  color: #64748B;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+body[data-page="index"] .card-tag {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: #F1F5F9;
+  color: #64748B;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+body[data-page="index"] .card-tag.tag-yuchal { background: #FFF3E8; color: #C2410C; }
+body[data-page="index"] .card-tag.tag-sin { background: #EAF3FF; color: #2563EB; }
+body[data-page="index"] .card-tag.tag-bid { background: #E9F9F0; color: #059669; }
+body[data-page="index"] .card-tag.tag-done { background: #F1F5F9; color: #64748B; }
+body[data-page="index"] .card-tag.tag-sample { background: #FFF7E0; color: #946200; }
+
+/* 2줄: 굵고 또렷한 한 줄 가격 */
+body[data-page="index"] .card-price-main {
+  margin: 1px 0 2px;
+  color: #0F172A;
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: -0.025em;
+  white-space: nowrap;
+}
+
+body[data-page="index"] .card-price-main.is-tight {
+  font-size: 15px;
+  letter-spacing: -0.035em;
+}
+
+/* 3줄: 한 줄 스펙 (동 · 면적 · 층) */
+body[data-page="index"] .card-spec {
+  margin: 0;
+  color: #475569;
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 4줄: 따옴표 한 줄 제목 */
+body[data-page="index"] .card-title {
+  position: static;
+  z-index: auto;
+  display: block;
+  margin: 2px 0 0;
+  padding: 0;
+  color: #64748B;
+  font-size: 13.5px;
+  font-weight: 400;
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+  text-shadow: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  -webkit-line-clamp: unset;
+  -webkit-box-orient: initial;
+}
+
+body[data-page="index"] .card.is-done .card-media > img {
+  filter: grayscale(0.8) brightness(0.94);
+}
+
+body[data-page="index"] .card.is-done .card-price-main {
+  color: #94A3B8;
+}
+
+body[data-page="index"] .card.is-done .card-title {
+  color: #94A3B8;
+}
+
+/* 빈 결과 — 같은 톤으로 얇게 */
+body[data-page="index"] .empty {
+  margin-top: 8px;
+  border: 1px solid #EEF2F6;
+  border-radius: 16px;
+  background: #FAFBFC;
+}
+
+/* 아주 좁은 화면(374px 이하) */
+@media (max-width: 374px) {
   body[data-page="index"] .card {
-    --thumb: 104px;
-    --pad: 11px;
-    --gap: 11px;
-    position: relative;
-    display: grid;
-    grid-template-columns: var(--thumb) var(--gap) auto minmax(0, 1fr);
-    grid-template-rows: auto auto auto minmax(0, 1fr);
-    row-gap: 2px;
-    column-gap: 0;
-    align-items: start;
-    align-content: start;
-    padding: var(--pad);
-    border: 0;
-    border-radius: 0;
-    background: #fff;
-    box-shadow: none;
-    overflow: visible;
-    transition: none;
+    --thumb: 96px;
+    --gap: 12px;
+    padding: 15px 0;
   }
-
-  body[data-page="index"] .card + .card {
-    border-top: 1px solid #e9eef5;
+  body[data-page="index"] .filter-row {
+    gap: 4px;
   }
-
-  body[data-page="index"] .card:hover {
-    transform: none;
-    box-shadow: none;
-  }
-
-  body[data-page="index"] .card:active {
-    background: #f7f9fc;
-  }
-
-  body[data-page="index"] .card.is-done {
-    box-shadow: none;
-  }
-
-  /* 카드 안쪽 래퍼를 상자에서 풀어 그리드 자식으로 바로 배치 */
-  body[data-page="index"] .card-media,
-  body[data-page="index"] .card-body,
-  body[data-page="index"] .card-meta {
-    display: contents;
-  }
-
-  /* 왼쪽: 둥근 정사각형 썸네일 (사진이 없을 때는 분류 색 타일 + 아이콘) */
-  body[data-page="index"] .card-media > img,
-  body[data-page="index"] .card-icon {
-    position: static;
-    grid-column: 1;
-    grid-row: 1 / span 4;
-    align-self: start;
-    width: var(--thumb);
-    height: var(--thumb);
-    border-radius: 12px;
-  }
-
-  body[data-page="index"] .card-media > img {
-    display: block;
-    object-fit: cover;
-  }
-
-  body[data-page="index"] .card-icon {
-    display: grid;
-    place-items: center;
-    padding: 24px;
-    background: linear-gradient(135deg, var(--c1, #0b2545) 0%, var(--c2, #12335f) 100%);
-    color: #fff;
-    opacity: 1;
-  }
-
-  body[data-page="index"] .card-icon .ic {
-    width: 100%;
-    height: 100%;
-    stroke-width: 1.4;
-  }
-
-  /* 경매(auction) 카드 썸네일 — 골드 법원 기둥 건물 + 흰색 굵은 '경매' / '공매'
-     (2026-12-31 대표님 지시로 우하단 원형 전화 버튼을 삭제해 썸네일 정중앙에 배치) */
-  body[data-page="index"] .card-media.cat-auction .card-icon {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 2px;
-    padding: 0;
-    color: #fff;
-    opacity: 1;
-    filter: none;
-  }
-
-  body[data-page="index"] .card-media.cat-auction .card-icon .auction-court {
-    width: 36px;
-    height: 32px;
-  }
-
-  body[data-page="index"] .card-media.cat-auction .card-icon .auction-court-label {
-    font-size: 13.5px;
-    letter-spacing: 0.04em;
-  }
-
-  body[data-page="index"] .card-scrim {
-    display: none;
-  }
-
-  /* 상태 배지(신규·급매·거래완료·[예시]) — 썸네일 왼쪽 위에 작게 겹침 */
-  body[data-page="index"] .card-badges {
-    position: relative;
-    grid-column: 1;
-    grid-row: 1;
-    align-self: start;
-    justify-self: start;
-    z-index: 2;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 3px;
-    max-width: calc(var(--thumb) - 12px);
-    margin: 6px 0 0 6px;
-  }
-
-  body[data-page="index"] .card-badges .badge {
-    padding: 1px 5px;
-    border-radius: 5px;
-    font-size: 9.5px;
-    line-height: 1.5;
-    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
-  }
-
-  /* 1줄: 매물 종류(왼쪽) + 매물번호 골드 배지(오른쪽 끝) */
-  body[data-page="index"] .card-meta .m-cat {
-    grid-column: 3;
-    grid-row: 1;
-    justify-self: start;
-    max-width: 100%;
-    padding: 1px 6px;
-    border-radius: 6px;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    font-size: 11px;
-    line-height: 1.5;
-  }
-
-  body[data-page="index"] .card-meta .m-id {
-    grid-column: 4;
-    grid-row: 1;
-    justify-self: end;
-    align-self: center;
-    margin-left: 6px;
-    padding: 1px 5px 2px;
-    font-size: 10.5px;
-  }
-
-  body[data-page="index"] .card-meta .m-id .m-id-k {
-    font-size: 9.5px;
-  }
-
-  body[data-page="index"] .card-meta .m-id .m-id-v {
-    font-size: 10px;
-  }
-
-  /* 2줄: 굵은 가격 */
-  body[data-page="index"] .card-price {
-    grid-column: 3 / 5;
-    grid-row: 2;
-    gap: 0;
-    margin-top: 1px;
-  }
-
-  body[data-page="index"] .price-top {
-    font-size: 16.5px;
-    line-height: 1.28;
-  }
-
-  body[data-page="index"] .price-sub {
-    font-size: 12px;
-    line-height: 1.38;
-    font-weight: 800;
-  }
-
-  /* 3줄: 한 줄 스펙 — 동(지역) · 전용면적·층, 넘치면 말줄임 */
-  body[data-page="index"] .card-meta .m-region {
-    grid-column: 3;
-    grid-row: 3;
-    justify-self: start;
-    max-width: 74px;
-    margin-right: 4px;
-    padding: 0;
-    border-radius: 0;
-    background: transparent;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    color: #5a6c82;
-    font-size: 10.5px;
-    font-weight: 600;
-    line-height: 1.5;
-  }
-
-  body[data-page="index"] .card-area {
-    grid-column: 4;
-    grid-row: 3;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    color: #5a6c82;
-    font-size: 11px;
-    line-height: 1.45;
-  }
-
-  body[data-page="index"] .card-area::before {
-    content: "·";
-    margin-right: 3px;
-    color: #9aa9bb;
-  }
-
-  /* 4줄: 제목(한 줄 코멘트) — 최대 2줄 */
-  body[data-page="index"] .card-title {
-    grid-column: 3 / 5;
-    grid-row: 4;
-    margin: 1px 0 0;
-    padding: 0;
-    color: #3f5268;
+  body[data-page="index"] .chip {
+    padding: 0 7px;
     font-size: 12.5px;
-    font-weight: 600;
-    line-height: 1.45;
-    letter-spacing: -0.01em;
-    text-shadow: none;
-    -webkit-line-clamp: 2;
+    letter-spacing: -0.04em;
   }
-
-  body[data-page="index"] .card-hit {
-    border-radius: 0;
+  body[data-page="index"] .card-price-main {
+    font-size: 16px;
   }
-
-  /* v4: 썸네일 우하단 사진 개수 배지(카메라 + 숫자 · 사진 2장 이상일 때만) — 전화 아이콘 아님 */
-  body[data-page="index"] .card-photocount {
-    position: absolute;
-    left: calc(var(--pad) + var(--thumb) - 6px);
-    top: calc(var(--pad) + var(--thumb) - 6px);
-    transform: translate(-100%, -100%);
-    z-index: 3;
-    display: inline-flex;
-    align-items: center;
-    gap: 2px;
-    padding: 2px 6px 2px 4px;
-    border-radius: 999px;
-    background: rgba(7, 26, 51, 0.72);
-    color: #fff;
-    font-size: 10.5px;
-    font-weight: 800;
-    line-height: 1.2;
-    font-variant-numeric: tabular-nums;
-    pointer-events: none;
+  body[data-page="index"] .card-price-main.is-tight {
+    font-size: 14px;
   }
-
-  body[data-page="index"] .card-photocount .ic {
-    display: block;
-    width: 12px;
-    height: 12px;
-  }
-
-  body[data-page="index"] .card-photocount b {
-    font-weight: 800;
-  }
-
-  /* 아주 좁은 화면(374px 이하): 매물번호 배지의 '매물번호' 글자를 줄이고 스펙 글자를 한 단계 축소 */
-  @media (max-width: 374px) {
-    body[data-page="index"] .listings .wrap {
-      padding: 0 12px;
-    }
-    body[data-page="index"] .card {
-      --pad: 10px;
-      --gap: 10px;
-    }
-    body[data-page="index"] .card-meta .m-id-k {
-      display: none;
-    }
-    body[data-page="index"] .card-meta .m-cat {
-      font-size: 10.5px;
-    }
-    body[data-page="index"] .card-meta .m-region {
-      font-size: 10px;
-    }
-    body[data-page="index"] .card-area {
-      font-size: 10.5px;
-    }
-    body[data-page="index"] .filter-row {
-      gap: 4px;
-    }
-    body[data-page="index"] .chip {
-      padding: 0 7px;
-      font-size: 12px;
-      letter-spacing: -0.04em;
-    }
+  body[data-page="index"] .card-spec,
+  body[data-page="index"] .card-title {
+    font-size: 12.5px;
   }
 }
 
 /* ==========================================================================
-   PC(768px 이상) 매물 리스트 — 모바일 당근부동산형 가로 카드 스타일을 PC 비율로 확장
-   · 2026-12-30 대표님 지시: "휴대폰 스타일로. PC도" — 모바일 /listings/ 가로 리스트(044c4da)와
-     같은 1열 가로 리스트(왼쪽 둥근 정사각형 썸네일 + 오른쪽 4줄)를
-     PC에서도 사용한다.
-   · 모든 규칙을 body[data-page="index"] 아래로 스코핑해 /franchise/·/listings/request.html 에는
-     전혀 간섭하지 않는다.
-   · 22건(경매 16건 포함)이 한눈에 훑기 좋도록 2열 대신 모바일과 같은 1열 리스트로 두고,
-     목록 영역(.listings .wrap)만 max-width 960px 로 묶어 시선 이동 거리를 짧게 유지한다.
+   PC(768px 이상) — 같은 4줄 가로 리스트를 중앙 컨테이너(880px) 안에서 넓게
    ========================================================================== */
 @media (min-width: 768px) {
-  /* 목록 영역만 읽기 편한 폭(960px, 좌우 여백 40px 제외 880px)으로 가운데 정렬 */
-  body[data-page="index"] .listings .wrap {
-    max-width: 960px;
+  body[data-page="index"] .listings {
+    padding: 30px 0 72px;
   }
 
-  /* 목록 전체를 구분선으로만 나뉜 흰색 카드 리스트 한 덩어리로 */
+  body[data-page="index"] .listings .wrap {
+    max-width: 880px;
+    padding: 0 28px;
+  }
+
+  body[data-page="index"] .list-head h2 {
+    font-size: 21px;
+  }
+
+  body[data-page="index"] .list-summary {
+    font-size: 13px;
+  }
+
+  body[data-page="index"] .sort-wrap select {
+    min-height: 40px;
+    padding: 0 32px 0 14px;
+    font-size: 13.5px;
+  }
+
+  body[data-page="index"] .sample-note {
+    margin-top: 14px;
+    padding: 9px 14px;
+    font-size: 12.5px;
+  }
+
+  body[data-page="index"] .filter-row {
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+  }
+
+  body[data-page="index"] .chip {
+    flex: 0 0 auto;
+    min-height: 42px;
+    padding: 0 18px;
+    font-size: 14px;
+    letter-spacing: -0.01em;
+  }
+
   body[data-page="index"] .grid {
-    display: block;
-    margin-top: 18px;
-    background: #fff;
-    border: 1px solid #e7ecf3;
-    border-radius: 18px;
-    overflow: hidden;
-    box-shadow: 0 10px 30px rgba(11, 37, 69, 0.07);
+    margin-top: 8px;
   }
 
   body[data-page="index"] .card {
-    --thumb: 132px;
-    --pad: 16px;
-    --gap: 20px;
-    position: relative;
-    display: grid;
-    grid-template-columns: var(--thumb) var(--gap) 104px minmax(0, 1fr);
-    /* 2026-12-31: 3줄 스펙을 '지역(3행) / 면적·층·입찰일(4행)' 두 줄로 나눠 지역명이 104px 칸에서 잘리지 않게 한다 */
-    grid-template-rows: auto auto auto auto minmax(0, 1fr);
-    row-gap: 3px;
-    column-gap: 0;
-    align-items: start;
-    align-content: start;
-    padding: var(--pad);
-    border: 0;
-    border-radius: 0;
-    background: #fff;
-    box-shadow: none;
-    overflow: visible;
-    transition: background 0.15s ease;
-  }
-
-  body[data-page="index"] .card + .card {
-    border-top: 1px solid #e9eef5;
-  }
-
-  body[data-page="index"] .card:hover {
-    transform: none;
-    background: #f8fafd;
-    box-shadow: none;
-  }
-
-  body[data-page="index"] .card:active {
-    background: #f3f6fb;
-  }
-
-  body[data-page="index"] .card.is-done {
-    box-shadow: none;
-  }
-
-  /* 카드 안쪽 래퍼를 상자에서 풀어 그리드 자식으로 바로 배치 */
-  body[data-page="index"] .card-media,
-  body[data-page="index"] .card-body,
-  body[data-page="index"] .card-meta {
-    display: contents;
-  }
-
-  /* 왼쪽: 둥근 정사각형 썸네일 (사진이 없을 때는 분류 색 타일 + 아이콘) */
-  body[data-page="index"] .card-media > img,
-  body[data-page="index"] .card-icon {
-    position: static;
-    grid-column: 1;
-    grid-row: 1 / span 5;
-    align-self: start;
-    width: var(--thumb);
-    height: var(--thumb);
-    border-radius: 14px;
-  }
-
-  body[data-page="index"] .card-media > img {
-    display: block;
-    object-fit: cover;
+    --thumb: 116px;
+    --gap: 22px;
+    padding: 20px 0;
   }
 
   body[data-page="index"] .card-icon {
-    display: grid;
-    place-items: center;
-    padding: 30px;
-    background: linear-gradient(135deg, var(--c1, #0b2545) 0%, var(--c2, #12335f) 100%);
-    color: #fff;
-    opacity: 1;
-  }
-
-  body[data-page="index"] .card-icon .ic {
-    width: 100%;
-    height: 100%;
-    stroke-width: 1.4;
-  }
-
-  /* 경매(auction) 카드 썸네일 — 골드 법원 기둥 건물 + 흰색 굵은 '경매' / '공매'
-     (2026-12-31 대표님 지시로 우하단 원형 전화 버튼을 삭제해 썸네일 정중앙에 배치) */
-  body[data-page="index"] .card-media.cat-auction .card-icon {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 3px;
-    padding: 0;
-    color: #fff;
-    opacity: 1;
-    filter: none;
+    width: 58px;
+    height: 58px;
   }
 
   body[data-page="index"] .card-media.cat-auction .card-icon .auction-court {
-    width: 46px;
-    height: 41px;
+    width: 38px;
+    height: 34px;
   }
 
   body[data-page="index"] .card-media.cat-auction .card-icon .auction-court-label {
-    font-size: 16px;
-    letter-spacing: 0.04em;
-  }
-
-  body[data-page="index"] .card-scrim {
-    display: none;
-  }
-
-  /* 상태 배지(신규·급매·거래완료·유찰·신건·[예시]) — 썸네일 왼쪽 위에 작게 겹침 */
-  body[data-page="index"] .card-badges {
-    position: relative;
-    grid-column: 1;
-    grid-row: 1;
-    align-self: start;
-    justify-self: start;
-    z-index: 2;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 4px;
-    max-width: calc(var(--thumb) - 16px);
-    margin: 8px 0 0 8px;
-  }
-
-  body[data-page="index"] .card-badges .badge {
-    padding: 2px 7px;
-    border-radius: 6px;
-    font-size: 11px;
-    line-height: 1.5;
-    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
-  }
-
-  /* 1줄: 매물 종류(왼쪽) + 매물번호 골드 배지(오른쪽 끝) */
-  body[data-page="index"] .card-meta .m-cat {
-    grid-column: 3;
-    grid-row: 1;
-    justify-self: start;
-    max-width: 100%;
-    padding: 2px 8px;
-    border-radius: 7px;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    font-size: 12.5px;
-    line-height: 1.5;
-  }
-
-  body[data-page="index"] .card-meta .m-id {
-    grid-column: 4;
-    grid-row: 1;
-    justify-self: end;
-    align-self: center;
-    margin-left: 8px;
-    padding: 2px 7px 3px;
-    font-size: 12px;
-  }
-
-  body[data-page="index"] .card-meta .m-id .m-id-k {
-    font-size: 10.5px;
-  }
-
-  body[data-page="index"] .card-meta .m-id .m-id-v {
-    font-size: 11.5px;
-  }
-
-  /* 2줄: 굵은 가격 · 최저가 */
-  body[data-page="index"] .card-price {
-    grid-column: 3 / 5;
-    grid-row: 2;
-    gap: 0;
-    margin-top: 2px;
-  }
-
-  body[data-page="index"] .price-top {
-    font-size: 22px;
-    line-height: 1.28;
-  }
-
-  body[data-page="index"] .price-sub {
     font-size: 14px;
-    line-height: 1.4;
-    font-weight: 800;
   }
 
-  /* 3줄: 동(지역) — 104px 좁은 칸을 벗어나 가격·제목과 같은 전체 폭(3~4열)을 쓴다.
-     실제 데이터 최대 폭(약 193px)이 전체 폭(약 696px) 안에 여유 있게 들어가고,
-     혹시 더 긴 주소가 와도 칸 밖으로 넘치지 않도록 말줄임 안전망은 유지한다. */
-  body[data-page="index"] .card-meta .m-region {
-    grid-column: 3 / 5;
-    grid-row: 3;
-    justify-self: start;
-    max-width: 100%;
-    margin-right: 0;
-    padding: 0;
-    border-radius: 0;
-    background: transparent;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    color: #5a6c82;
-    font-size: 12px;
-    font-weight: 600;
-    line-height: 1.5;
-  }
-
-  /* 4줄: 한 줄 스펙 — 전용면적·층·입찰일. 지역 줄 아래 전체 폭을 쓰고 넘치면 끝에서 말줄임 */
-  body[data-page="index"] .card-area {
-    grid-column: 3 / 5;
-    grid-row: 4;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    color: #5a6c82;
-    font-size: 12.5px;
-    line-height: 1.45;
-  }
-
-  /* 줄이 바뀌었으니 맨 앞 구분점(·)은 뺀다 */
-  body[data-page="index"] .card-area::before {
-    content: none;
-    margin: 0;
-  }
-
-  /* 5줄: 제목(한 줄 코멘트) — 최대 2줄 */
-  body[data-page="index"] .card-title {
-    grid-column: 3 / 5;
-    grid-row: 5;
-    margin: 2px 0 0;
-    padding: 0;
-    color: #3f5268;
-    font-size: 15px;
-    font-weight: 600;
-    line-height: 1.48;
-    letter-spacing: -0.01em;
-    text-shadow: none;
-    -webkit-line-clamp: 2;
-  }
-
-  /* v4: 썸네일 우하단 사진 개수 배지(카메라 + 숫자 · 사진 2장 이상일 때만) */
   body[data-page="index"] .card-photocount {
-    position: absolute;
-    left: calc(var(--pad) + var(--thumb) - 8px);
-    top: calc(var(--pad) + var(--thumb) - 8px);
-    transform: translate(-100%, -100%);
-    z-index: 3;
-    display: inline-flex;
-    align-items: center;
-    gap: 3px;
-    padding: 3px 8px 3px 6px;
-    border-radius: 999px;
-    background: rgba(7, 26, 51, 0.72);
-    color: #fff;
-    font-size: 12px;
-    font-weight: 800;
-    line-height: 1.2;
-    font-variant-numeric: tabular-nums;
-    pointer-events: none;
+    right: 7px;
+    bottom: 7px;
+    padding: 2px 7px 2px 5px;
+    font-size: 11px;
   }
 
   body[data-page="index"] .card-photocount .ic {
-    display: block;
-    width: 14px;
-    height: 14px;
+    width: 13px;
+    height: 13px;
   }
 
-  body[data-page="index"] .card-photocount b {
-    font-weight: 800;
+  body[data-page="index"] .card-head {
+    gap: 7px;
   }
 
-  body[data-page="index"] .card-hit {
-    border-radius: 0;
+  body[data-page="index"] .card-tag {
+    padding: 2px 8px;
+    border-radius: 7px;
+    font-size: 11.5px;
+  }
+
+  body[data-page="index"] .card-price-main {
+    font-size: 18px;
+  }
+
+  body[data-page="index"] .card-price-main.is-tight {
+    font-size: 16px;
+  }
+
+  body[data-page="index"] .card-title {
+    margin-top: 3px;
   }
 }
