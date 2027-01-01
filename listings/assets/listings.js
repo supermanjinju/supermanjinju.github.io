@@ -370,16 +370,6 @@
     return s;
   }
 
-  /* 글자 폭 어림값 — 한글·전각 2, 숫자·기호 1 (가격 줄이 길면 CSS 로 살짝 줄인다) */
-  function textWeight(s) {
-    var w = 0;
-    s = String(s || '');
-    for (var i = 0; i < s.length; i++) {
-      w += (s.charCodeAt(i) >= 0x1100) ? 2 : 1;
-    }
-    return w;
-  }
-
   /* 지역명 — '진주시 ' 접두어를 떼어 짧게. 경매·공매는 동·면 이름만('평거동'). */
   function regionLine(l) {
     var r = String(l.region || '').trim();
@@ -484,7 +474,9 @@
       }
       out = out.replace(/\s+/g, ' ').trim();
     }
-    return { text: out || '가격 문의', tight: textWeight(out) > 24 };
+    /* 2027-01-02 대표님 지시: 가격이 길든 짧든 모든 카드 가격 줄 글씨 크기를 완전히 똑같이 통일한다
+       (예전 is-tight 처럼 긴 가격만 작아 보이던 축소 로직 제거). */
+    return { text: out || '가격 문의' };
   }
 
   /* 목록 1줄 끝의 작은 담백한 태그 1개 — 경매·공매는 유찰 N회·신건, 일반은 거래완료·[예시]만 */
@@ -512,6 +504,11 @@
     var photoCountBadge = photos.length > 1
       ? '<span class="card-photocount" aria-label="사진 ' + photos.length + '장">' + CAMERA_SVG + '<b>' + photos.length + '</b></span>'
       : '';
+    /* 2027-01-02 대표님 지시("사진에 hot표시할수있음 좋겠음"): 급매·추천(hot) 일반 매물만 사진 좌상단에 빨간 HOT 배지.
+       경매·공매(auction)는 내부적으로 '유찰' 표시에 status==='hot'을 쓰므로 제외한다. */
+    var hotBadge = (l.status === 'hot' && l.category !== 'auction')
+      ? '<span class="card-hot" aria-label="급매 · 추천">HOT</span>'
+      : '';
     var rawTitle = String(l.title || '제목 없음');
     var title = S.esc(rawTitle);
     var catLabel = S.esc(am ? am.label : c.label);
@@ -527,6 +524,7 @@
           (photo
             ? '<img src="' + photo + '" alt="" loading="lazy">'
             : '<span class="card-icon">' + S.tileIcon(c.icon, am ? am.key : '') + '</span>') +
+          hotBadge +
           photoCountBadge +
         '</div>' +
         '<div class="card-body">' +
@@ -534,7 +532,7 @@
             '<span class="card-kicker">' + catLabel + '</span>' +
             (tag ? '<span class="card-tag ' + tag.cls + '">' + S.esc(tag.text) + '</span>' : '') +
           '</div>' +
-          '<p class="card-price-main' + (price.tight ? ' is-tight' : '') + '">' + S.esc(price.text) + '</p>' +
+          '<p class="card-price-main">' + S.esc(price.text) + '</p>' +
           (spec ? '<p class="card-spec">' + S.esc(spec) + '</p>' : '') +
           '<p class="card-title">“' + title + '”</p>' +
         '</div>' +

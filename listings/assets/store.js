@@ -125,9 +125,25 @@
       '<rect x="6" y="50" width="52" height="4.5" rx="1.5" fill="#FFD43B"/>' +
     '</svg>';
 
+  /* 공매(온비드) 타일 전용 — 굵고 선명한 골드 법봉(gavel) + 받침대(sound block) (2027-01-02 대표님 지시)
+     · 경매(법원 경매)는 위의 골드 법원 기둥 건물 그대로, 공매(온비드 공매)만 이 법봉으로 바꿔
+       40px 안팎의 작은 타일에서도 한눈에 '법봉'으로 알아보게 한다.
+     · 받침대 두 단(밝은 골드 #FFD43B + 아래 #F0C65B) 위에 45도로 기울인 머리(#FFD43B)·자루(#F0C65B) */
+  var AUCTION_GAVEL_SVG =
+    '<svg class="auction-court auction-gavel" viewBox="0 0 64 64" fill="none" aria-hidden="true" focusable="false">' +
+      '<rect x="9" y="54" width="46" height="7" rx="3" fill="#F0C65B"/>' +
+      '<rect x="19" y="47" width="26" height="7" rx="2" fill="#FFD43B"/>' +
+      '<g transform="translate(21 17) rotate(-45)">' +
+        '<rect x="-4" y="5" width="8" height="26" rx="4" fill="#F0C65B"/>' +
+        '<rect x="-18" y="-9" width="36" height="18" rx="5" fill="#FFD43B"/>' +
+      '</g>' +
+    '</svg>';
+
   function auctionTile(kindKey) {
     var k = AUCTION_KINDS[kindKey] || AUCTION_KINDS.court;
-    return AUCTION_COURT_SVG + '<span class="auction-court-label">' + esc(k.tile) + '</span>';
+    /* 공매(public)만 골드 법봉, 법원 경매(court)는 골드 법원 건물 */
+    var art = (k.key === 'public') ? AUCTION_GAVEL_SVG : AUCTION_COURT_SVG;
+    return art + '<span class="auction-court-label">' + esc(k.tile) + '</span>';
   }
 
   /* 분류 타일 아이콘 — 경매는 법원 건물 + '경매'/'공매' 조합, 나머지 분류는 기존 선 아이콘 그대로 */

@@ -386,6 +386,31 @@ textarea.in {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
+/* 10번 상태 표시 — '급매 · 추천' 이 매물판 사진 좌상단에 붙는 빨간 HOT 배지라는 걸 바로 알 수 있게
+   작은 HOT 알약을 같이 보여 준다 (2027-01-02). 좁은 화면에선 자동으로 두 줄로 예쁘게 내려간다. */
+#statusChips .pick[data-status="hot"] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  align-content: center;
+  justify-content: center;
+  gap: 2px 4px;
+  line-height: 1.2;
+}
+
+.pick-hot {
+  display: inline-block;
+  flex: none;
+  padding: 1px 5px;
+  border-radius: 999px;
+  background: #DC2626;
+  color: #fff;
+  font-size: 9.5px;
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: 0.04em;
+}
+
 @media (min-width: 480px) {
   .chips {
     grid-template-columns: repeat(4, minmax(0, 1fr));
