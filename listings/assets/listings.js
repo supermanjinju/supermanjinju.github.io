@@ -11,7 +11,8 @@
   var PAGE_SIZE = 25;
   /* 필터 칩 정의 (2026-12-30 개편: 전체 · 원·투룸 · 상가 · 건물·토지 · 경매)
      - cats: null이면 전체, 배열이면 해당 분류들을 함께 보여 준다.
-     - 'building'/'land'는 2x2 타일 바로가기에서 쓰는 단일 분류 필터(칩은 'building_land'로 묶임). */
+     - 'building'/'land'는 예전 2x2 타일 바로가기에서 쓰던 단일 분류 필터(칩은 'building_land'로 묶임).
+       2027-01-02 타일 섹션 삭제 후에도 주소·호출에서 이 분류 값이 들어올 수 있어 정의는 남겨 둔다. */
   var FILTERS = {
     all: { short: '전체', cats: null },
     room: { short: '원·투룸', cats: ['room'] },
@@ -71,18 +72,21 @@
     });
 
     // 2×2 타일 → 해당 카테고리 필터 + 목록으로 스크롤
-    els.tiles.addEventListener('click', function (e) {
-      var tile = e.target.closest('.tile');
-      if (!tile) return;
-      var cat = tile.getAttribute('data-cat');
-      if (!S.CATS[cat]) return;
-      state.filter = cat;
-      state.query = '';
-      state.page = 1;
-      els.q.value = '';
-      render();
-      scrollToList();
-    });
+    // (2027-01-02 대표님 지시로 타일 섹션 삭제 — #tiles가 없어도 오류가 나지 않게 null-safe)
+    if (els.tiles) {
+      els.tiles.addEventListener('click', function (e) {
+        var tile = e.target.closest('.tile');
+        if (!tile) return;
+        var cat = tile.getAttribute('data-cat');
+        if (!S.CATS[cat]) return;
+        state.filter = cat;
+        state.query = '';
+        state.page = 1;
+        els.q.value = '';
+        render();
+        scrollToList();
+      });
+    }
 
     // 정렬
     els.sort.addEventListener('change', function () {
@@ -202,13 +206,10 @@
     }
   }
 
-  /* 구글 시트 DB가 연결되면(SUPERMAN_DB_URL 입력) 안내 문구를 그에 맞게 교체 */
+  /* 구글 시트 DB가 연결되면(SUPERMAN_DB_URL 입력) 안내 문구를 그에 맞게 교체
+     (2027-01-02: 히어로 아래 '구글 시트 실시간 연동' 배너 삭제 — 푸터 문구만 갱신) */
   function initDbCopy() {
     if (!(S.dbEnabled && S.dbEnabled())) return;
-    var note = document.querySelector('.notice-wrap .preview-note');
-    if (note) {
-      note.innerHTML = '<strong>구글 시트 실시간 연동</strong> <span>이 매물판은 대표님의 구글 시트와 실시간으로 연동됩니다.</span>';
-    }
     var foot = document.querySelector('.foot-note');
     if (foot) foot.textContent = '이 매물판은 대표님의 구글 시트와 실시간으로 연동됩니다.';
   }

@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <link rel="stylesheet" href="assets/common.css?v=6">
-  <link rel="stylesheet" href="assets/listings.css?v=20">
+  <link rel="stylesheet" href="assets/listings.css?v=21">
   <link rel="icon" type="image/png" sizes="192x192" href="../assets/icon-192.png?v=4">
   <link rel="icon" type="image/png" sizes="512x512" href="../assets/icon-512.png?v=4">
 </head>
@@ -84,18 +84,11 @@
       </div>
     </section>
 
-    <!-- 1차 시범 버전 안내 -->
-    <div class="wrap notice-wrap">
-      <p class="preview-note" role="note">
-        <strong>1차 시범 버전</strong>
-        <span>현재는 1차 시범 버전(이 기기 저장)이며, 디자인 확정 후 구글 시트 DB로 모든 고객 폰에 실시간 연동됩니다.</span>
-      </p>
-    </div>
-
-    <!-- 슈퍼맨 간편검색 -->
-    <section class="search-sec wrap" aria-labelledby="searchTitle">
-      <h2 id="searchTitle">슈퍼맨 간편검색</h2>
-      <p class="search-en" aria-hidden="true">SUPERMAN SEARCH</p>
+    <!-- 매물 등록·의뢰 버튼 + 간편검색 입력창 (2027-01-02 대표님 지시: 상단 군더더기 삭제) -->
+    <section class="search-sec wrap" aria-label="매물 등록·의뢰 및 간편검색">
+      <nav class="search-cta" aria-label="매물 등록·의뢰">
+        <a class="cta-register" href="request.html">매물 등록·의뢰</a>
+      </nav>
       <form class="search-box" id="searchForm" role="search" autocomplete="off">
         <label class="sr-only" for="q">매물 검색 — 지역, 매물번호, 제목, 가격 키워드</label>
         <input id="q" name="q" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" placeholder="지역, 매물번호, 월세, 상가 키워드…">
@@ -104,40 +97,6 @@
         </button>
       </form>
       <p class="search-status" id="searchStatus" aria-live="polite" hidden></p>
-      <nav class="search-cta" aria-label="매물 바로가기">
-        <a class="cta-main" href="#listings">매물 전체 보기</a>
-        <a class="cta-register" href="request.html">매물 등록·의뢰</a>
-      </nav>
-    </section>
-
-    <!-- 2×2 컬러 타일 -->
-    <section class="tiles-wrap" aria-label="카테고리 바로가기">
-      <div class="tiles" id="tiles">
-        <button type="button" class="tile tile-room" data-cat="room" aria-label="경상대 원룸 매물 보기">
-          <span class="tile-title">경상대 원룸</span>
-          <span class="tile-line" aria-hidden="true"></span>
-          <span class="tile-sub">원룸 · 1.5룸 · 투룸</span>
-          <span class="tile-more">자세히보기</span>
-        </button>
-        <button type="button" class="tile tile-shop" data-cat="shop" aria-label="상가 · 점포 매물 보기">
-          <span class="tile-title">상가 · 점포</span>
-          <span class="tile-line" aria-hidden="true"></span>
-          <span class="tile-sub">1층 상가 · 카페 · 사무실</span>
-          <span class="tile-more">자세히보기</span>
-        </button>
-        <button type="button" class="tile tile-building" data-cat="building" aria-label="건물 · 다가구 매물 보기">
-          <span class="tile-title">건물 · 다가구</span>
-          <span class="tile-line" aria-hidden="true"></span>
-          <span class="tile-sub">주택 · 상가주택</span>
-          <span class="tile-more">자세히보기</span>
-        </button>
-        <button type="button" class="tile tile-land" data-cat="land" aria-label="토지 · 공장 매물 보기">
-          <span class="tile-title">토지 · 공장</span>
-          <span class="tile-line" aria-hidden="true"></span>
-          <span class="tile-sub">토지 · 창고 · 특수물건</span>
-          <span class="tile-more">자세히보기</span>
-        </button>
-      </div>
     </section>
 
     <!-- 매물 목록 -->
@@ -346,7 +305,7 @@
 
   <script src="assets/db-config.js?v=1"></script>
   <script src="assets/store.js?v=11"></script>
-  <script src="assets/listings.js?v=15"></script>
+  <script src="assets/listings.js?v=16"></script>
   <script src="assets/nav.js?v=1"></script>
   <script>
     // 홈 화면에 추가(PWA): 설치 팝업이 있으면 팝업 실행, 없으면 3줄 안내 창을 엽니다. (메인 홈페이지와 동일)

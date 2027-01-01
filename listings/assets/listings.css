@@ -187,33 +187,19 @@
   letter-spacing: 0.01em;
 }
 
-/* ---------- 슈퍼맨 간편검색 ---------- */
+/* ---------- 매물 등록·의뢰 버튼 + 슈퍼맨 간편검색 입력창 ---------- */
+/* 2027-01-02 대표님 지시: 히어로 바로 아래에 '매물 등록·의뢰'(딥 틸) → 그 아래 검색 입력창만 깔끔하게.
+   '슈퍼맨 간편검색 / SUPERMAN SEARCH' 제목, '매물 전체 보기' 버튼, 2×2 타일은 삭제했다. */
 .search-sec {
-  padding: 32px 0 28px;
+  padding: 24px 0 28px;
   text-align: center;
-}
-
-.search-sec h2 {
-  margin: 0;
-  color: var(--navy-900);
-  font-size: clamp(24px, 5.4vw, 32px);
-  font-weight: 900;
-  letter-spacing: -0.02em;
-}
-
-.search-en {
-  margin: 4px 0 0;
-  color: var(--muted);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.22em;
 }
 
 .search-box {
   display: flex;
   width: calc(100% - 56px);
   max-width: 620px;
-  margin: 16px auto 0;
+  margin: 12px auto 0;
   border: 2px solid var(--navy-900);
   border-radius: 14px;
   background: #fff;
@@ -301,14 +287,13 @@
   cursor: pointer;
 }
 
-/* ---------- 간편검색 창 바로 아래 바로가기 버튼 ---------- */
-/* 매물 전체 보기(골드) + 매물 등록·의뢰(건물·다가구 타일과 같은 딥 틸) 한 줄 반반 */
+/* ---------- 히어로 바로 아래 매물 등록·의뢰 버튼 ---------- */
+/* 딥 틸(예전 건물·다가구 타일 색) · 검색 입력창과 같은 폭(calc(100% - 56px) / 최대 620px) · 가운데 정렬 */
 .search-cta {
   display: flex;
-  gap: 10px;
   width: calc(100% - 56px);
   max-width: 620px;
-  margin: 14px auto 0;
+  margin: 0 auto;
 }
 
 .search-cta a {
@@ -317,11 +302,11 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 50px;
+  min-height: 52px;
   padding: 0 10px;
   border-radius: 999px;
   font-weight: 800;
-  font-size: 15px;
+  font-size: 15.5px;
   letter-spacing: -0.01em;
   text-decoration: none;
   white-space: nowrap;
@@ -330,16 +315,6 @@
 
 .search-cta a:active {
   transform: scale(0.98);
-}
-
-.search-cta .cta-main {
-  background: var(--gold);
-  color: var(--navy-900);
-  box-shadow: 0 8px 20px rgba(200, 162, 74, 0.34);
-}
-
-.search-cta .cta-main:hover {
-  background: #d8b45c;
 }
 
 .search-cta .cta-register {
@@ -353,154 +328,13 @@
   filter: brightness(1.08);
 }
 
-/* ---------- 2×2 컬러 타일 ---------- */
-.tiles-wrap {
-  max-width: 1180px;
-  margin: 0 auto;
-}
-
-.tiles {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0;
-}
-
-.tile {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  min-height: clamp(168px, 26vw, 228px);
-  padding: 22px 10px 20px;
-  border: 0;
-  border-radius: 0;
-  background: var(--tile-bg);
-  color: #fff;
-  font-family: inherit;
-  text-align: center;
-  cursor: pointer;
-  transition: filter 0.18s ease;
-}
-
-.tile-room {
-  --tile-bg: radial-gradient(130% 130% at 0% 0%, #1a3f70 0%, #0b2545 62%);
-  --pill-bg: #ffffff;
-  --pill-fg: #0b2545;
-}
-
-.tile-shop {
-  --tile-bg: radial-gradient(130% 130% at 0% 0%, #1e63a4 0%, #0f4c81 62%);
-  --pill-bg: #ffffff;
-  --pill-fg: #0b2545;
-}
-
-.tile-building {
-  --tile-bg: radial-gradient(130% 130% at 0% 0%, #23889d 0%, #16697a 62%);
-  --pill-bg: #ffffff;
-  --pill-fg: #0b2545;
-}
-
-.tile-land {
-  --tile-bg: radial-gradient(130% 130% at 0% 0%, #cc9d40 0%, #b5892e 62%);
-  --pill-bg: #ffffff;
-  --pill-fg: #0b2545;
-}
-
-.tile::before,
-.tile::after {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  pointer-events: none;
-}
-
-.tile::before {
-  top: -38px;
-  right: -30px;
-  width: 124px;
-  height: 124px;
-}
-
-.tile::after {
-  bottom: -46px;
-  left: -34px;
-  width: 116px;
-  height: 116px;
-  border-color: rgba(255, 255, 255, 0.2);
-}
-
-.tile:hover {
-  filter: brightness(1.06);
-}
-
-.tile:active .tile-more {
-  transform: scale(0.97);
-}
-
-.tile-title {
-  margin: 0;
-  font-size: clamp(19px, 4.9vw, 27px);
-  font-weight: 900;
-  letter-spacing: -0.02em;
-  line-height: 1.25;
-  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
-}
-
-.tile-line {
-  width: 44px;
-  height: 3px;
-  border-radius: 99px;
-  background: rgba(255, 255, 255, 0.92);
-}
-
-.tile-sub {
-  margin: 2px 0 0;
-  font-size: clamp(11.5px, 2.9vw, 14px);
-  font-weight: 600;
-  color: rgba(255, 255, 255, 0.86);
-  letter-spacing: -0.01em;
-}
-
-.tile-more {
-  margin-top: 10px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 44px;
-  padding: 0 22px;
-  border-radius: 999px;
-  background: var(--pill-bg);
-  color: var(--pill-fg);
-  font-size: 14.5px;
-  font-weight: 800;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
-  transition: transform 0.15s ease;
-}
-
 @media (min-width: 768px) {
-  .tiles-wrap {
-    padding: 0 24px;
+  .search-sec {
+    padding: 32px 0 34px;
   }
-  .tiles {
-    border-radius: 24px;
-    overflow: hidden;
-    box-shadow: var(--shadow-md);
-  }
-  .tile {
-    min-height: 228px;
-    padding: 30px 16px 28px;
-    gap: 8px;
-  }
-  .tile-more {
-    margin-top: 14px;
-    padding: 0 28px;
-    font-size: 15.5px;
+  .search-cta a {
+    min-height: 52px;
+    font-size: 16px;
   }
 }
 
