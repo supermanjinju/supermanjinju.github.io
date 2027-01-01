@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <link rel="stylesheet" href="assets/common.css?v=6">
-  <link rel="stylesheet" href="assets/admin.css?v=8">
+  <link rel="stylesheet" href="assets/admin.css?v=9">
   <link rel="icon" type="image/png" sizes="192x192" href="../assets/icon-192.png?v=4">
   <link rel="icon" type="image/png" sizes="512x512" href="../assets/icon-512.png?v=4">
 </head>
@@ -152,25 +152,12 @@
         <span>수정을 마치고 ‘수정 내용 저장하기’를 눌러 주세요.</span>
       </div>
 
-      <!-- 1. 대표 사진 -->
+      <!-- 1. 매물 사진 (최대 5장 · 빈 [ + ] 칸 5개 상시 노출) -->
       <div class="field">
-        <span class="flabel" id="photoLabel">1. 대표 사진 <small>(터치해서 앨범에서 선택)</small></span>
-        <div class="photo-drop">
-          <input type="file" id="photoInput" accept="image/*" hidden>
-          <button type="button" class="photo-add" id="photoAddBtn" aria-labelledby="photoLabel">
-            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg>
-            <span>매물 사진 추가하기 (최대 1장)</span>
-            <small>사진이 없으면 분류별 컬러 썸네일이 자동으로 들어가요</small>
-          </button>
-          <div class="photo-preview" id="photoPreview" hidden>
-            <img id="photoImg" alt="대표 사진 미리보기">
-            <div class="photo-tools">
-              <button type="button" id="photoChange">사진 바꾸기</button>
-              <button type="button" id="photoRemove" class="danger">사진 삭제</button>
-            </div>
-          </div>
-        </div>
-        <p class="hint" id="photoHint">올린 사진은 폰에서 자동으로 줄여 압축 저장됩니다. (이 기기 저장 · 1차 시범 버전)</p>
+        <span class="flabel" id="photoLabel">1. 매물 사진 <small>(최대 5장 · 선택 · <span id="photoCount">0/5</span>)</small></span>
+        <input type="file" id="photoInput" accept="image/*" multiple hidden>
+        <div class="photo-grid" id="photoGrid" role="group" aria-labelledby="photoLabel"></div>
+        <p class="hint" id="photoHint">사진은 최대 5장까지 · 첫 번째 사진이 대표 썸네일이 됩니다. 사진이 없으면 분류별 컬러 썸네일이 자동으로 들어가요.</p>
       </div>
 
       <!-- 2. 매물 분류 -->
@@ -567,8 +554,8 @@
   </div>
 
   <script src="assets/db-config.js?v=1"></script>
-  <script src="assets/store.js?v=10"></script>
-  <script src="assets/admin.js?v=9"></script>
+  <script src="assets/store.js?v=11"></script>
+  <script src="assets/admin.js?v=10"></script>
   <script src="assets/nav.js?v=1"></script>
 </body>
 </html>

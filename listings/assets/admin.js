@@ -14,9 +14,14 @@
   var PIN_SALT = 'superman-admin-pin-v1:';
 
   var state = {
-    category: 'room', status: 'new', photo: null, editingId: null,
+    category: 'room', status: 'new', photos: [], editingId: null,
     privateMap: {}, unlocked: false, uiReady: false, privateFresh: false
   };
+  /* v4: 매물 사진 최대 5장 — state.photos 배열(첫 번째가 대표 썸네일)
+     · DB 모드: 고른 사진은 줄여서 압축한 data URL 로 들고 있다가, 저장할 때 한 장씩 Drive(upload_photo)에 올려 URL 로 바꿉니다.
+     · 이 기기 저장 모드: data URL 그대로 저장됩니다. */
+  var MAX_PHOTOS = S.MAX_PHOTOS || 5;
+  var photoBusy = false;
   /* 가맹 모집 탭 상태 (franchise) — 매물 탭의 state 와 분리 */
   var fstate = {
     status: 'open', photo: null, editingId: null, privateMap: {}, list: [], tab: 'listings',
@@ -71,11 +76,9 @@
       editBanner: $('editBanner'),
       editIdText: $('editIdText'),
       photoInput: $('photoInput'),
-      photoAddBtn: $('photoAddBtn'),
-      photoPreview: $('photoPreview'),
-      photoImg: $('photoImg'),
-      photoChange: $('photoChange'),
-      photoRemove: $('photoRemove'),
+      photoGrid: $('photoGrid'),
+      photoCount: $('photoCount'),
+      photoHint: $('photoHint'),
       catChips: $('catChips'),
       statusChips: $('statusChips'),
       fTitle: $('fTitle'),
@@ -498,7 +501,7 @@
     }
     pendingUnlock = null;
     state.editingId = null;
-    state.photo = null;
+    state.photos = [];
     if (els.toast) els.toast.hidden = true;
     if (els.navDrawer) els.navDrawer.hidden = true;
     document.documentElement.classList.remove('nav-open', 'lock-sheet-open');
@@ -557,25 +560,58 @@
       syncPicks(els.statusChips, 'data-status', state.status);
     });
 
-    // 사진 선택
-    els.photoAddBtn.addEventListener('click', function () { els.photoInput.click(); });
-    els.photoChange.addEventListener('click', function () { els.photoInput.click(); });
-    els.photoRemove.addEventListener('click', function () {
-      state.photo = null;
-      renderPhoto();
-    });
+    // 사진 선택 (v4: 최대 5장 · 빈 [ + ] 칸 5개 상시 노출 · 앨범 여러 장 선택 → 누적 → 개별 삭제)
+    if (els.photoGrid) {
+      els.photoGrid.addEventListener('click', function (e) {
+        var rm = e.target.closest('.photo-remove');
+        if (rm) {
+          var ri = parseInt(rm.getAttribute('data-idx'), 10);
+          if (!isNaN(ri) && ri >= 0 && ri < state.photos.length) {
+            state.photos.splice(ri, 1);
+            renderPhoto();
+          }
+          return;
+        }
+        if (e.target.closest('.photo-slot')) els.photoInput.click();
+      });
+    }
     els.photoInput.addEventListener('change', function () {
-      var file = els.photoInput.files && els.photoInput.files[0];
-      if (!file) return;
-      els.photoAddBtn.disabled = true;
-      compressImage(file).then(function (data) {
-        state.photo = data;
-        renderPhoto();
-      }).catch(function (err) {
+      var picked = Array.prototype.slice.call(els.photoInput.files || []);
+      els.photoInput.value = '';   // 같은 사진을 지우고 다시 골라도 change 가 다시 오게 항상 비운다
+      if (!picked.length || photoBusy) return;
+      var imageFiles = picked.filter(function (f) {
+        return f && ((f.type && f.type.indexOf('image/') === 0) || /\.(jpe?g|png|webp|gif|bmp|heic|heif)$/i.test(f.name || ''));
+      });
+      var skipped = picked.length - imageFiles.length;
+      var remaining = Math.max(0, MAX_PHOTOS - state.photos.length);
+      var use = imageFiles.slice(0, remaining);
+      var over = imageFiles.length - use.length;
+      if (!use.length) {
+        if (over > 0) showToast('사진은 최대 ' + MAX_PHOTOS + '장까지예요. 이미 ' + MAX_PHOTOS + '장이 선택되어 있어요.');
+        return;
+      }
+      photoBusy = true;
+      var chain = Promise.resolve();
+      use.forEach(function (file) {
+        chain = chain.then(function () {
+          return compressPhoto(file).then(function (dataUrl) {
+            if (dataUrl && state.photos.length < MAX_PHOTOS) {
+              state.photos.push(dataUrl);
+              renderPhoto();
+            }
+          });
+        });
+      });
+      chain.catch(function (err) {
         showToast(err && err.message ? err.message : '사진을 불러오지 못했어요. 다른 사진으로 다시 시도해 주세요.');
       }).then(function () {
-        els.photoAddBtn.disabled = false;
-        els.photoInput.value = '';
+        photoBusy = false;
+        var notes = [];
+        if (over > 0) notes.push(remaining > 0
+          ? '사진은 최대 ' + MAX_PHOTOS + '장까지예요. ' + MAX_PHOTOS + '장까지만 반영했어요.'
+          : '사진은 최대 ' + MAX_PHOTOS + '장까지예요. 이미 ' + MAX_PHOTOS + '장이 선택되어 있어요.');
+        if (skipped > 0) notes.push('이미지가 아닌 항목 ' + skipped + '개는 제외했어요.');
+        if (notes.length) showToast(notes.join(' '));
       });
     });
 
@@ -685,7 +721,7 @@
     }
     updatePrivateStatus('관리자 인증됨 · 버튼을 누르면 관리자 연락처·층·호실·비밀 메모를 다시 불러와요.');
     var hint = $('photoHint');
-    if (hint) hint.textContent = '올린 사진은 폰에서 자동으로 줄여 압축되어 구글 시트에 저장됩니다.';
+    if (hint) hint.textContent = '사진은 최대 5장까지 · 첫 번째 사진이 대표 썸네일입니다. 올린 사진은 폰에서 줄여 압축되어 구글 드라이브에 저장됩니다.';
     var foot = $('adminFoot');
     if (foot) foot.innerHTML = '등록 즉시 홈페이지 매물판에 반영 · 구글 시트 DB 연결됨 <small>모든 고객 폰에 실시간 연동됩니다.</small>';
     var footNote = $('footNote');
@@ -774,16 +810,86 @@
     }
   }
 
+  /* v4: 매물 사진 칸 — 올린 사진(작게 · object-fit: cover · 우상단 × 삭제) + 빈 [ + ] 칸을 항상 5개까지 */
   function renderPhoto() {
-    if (state.photo) {
-      els.photoAddBtn.hidden = true;
-      els.photoPreview.hidden = false;
-      els.photoImg.src = state.photo;
-    } else {
-      els.photoAddBtn.hidden = false;
-      els.photoPreview.hidden = true;
-      els.photoImg.removeAttribute('src');
+    if (!els.photoGrid) return;
+    var n = state.photos.length;
+    var html = '';
+    for (var i = 0; i < n; i++) {
+      html += '<div class="photo-item">' +
+        '<img src="' + state.photos[i] + '" alt="매물 사진 ' + (i + 1) + '">' +
+        (i === 0 ? '<span class="photo-lead">대표</span>' : '') +
+        '<button type="button" class="photo-remove" data-idx="' + i + '" aria-label="사진 ' + (i + 1) + ' 삭제">×</button>' +
+      '</div>';
     }
+    for (var k = n; k < MAX_PHOTOS; k++) {
+      html += '<button type="button" class="photo-slot" aria-label="사진 추가 (' + n + '/' + MAX_PHOTOS + ')">' +
+        '<span class="photo-slot-plus" aria-hidden="true">+</span>' +
+      '</button>';
+    }
+    els.photoGrid.innerHTML = html;
+    if (els.photoCount) els.photoCount.textContent = n + '/' + MAX_PHOTOS;
+  }
+
+  /* v4: 매물 사진 1장 리사이즈·압축 → DataURL (장변 1024px · JPEG 0.80부터, 파일이 크면 품질을 낮춰 약 380,000자 이하로)
+     — Drive에 한 장씩 올리므로 시트 셀 한도(44,000자)에 맞출 필요가 없어졌다. */
+  function compressPhoto(file) {
+    return new Promise(function (resolve, reject) {
+      if (!file || !/^image\//.test(file.type || '')) {
+        reject(new Error('이미지 파일만 올릴 수 있어요. 앨범에서 사진을 골라 주세요.'));
+        return;
+      }
+      var url = URL.createObjectURL(file);
+      var img = new Image();
+      img.onload = function () {
+        try {
+          var data = encodePhoto(img, 1024, 380000);
+          URL.revokeObjectURL(url);
+          resolve(data);
+        } catch (err) {
+          URL.revokeObjectURL(url);
+          reject(err);
+        }
+      };
+      img.onerror = function () {
+        URL.revokeObjectURL(url);
+        reject(new Error('사진을 불러오지 못했어요. 다른 사진으로 다시 시도해 주세요.'));
+      };
+      img.src = url;
+    });
+  }
+
+  function encodePhoto(img, maxDim, charLimit) {
+    var w = img.naturalWidth || img.width;
+    var h = img.naturalHeight || img.height;
+    if (!w || !h) throw new Error('사진 크기를 읽지 못했어요.');
+    var scale = Math.min(1, maxDim / w, maxDim / h);
+    var cw = Math.max(1, Math.round(w * scale));
+    var ch = Math.max(1, Math.round(h * scale));
+    var canvas = document.createElement('canvas');
+    canvas.width = cw;
+    canvas.height = ch;
+    var ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, cw, ch);
+    ctx.drawImage(img, 0, 0, cw, ch);
+    var q = 0.80;
+    var data = canvas.toDataURL('image/jpeg', q);
+    while (data.length > charLimit && q > 0.56) {
+      q -= 0.06;
+      data = canvas.toDataURL('image/jpeg', q);
+    }
+    while (data.length > charLimit && cw > 360 && ch > 360) {
+      cw = Math.max(360, Math.round(cw * 0.8));
+      ch = Math.max(360, Math.round(ch * 0.8));
+      canvas.width = cw;
+      canvas.height = ch;
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, cw, ch);
+      ctx.drawImage(img, 0, 0, cw, ch);
+      data = canvas.toDataURL('image/jpeg', 0.72);
+    }
+    return data;
   }
 
   /* 사진 리사이즈·압축 → DataURL
@@ -874,7 +980,7 @@
       floorDir: els.fFloor.value.trim(),
       status: state.status,
       desc: els.fDesc.value.trim(),
-      photo: state.photo,
+      photos: state.photos.slice(),   // v4: 최대 5장 · 첫 번째가 대표 썸네일
       updatedAt: now
     };
     // 🔒 비공개 관리 5필드 — 공개 payload(listing)에는 섞지 않고 따로 전달·보관한다.
@@ -909,8 +1015,17 @@
       var dbItem = editing
         ? Object.assign({}, prevItem, payload, privPayload, { id: prevItem.id })
         : Object.assign({ id: S.nextId(data), sample: false, createdAt: now }, payload, privPayload);
+      delete dbItem.photo;   // v4: 옛 단일 사진 칸은 photos 로 대체(서버가 정리)
       els.submitBtn.disabled = true;
-      S.dbSaveListing(dbItem, key).then(function (res) {
+      var submitLabel = els.submitBtn.textContent;
+      // v4: 고른 사진 중 아직 Drive에 안 올라간 data URL 만 한 장씩 순서대로 upload_photo → URL 로 바꿔 저장
+      uploadPendingPhotos(function (done, total) {
+        els.submitBtn.textContent = '사진 올리는 중… (' + done + '/' + total + ')';
+      }).then(function (urls) {
+        dbItem.photos = urls;
+        els.submitBtn.textContent = editing ? '수정 내용 저장하는 중…' : '등록하는 중…';
+        return S.dbSaveListing(dbItem, key);
+      }).then(function (res) {
         var saved = res && res.listing ? res.listing : res;
         var list = S.load();
         var at = -1;
@@ -930,12 +1045,14 @@
         showToast(S.esc(S.dbErrorText(err)));
       }).then(function () {
         els.submitBtn.disabled = false;
+        els.submitBtn.textContent = submitLabel;
       });
       return;
     }
 
     if (editing) {
       var merged = Object.assign({}, prevItem, payload);
+      merged.photo = payload.photos.length ? payload.photos[0] : null;
       data[idx] = S.sanitize(merged);
       try {
         S.save(data);
@@ -959,6 +1076,7 @@
         sample: false,
         createdAt: now
       }, payload);
+      item.photo = payload.photos.length ? payload.photos[0] : null;
       data.push(S.sanitize(item));
       try {
         S.save(data);
@@ -977,6 +1095,29 @@
     }
   }
 
+  /* v4: state.photos 중 아직 Drive에 올라가지 않은 data URL 사진만 한 장씩 upload_photo 로 올린다.
+     성공하면 state.photos[idx] 를 URL 로 바꿔둔다 — 저장이 실패해 다시 눌러도 이미 올라간 사진을 또 올리지 않는다. */
+  function uploadPendingPhotos(onProgress) {
+    var urls = state.photos.slice();
+    var pending = [];
+    for (var i = 0; i < urls.length; i++) if (/^data:/.test(urls[i])) pending.push(i);
+    var done = 0;
+    if (onProgress) onProgress(0, pending.length);
+    function next(k) {
+      if (k >= pending.length) return Promise.resolve(urls);
+      var idx = pending[k];
+      var old = urls[idx];
+      return S.dbUploadPhoto(old, state.editingId || '').then(function (res) {
+        urls[idx] = res.url;
+        if (state.photos[idx] === old) state.photos[idx] = res.url;
+        done++;
+        if (onProgress) onProgress(done, pending.length);
+        return next(k + 1);
+      });
+    }
+    return next(0);
+  }
+
   function scrollToList() {
     if (els.myList && els.myList.scrollIntoView) {
       els.myList.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -987,7 +1128,7 @@
     state.editingId = null;
     state.category = 'room';
     state.status = 'new';
-    state.photo = null;
+    state.photos = [];
 
     els.form.reset();
     ['fTitle', 'fRegion', 'fPriceTop', 'fPriceSub', 'fArea', 'fFloor', 'fDesc'].forEach(function (id) {
@@ -1019,7 +1160,7 @@
     state.editingId = item.id;
     state.category = item.category;
     state.status = item.status;
-    state.photo = S.safePhoto(item.photo);
+    state.photos = (item.photos && item.photos.length ? item.photos.slice() : []).slice(0, S.MAX_PHOTOS || 5);
 
     els.fTitle.value = item.title;
     els.fRegion.value = item.region;
@@ -1184,7 +1325,8 @@
   function itemHTML(l) {
     var c = S.catMeta(l.category);
     var st = S.statusMeta(l.status);
-    var photo = S.safePhoto(l.photo) || (l.sample ? S.safeImage(l.image) : '');
+    var photos = l.photos || [];
+    var photo = photos[0] || S.safePhotoSrc(l.photo) || (l.sample ? S.safeImage(l.image) : '');
     var title = S.esc(l.title || '제목 없음');
     var meta = [c.label, l.region, l.id].filter(Boolean).map(S.esc).join(' · ');
     var price = [l.priceTop, l.priceSub].filter(Boolean).map(S.esc).join(' · ') || '가격 문의';

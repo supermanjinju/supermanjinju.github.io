@@ -1142,6 +1142,111 @@ body.modal-open {
   display: block;
 }
 
+/* ---------- v4: 상세 모달 사진 갤러리 (사진 1~5장 · 당근 스타일) ----------
+   가로 100% 큰 사진 · 좌우 스와이프(가로 스크롤 스냅) · < > 화살표 · 우하단 반투명 '1 / 5' 캡슐
+   사진이 없으면 .has-gallery 없이 기존 분류별 컬러 아이콘 그대로 */
+.modal-media.has-gallery {
+  height: min(100vw, 56vh);
+  height: min(100vw, 56dvh);
+  display: block;
+  background: #0b1424;
+}
+
+.m-gallery {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  width: 100%;
+  height: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  touch-action: pan-x pan-y;
+  scrollbar-width: none;
+}
+
+.m-gallery::-webkit-scrollbar {
+  display: none;
+}
+
+.m-slide {
+  flex: 0 0 100%;
+  width: 100%;
+  height: 100%;
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+}
+
+.m-slide img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.m-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(7, 26, 51, 0.5);
+  color: #fff;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.15s ease, transform 0.12s ease;
+}
+
+.m-nav.m-prev {
+  left: 10px;
+}
+
+.m-nav.m-next {
+  right: 10px;
+}
+
+.m-nav .ic {
+  width: 20px;
+  height: 20px;
+}
+
+.m-nav:active {
+  transform: translateY(-50%) scale(0.94);
+}
+
+.m-counter {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  z-index: 4;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: rgba(7, 26, 51, 0.6);
+  color: #fff;
+  font-size: 12.5px;
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: 0.01em;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+
+@media (hover: hover) {
+  .m-nav:hover {
+    background: rgba(7, 26, 51, 0.72);
+  }
+}
+
 .m-icon {
   position: absolute;
   right: 18px;
@@ -2064,6 +2169,37 @@ html.install-guide-open body {
     border-radius: 0;
   }
 
+  /* v4: 썸네일 우하단 사진 개수 배지(카메라 + 숫자 · 사진 2장 이상일 때만) — 전화 아이콘 아님 */
+  body[data-page="index"] .card-photocount {
+    position: absolute;
+    left: calc(var(--pad) + var(--thumb) - 6px);
+    top: calc(var(--pad) + var(--thumb) - 6px);
+    transform: translate(-100%, -100%);
+    z-index: 3;
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    padding: 2px 6px 2px 4px;
+    border-radius: 999px;
+    background: rgba(7, 26, 51, 0.72);
+    color: #fff;
+    font-size: 10.5px;
+    font-weight: 800;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+    pointer-events: none;
+  }
+
+  body[data-page="index"] .card-photocount .ic {
+    display: block;
+    width: 12px;
+    height: 12px;
+  }
+
+  body[data-page="index"] .card-photocount b {
+    font-weight: 800;
+  }
+
   /* 아주 좁은 화면(374px 이하): 매물번호 배지의 '매물번호' 글자를 줄이고 스펙 글자를 한 단계 축소 */
   @media (max-width: 374px) {
     body[data-page="index"] .listings .wrap {
@@ -2357,6 +2493,37 @@ html.install-guide-open body {
     letter-spacing: -0.01em;
     text-shadow: none;
     -webkit-line-clamp: 2;
+  }
+
+  /* v4: 썸네일 우하단 사진 개수 배지(카메라 + 숫자 · 사진 2장 이상일 때만) */
+  body[data-page="index"] .card-photocount {
+    position: absolute;
+    left: calc(var(--pad) + var(--thumb) - 8px);
+    top: calc(var(--pad) + var(--thumb) - 8px);
+    transform: translate(-100%, -100%);
+    z-index: 3;
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    padding: 3px 8px 3px 6px;
+    border-radius: 999px;
+    background: rgba(7, 26, 51, 0.72);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 800;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+    pointer-events: none;
+  }
+
+  body[data-page="index"] .card-photocount .ic {
+    display: block;
+    width: 14px;
+    height: 14px;
+  }
+
+  body[data-page="index"] .card-photocount b {
+    font-weight: 800;
   }
 
   body[data-page="index"] .card-hit {

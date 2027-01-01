@@ -148,6 +148,33 @@
     return (typeof p === 'string' && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(p)) ? p : null;
   }
 
+  /* v4: 매물 사진 최대 5장 — 사진은 Google Drive에 저장되고 서버가 돌려주는 썸네일 주소만 허용한다.
+     (upload_photo 가 만드는 https://drive.google.com/thumbnail?id=...&sz=w1200 형태만)
+     옛 매물의 data URL 사진(safePhoto)과 함께 사진 주소로 인정한다. */
+  var MAX_PHOTOS = 5;
+  var DRIVE_PHOTO_RE = /^https:\/\/drive\.google\.com\/thumbnail\?id=[A-Za-z0-9_-]{10,80}&sz=w\d{3,4}$/;
+  function safePhotoUrl(p) {
+    return (typeof p === 'string' && DRIVE_PHOTO_RE.test(p)) ? p : '';
+  }
+  function safePhotoSrc(p) {
+    return safePhoto(p) || safePhotoUrl(p) || null;
+  }
+  /* 매물 1건의 사진 목록(최대 5장) — photos 배열이 없으면 옛 단일 photo 1장을 [photo] 로 본다. */
+  function photoList(l) {
+    var out = [];
+    if (l && Object.prototype.toString.call(l.photos) === '[object Array]') {
+      for (var i = 0; i < l.photos.length && out.length < MAX_PHOTOS; i++) {
+        var s = safePhotoSrc(l.photos[i]);
+        if (s) out.push(s);
+      }
+    }
+    if (!out.length) {
+      var p = safePhotoSrc(l && l.photo);
+      if (p) out.push(p);
+    }
+    return out;
+  }
+
   /* [예시] 매물 전용 샘플 사진 경로 (사이트 내부 상대경로만 허용) */
   function safeImage(p) {
     return (typeof p === 'string' && /^\.\/assets\/sample\/[a-z0-9._-]+\.(jpe?g|png|webp)$/i.test(p)) ? p : '';
@@ -212,6 +239,7 @@
     if (!l || typeof l !== 'object') return null;
     var id = String(l.id || '').trim();
     if (!id) return null;
+    var photos = photoList(l);
     return {
       id: id,
       category: CATS[l.category] ? l.category : 'room',
@@ -223,7 +251,8 @@
       floorDir: String(l.floorDir || ''),
       status: STATUS[l.status] ? l.status : 'new',
       desc: String(l.desc || ''),
-      photo: safePhoto(l.photo),
+      photo: photos.length ? photos[0] : null,
+      photos: photos,
       image: l.sample ? safeImage(l.image) : '',
       sample: !!l.sample,
       createdAt: String(l.createdAt || ''),
@@ -428,7 +457,7 @@
   }
 
   /* GET은 쿼리로, POST는 본문 JSON(text/plain)으로 보낸다 → CORS 프리플라이트 없음 */
-  function dbRequest(method, action, params, payload) {
+  function dbRequest(method, action, params, payload, timeoutMs) {
     var base = dbUrl();
     if (!base) return Promise.reject(dbError('NO_DB_URL', '구글 시트 DB 주소가 설정되지 않았습니다.'));
     if (typeof global.fetch !== 'function') return Promise.reject(dbError('NO_FETCH', '이 브라우저에서는 구글 시트 DB를 쓸 수 없습니다.'));
@@ -445,10 +474,11 @@
     if (method === 'POST') opts.body = JSON.stringify(payload || {});
 
     var timer = null;
+    var wait = (typeof timeoutMs === 'number' && timeoutMs > 0) ? timeoutMs : DB_TIMEOUT;
     if (global.AbortController) {
       var ctrl = new global.AbortController();
       opts.signal = ctrl.signal;
-      timer = setTimeout(function () { try { ctrl.abort(); } catch (e) { /* ignore */ } }, DB_TIMEOUT);
+      timer = setTimeout(function () { try { ctrl.abort(); } catch (e) { /* ignore */ } }, wait);
     }
     var done = function () { if (timer) { clearTimeout(timer); timer = null; } };
 
@@ -489,12 +519,26 @@
   }
 
   /* 매물 저장(없으면 추가, 있으면 수정) → { listing: 공개 매물, private: 비공개 5필드 }
-     서버(save_listing)는 공개 필드만 listing 으로, 비공개 5필드는 private 으로 따로 돌려준다. */
+     서버(save_listing)는 공개 필드만 listing 으로, 비공개 5필드는 private 으로 따로 돌려준다.
+     v4: photos 배열에 Drive 사진 URL(없으면 새 base64 data URL)이 섞여 실린다. */
   function dbSaveListing(listing, key) {
     return dbRequest('POST', 'save_listing', null, {
       action: 'save_listing', key: key != null ? key : getAdminKey(), listing: listing
-    }).then(function (data) {
+    }, 45000).then(function (data) {
       return { listing: data.listing, private: data.private ? sanitizePrivate(data.private) : null };
+    });
+  }
+
+  /* v4: 매물 사진 1장을 Google Drive에 올린다 (관리자 키 필요) → { url, fileId }
+     dataUrl 은 브라우저에서 줄여 압축한 base64 사진(jpeg·png·webp · 2MB 이하).
+     한 장씩 순서대로 호출해 payload 한도·시간 초과를 피한다. */
+  function dbUploadPhoto(dataUrl, listingId) {
+    return dbRequest('POST', 'upload_photo', null, {
+      action: 'upload_photo', key: getAdminKey(), dataUrl: dataUrl, listingId: listingId || ''
+    }, 60000).then(function (data) {
+      var url = safePhotoUrl(data.url);
+      if (!url) throw dbError('BAD_RESPONSE', '사진 주소를 받지 못했습니다. 잠시 후 다시 시도해 주세요.');
+      return { url: url, fileId: data.fileId || '' };
     });
   }
 
@@ -708,6 +752,10 @@
     catMeta: catMeta,
     statusMeta: statusMeta,
     safePhoto: safePhoto,
+    safePhotoUrl: safePhotoUrl,
+    safePhotoSrc: safePhotoSrc,
+    photoList: photoList,
+    MAX_PHOTOS: MAX_PHOTOS,
     safeImage: safeImage,
     seeds: seeds,
     load: load,
@@ -733,6 +781,7 @@
     syncListings: syncListings,
     dbFetchAdminListings: dbFetchAdminListings,
     dbSaveListing: dbSaveListing,
+    dbUploadPhoto: dbUploadPhoto,
     dbDeleteListing: dbDeleteListing,
     dbSubmitRequest: dbSubmitRequest,
     dbFetchRequests: dbFetchRequests,

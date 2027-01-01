@@ -21,6 +21,13 @@
   };
   var listings = [];
   var lastFocus = null;
+  /* v4: 상세 모달 사진 갤러리 상태 (사진 1~5장 · 가로 스와이프) */
+  var galleryState = null;
+  var galleryScrollRaf = 0;
+  var galleryProgUntil = 0;
+  var CAMERA_SVG = '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 8.5h3l1.5-2h7L17 8.5h3a1 1 0 0 1 1 1V18a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9.5a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13.5" r="3.1"/></svg>';
+  var CHEV_PREV = '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 5.5 8.5 12l6.5 6.5"/></svg>';
+  var CHEV_NEXT = '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5.5 15.5 12 9 18.5"/></svg>';
 
   var els = {};
 
@@ -155,6 +162,8 @@
         closeModal();
         return;
       }
+      if (e.key === 'ArrowLeft') { galleryGo(-1); return; }
+      if (e.key === 'ArrowRight') { galleryGo(1); return; }
       if (e.key === 'Tab') trapFocus(e);
     });
 
@@ -352,7 +361,12 @@
     /* 경매(auction)는 법원 경매 / 온비드 공매를 나눠 타일 글씨·분류 배지·타일 색을 바꾼다. */
     var am = (l.category === 'auction') ? S.auctionMeta(l) : null;
     var st = S.statusMeta(l.status);
-    var photo = S.safePhoto(l.photo) || (l.sample ? S.safeImage(l.image) : '');
+    /* v4: 사진 최대 5장 — 대표 사진(첫 번째) 1장만 보여 주고, 2장 이상이면 썸네일 우하단에 사진 개수 배지 */
+    var photos = (l.photos && l.photos.length) ? l.photos : (S.safePhotoSrc(l.photo) ? [S.safePhotoSrc(l.photo)] : []);
+    var photo = photos[0] || (l.sample ? S.safeImage(l.image) : '');
+    var photoCountBadge = photos.length > 1
+      ? '<span class="card-photocount" aria-label="사진 ' + photos.length + '장">' + CAMERA_SVG + '<b>' + photos.length + '</b></span>'
+      : '';
     var title = S.esc(l.title || '제목 없음');
     var region = S.esc(l.region || '');
     var catLabel = S.esc(am ? am.label : c.label);
@@ -382,6 +396,7 @@
           (photo
             ? '<img src="' + photo + '" alt="" loading="lazy">'
             : '<span class="card-icon">' + S.tileIcon(c.icon, am ? am.key : '') + '</span>') +
+          photoCountBadge +
           '<div class="card-scrim"></div>' +
           '<div class="card-badges">' +
             '<span class="badge ' + st.cls + '">' + S.esc(statusLabel(l)) + '</span>' +
@@ -507,7 +522,12 @@
     var c = S.catMeta(l.category);
     var am = (l.category === 'auction') ? S.auctionMeta(l) : null;
     var st = S.statusMeta(l.status);
-    var photo = S.safePhoto(l.photo) || (l.sample ? S.safeImage(l.image) : '');
+    /* v4: 사진 목록(최대 5장). 사진이 없으면 기존처럼 분류별 컬러 아이콘 썸네일. */
+    var photos = (l.photos || []).filter(function (u) { return !!S.safePhotoSrc(u); }).slice(0, S.MAX_PHOTOS || 5);
+    if (!photos.length) {
+      var one = S.safePhotoSrc(l.photo) || (l.sample ? S.safeImage(l.image) : '');
+      if (one) photos = [one];
+    }
     var catLabel = am ? am.label : c.label;
 
     els.mMedia.classList.remove('cat-room', 'cat-shop', 'cat-building', 'cat-land', 'cat-auction');
@@ -516,10 +536,8 @@
     if (am) els.mMedia.classList.add('is-ak-' + am.key);
     els.mMedia.style.setProperty('--c1', am ? am.c1 : c.c1);
     els.mMedia.style.setProperty('--c2', am ? am.c2 : c.c2);
-    els.mMedia.innerHTML = (photo
-      ? '<img src="' + photo + '" alt="' + S.esc(l.title || '매물 사진') + '">'
-      : '<span class="m-icon">' + S.tileIcon(c.icon, am ? am.key : '') + '</span>') +
-      '<div class="card-scrim"></div>';
+    els.mMedia.classList.toggle('has-gallery', photos.length > 0);
+    buildGallery(l, photos);
 
     els.mBadges.innerHTML =
       '<span class="badge ' + st.cls + '">' + S.esc(statusLabel(l)) + '</span>' +
@@ -568,10 +586,88 @@
     if (els.modal.hidden) return;
     els.modal.hidden = true;
     document.body.classList.remove('modal-open');
+    galleryState = null;
     if (lastFocus && lastFocus.focus) {
       try { lastFocus.focus({ preventScroll: true }); } catch (e) { lastFocus.focus(); }
     }
     lastFocus = null;
+  }
+
+  /* ================= v4: 상세 모달 큰 사진 갤러리 (당근 스타일) =================
+     · 가로 100% 큰 사진 · 좌우 스와이프(가로 스크롤 스냅) · < > 화살표 · 우하단 반투명 '1 / 5' 캡슐
+     · 사진이 1장뿐이면 화살표·배지 없이 사진만 · 사진이 없으면 기존 분류별 컬러 아이콘 */
+  function buildGallery(l, photos) {
+    if (!photos.length) {
+      var c = S.catMeta(l.category);
+      var am = (l.category === 'auction') ? S.auctionMeta(l) : null;
+      els.mMedia.innerHTML = '<span class="m-icon">' + S.tileIcon(c.icon, am ? am.key : '') + '</span>' +
+        '<div class="card-scrim"></div>';
+      galleryState = null;
+      return;
+    }
+    var n = photos.length;
+    var multi = n > 1;
+    var title = l.title || '매물 사진';
+    var slides = photos.map(function (u, i) {
+      return '<div class="m-slide"><img src="' + S.esc(u) + '" alt="' + S.esc(title + ' 사진 ' + (i + 1)) + '" draggable="false"' + (i === 0 ? '' : ' loading="lazy"') + '></div>';
+    }).join('');
+    els.mMedia.innerHTML =
+      '<div class="m-gallery" id="mGallery">' + slides + '</div>' +
+      (multi ? '<button type="button" class="m-nav m-prev" id="mPrev" aria-label="이전 사진">' + CHEV_PREV + '</button>' +
+               '<button type="button" class="m-nav m-next" id="mNext" aria-label="다음 사진">' + CHEV_NEXT + '</button>' +
+               '<span class="m-counter" id="mCounter" aria-live="polite">1 / ' + n + '</span>' : '');
+    galleryState = { index: 0, total: n };
+    galleryProgUntil = 0;
+
+    var gal = $('mGallery');
+    var counter = $('mCounter');
+    if (!gal) return;
+    gal.scrollLeft = 0;
+
+    var sync = function () {
+      if (!galleryState || Date.now() < galleryProgUntil) return;
+      var w = gal.clientWidth || 1;
+      var idx = Math.round(gal.scrollLeft / w);
+      idx = Math.max(0, Math.min(galleryState.total - 1, idx));
+      galleryState.index = idx;
+      if (counter) counter.textContent = (idx + 1) + ' / ' + galleryState.total;
+    };
+    gal.addEventListener('scroll', function () {
+      if (galleryScrollRaf) cancelAnimationFrame(galleryScrollRaf);
+      galleryScrollRaf = requestAnimationFrame(sync);
+    }, { passive: true });
+    galleryState.sync = sync;
+    var prev = $('mPrev'), next = $('mNext');
+    if (prev) prev.addEventListener('click', function () { galleryGo(-1); });
+    if (next) next.addEventListener('click', function () { galleryGo(1); });
+  }
+
+  function galleryGo(delta) {
+    if (!galleryState || galleryState.total < 2) return;
+    var gal = $('mGallery');
+    if (!gal) return;
+    var n = galleryState.total;
+    var idx = ((galleryState.index + delta) % n + n) % n;
+    galleryState.index = idx;
+    galleryState.goSeq = (galleryState.goSeq || 0) + 1;
+    var seq = galleryState.goSeq;
+    galleryProgUntil = Date.now() + 600;   // 부드러운 스크롤 중간값으로 배지가 깜박이지 않게
+    var counter = $('mCounter');
+    if (counter) counter.textContent = (idx + 1) + ' / ' + n;
+    try {
+      gal.scrollTo({ left: idx * gal.clientWidth, behavior: 'smooth' });
+    } catch (e) {
+      gal.scrollLeft = idx * gal.clientWidth;
+    }
+    var finish = function () {
+      if (!galleryState || galleryState.goSeq !== seq) return;
+      galleryProgUntil = 0;
+      if (galleryState.sync) galleryState.sync();
+    };
+    try {
+      if ('onscrollend' in gal) gal.addEventListener('scrollend', finish, { once: true });
+    } catch (e) { /* ignore */ }
+    setTimeout(finish, 1400);
   }
 
   function trapFocus(e) {
