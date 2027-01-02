@@ -2,8 +2,20 @@
   "schema": "superman-realty-brief-archive/v1",
   "site": "https://supermanjinju.github.io/",
   "archiveUrl": "https://supermanjinju.github.io/briefs/",
-  "updatedAt": "2027-01-01T09:05:00+09:00",
+  "updatedAt": "2027-01-02T09:05:00+09:00",
   "items": [
+    {
+      "date": "2027-01-02",
+      "title": "진주 · 경상대 오늘의 생활꿀팁",
+      "headline": "난방비·가스비 아끼는 3가지(실내 18~20°C·수도꼭지 냉수 쪽으로) … 결로 막는 10분 환기, 오늘 눈날림·경상대 기숙사 마감 총정리",
+      "url": "https://supermanjinju.github.io/briefs/2027-01-02.html",
+      "sources": [
+        "도시가스 캐시백 · 한국에너지공단",
+        "한국소비자원 · 질병관리청 · 환경보건포털",
+        "Apple Weather · AirKorea",
+        "온비드 · 경상국립대 학생생활관 · 창원지방법원 진주지원"
+      ]
+    },
     {
       "date": "2027-01-01",
       "title": "진주 · 경상대 오늘의 생활꿀팁",
