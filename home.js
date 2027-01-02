@@ -65,18 +65,29 @@
     land: '<path d="M2.8 19.6 8.6 12.8l4.2 3.8L16.6 11l4.6 8.6Z"/><path d="M17 3.8v6.4"/><path d="M14.3 6.3 17 3.8l2.7 2.5"/>'
   };
 
-  /* 골드 법원 건물 아이콘 (경매·공매 타일) */
-  var COURT_SVG =
-    '<svg class="hp-court-svg" viewBox="0 0 64 64" fill="none" aria-hidden="true" focusable="false">' +
-      '<polygon points="32,8 8,22 56,22" fill="#FFD43B"/>' +
-      '<circle cx="32" cy="17" r="2.2" fill="#0F294D"/>' +
-      '<rect x="11" y="23" width="42" height="3.5" rx="1" fill="#F0B429"/>' +
-      '<rect x="15" y="28" width="5.5" height="17" rx="1.5" fill="#FFD43B"/>' +
-      '<rect x="25" y="28" width="5.5" height="17" rx="1.5" fill="#FFD43B"/>' +
-      '<rect x="34" y="28" width="5.5" height="17" rx="1.5" fill="#FFD43B"/>' +
-      '<rect x="44" y="28" width="5.5" height="17" rx="1.5" fill="#FFD43B"/>' +
-      '<rect x="9" y="45" width="46" height="4" rx="1.5" fill="#F0B429"/>' +
-      '<rect x="6" y="50" width="52" height="4.5" rx="1.5" fill="#FFD43B"/>' +
+  /* 법봉(gavel) + 받침대 아이콘 (경매·공매 타일) — 2027-01-02 대표님 지시("홈페이지에 경매 아이콘 법봉으로 변경해죠")
+     · 법원경매(court) = 선명한 레드 법봉 (#FF5A5A 머리·하이라이트 #FFC2C2·자루 #EF4444/#DC2626·받침대 #FF5A5A/#DC2626)
+     · 온비드공매(public) = 골드 법봉 (#FFD43B / #F0C65B) — /listings/ store.js 와 같은 규칙 */
+  var GAVEL_SVG_COURT =
+    '<svg class="hp-gavel-svg is-court" viewBox="0 0 64 64" fill="none" aria-hidden="true" focusable="false">' +
+      '<rect x="9" y="54" width="46" height="7" rx="3" fill="#DC2626"/>' +
+      '<rect x="19" y="47" width="26" height="7" rx="2" fill="#FF5A5A"/>' +
+      '<g transform="translate(21 17) rotate(-45)">' +
+        '<rect x="-4" y="5" width="8" height="26" rx="4" fill="#EF4444"/>' +
+        '<rect x="-18" y="-9" width="36" height="18" rx="5" fill="#FF5A5A"/>' +
+        '<rect x="-15" y="-6.6" width="30" height="3.6" rx="1.8" fill="#FFC2C2"/>' +
+        '<rect x="-2.4" y="8" width="4.8" height="20" rx="2.4" fill="#DC2626"/>' +
+      '</g>' +
+    '</svg>';
+
+  var GAVEL_SVG_PUBLIC =
+    '<svg class="hp-gavel-svg is-public" viewBox="0 0 64 64" fill="none" aria-hidden="true" focusable="false">' +
+      '<rect x="9" y="54" width="46" height="7" rx="3" fill="#F0C65B"/>' +
+      '<rect x="19" y="47" width="26" height="7" rx="2" fill="#FFD43B"/>' +
+      '<g transform="translate(21 17) rotate(-45)">' +
+        '<rect x="-4" y="5" width="8" height="26" rx="4" fill="#F0C65B"/>' +
+        '<rect x="-18" y="-9" width="36" height="18" rx="5" fill="#FFD43B"/>' +
+      '</g>' +
     '</svg>';
 
   function safePhoto(p) {
@@ -193,7 +204,8 @@
     if (img) {
       media = '<img class="hp-card-photo" src="' + esc(img) + '" alt="" loading="lazy">';
     } else if (am) {
-      media = COURT_SVG + '<span class="hp-card-tile-label">' + esc(tileLabel) + '</span>';
+      /* 법원경매는 레드 법봉, 온비드공매는 골드 법봉 */
+      media = (am.key === 'public' ? GAVEL_SVG_PUBLIC : GAVEL_SVG_COURT) + '<span class="hp-card-tile-label">' + esc(tileLabel) + '</span>';
     } else {
       media = '<svg class="hp-card-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
         ICON_PATHS[c.icon] + '</svg><span class="hp-card-tile-label">' + esc(tileLabel) + '</span>';
