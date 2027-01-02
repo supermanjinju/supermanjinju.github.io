@@ -1373,6 +1373,11 @@
 
   function itemHTML(l) {
     var c = S.catMeta(l.category);
+    /* 경매·공매 타일 — 매물판(/listings/)·메인과 동일: 법원경매=골드 법원 건물+‘경매’(딥 네이비),
+       온비드공매=골드 법봉+‘공매’(딥 틸네이비). S.tileIcon 이 store.js 의 같은 SVG를 돌려준다. */
+    var am = (l.category === 'auction') ? S.auctionMeta(l) : null;
+    var tileC1 = am ? am.c1 : c.c1;
+    var tileC2 = am ? am.c2 : c.c2;
     var st = S.statusMeta(l.status);
     var photos = l.photos || [];
     var photo = photos[0] || S.safePhotoSrc(l.photo) || (l.sample ? S.safeImage(l.image) : '');
@@ -1385,8 +1390,8 @@
 
     return '' +
       '<article class="a-item' + (state.editingId === l.id ? ' is-editing' : '') + '" data-id="' + S.esc(l.id) + '">' +
-        '<div class="a-thumb" style="--c1:' + c.c1 + ';--c2:' + c.c2 + '">' +
-          (photo ? '<img src="' + photo + '" alt="">' : S.icon(c.icon)) +
+        '<div class="a-thumb cat-' + c.key + (am ? ' is-ak-' + am.key : '') + '" style="--c1:' + tileC1 + ';--c2:' + tileC2 + '">' +
+          (photo ? '<img src="' + photo + '" alt="">' : '<span class="a-icon">' + S.tileIcon(c.icon, am ? am.key : '') + '</span>') +
         '</div>' +
         '<div class="a-info">' +
           '<div class="a-badges">' +

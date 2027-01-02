@@ -608,6 +608,36 @@ textarea.in {
   opacity: 0.85;
 }
 
+/* 경매(auction) 타일 — 매물판 /listings/·메인과 동일한 골드 아이콘 + 라벨
+   · 법원경매: 골드 법원 기둥 건물 + 흰색 굵은 ‘경매’ (딥 네이비 --c1/--c2)
+   · 온비드공매: 골드 법봉 + 받침대 + 흰색 굵은 ‘공매’ (딥 틸네이비 --c1/--c2) */
+.a-thumb.cat-auction .a-icon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  color: #fff;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.35));
+}
+
+.a-thumb.cat-auction .a-icon .auction-court {
+  display: block;
+  width: 42px;
+  height: 38px;
+  flex: none;
+}
+
+.a-thumb.cat-auction .a-icon .auction-court-label {
+  color: #fff;
+  font-size: 14px;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+}
+
 .a-info {
   min-width: 0;
 }
