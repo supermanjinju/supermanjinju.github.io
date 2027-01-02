@@ -557,7 +557,7 @@
   stroke-width: 1.3;
 }
 
-/* 경매(auction) 카드 — 법봉(gavel) + 흰색 굵은 '경매'(법원 경매 레드) / '공매'(온비드 공매 골드) (스크림 위로)
+/* 경매(auction) 카드 — 골드 법원 기둥 건물 + 흰색 굵은 '경매'(법원 경매) / '공매'(온비드 공매) (스크림 위로)
    2026-12-30 대표님 지시: "경매는 경매 · 공매는 공매 뜨기" — 타일 배경색은 store.js 의 미디어 인라인 --c1/--c2 로 구분 */
 .card-media.cat-auction .card-icon {
   z-index: 1;
@@ -571,14 +571,14 @@
   filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.35));
 }
 
-.card-media.cat-auction .card-icon .auction-gavel {
+.card-media.cat-auction .card-icon .auction-court {
   display: block;
   width: 44px;
   height: 40px;
   flex: none;
 }
 
-.card-media.cat-auction .card-icon .auction-gavel-label {
+.card-media.cat-auction .card-icon .auction-court-label {
   color: #fff;
   font-size: 15px;
   font-weight: 900;
@@ -1099,7 +1099,7 @@ body.modal-open {
   stroke-width: 1.2;
 }
 
-/* 경매(auction) 상세 모달 — 배경 가운데 법봉(gavel: 법원 경매 레드 · 공매 골드) + 흰색 굵은 '경매' / '공매'
+/* 경매(auction) 상세 모달 — 배경 가운데 골드 법원 기둥 건물 + 흰색 굵은 '경매' / '공매'
    (오른쪽 위 닫기 버튼과 겹치지 않도록 가운데 정렬, 스크림 위로) */
 .modal-media.cat-auction .m-icon {
   z-index: 1;
@@ -1119,14 +1119,14 @@ body.modal-open {
   filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.35));
 }
 
-.modal-media.cat-auction .m-icon .auction-gavel {
+.modal-media.cat-auction .m-icon .auction-court {
   display: block;
   width: 72px;
   height: 64px;
   flex: none;
 }
 
-.modal-media.cat-auction .m-icon .auction-gavel-label {
+.modal-media.cat-auction .m-icon .auction-court-label {
   color: #fff;
   font-size: 21px;
   font-weight: 900;
@@ -1944,7 +1944,7 @@ body[data-page="index"] .card-icon .ic {
   stroke-width: 1.5;
 }
 
-/* 경매(auction) 사진 없는 카드 — 법봉(gavel: 법원 경매 레드 · 공매 골드) + 흰색 굵은 '경매' / '공매' */
+/* 경매(auction) 사진 없는 카드 — 골드 법원 기둥 건물 + 흰색 굵은 '경매' / '공매' */
 body[data-page="index"] .card-media.cat-auction .card-icon {
   display: flex;
   flex-direction: column;
@@ -1956,12 +1956,12 @@ body[data-page="index"] .card-media.cat-auction .card-icon {
   filter: none;
 }
 
-body[data-page="index"] .card-media.cat-auction .card-icon .auction-gavel {
+body[data-page="index"] .card-media.cat-auction .card-icon .auction-court {
   width: 34px;
   height: 30px;
 }
 
-body[data-page="index"] .card-media.cat-auction .card-icon .auction-gavel-label {
+body[data-page="index"] .card-media.cat-auction .card-icon .auction-court-label {
   font-size: 12.5px;
   letter-spacing: 0.04em;
 }
@@ -2221,12 +2221,12 @@ body[data-page="index"] .empty {
     height: 58px;
   }
 
-  body[data-page="index"] .card-media.cat-auction .card-icon .auction-gavel {
+  body[data-page="index"] .card-media.cat-auction .card-icon .auction-court {
     width: 38px;
     height: 34px;
   }
 
-  body[data-page="index"] .card-media.cat-auction .card-icon .auction-gavel-label {
+  body[data-page="index"] .card-media.cat-auction .card-icon .auction-court-label {
     font-size: 14px;
   }
 

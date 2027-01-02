@@ -4849,6 +4849,7 @@ html.install-guide-open body {
   z-index: 1;
 }
 
+.home-page .hp-court-svg,
 .home-page .hp-gavel-svg {
   width: 46px;
   height: 46px;
@@ -4869,11 +4870,6 @@ html.install-guide-open body {
 
 /* 건물(틸)·토지(골드) 타일은 바탕이 밝아 글자색을 따로 둡니다(대비 확보) */
 .home-page .hp-card-media.cat-building .hp-card-tile-label {
-  color: #ffffff;
-}
-
-/* 법원경매(레드 법봉) 타일은 '경매' 글씨도 흰색 — 공매(골드 법봉 + 골드 글씨)와 색으로 구분 */
-.home-page .hp-card-media.is-ak-court .hp-card-tile-label {
   color: #ffffff;
 }
 
