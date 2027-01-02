@@ -186,6 +186,13 @@ svg{display:block}
   transform:translateY(112%);visibility:hidden;
   transition:transform .3s cubic-bezier(.22,.8,.28,1),visibility .3s}
 #detail.open{transform:translateY(0);visibility:visible}
+.d-head{position:static}
+.d-toggle,.d-peek{display:none}
+.d-title .d-zonepill{margin-left:auto;align-self:center}
+#mapBig{display:none;position:absolute;top:10px;right:10px;z-index:6;align-items:center;gap:4px;height:36px;padding:0 12px;
+  border-radius:999px;background:rgba(255,255,255,.96);border:1px solid #CBD5E1;box-shadow:0 2px 8px rgba(15,23,42,.18);
+  font-size:12.5px;font-weight:800;color:var(--slate);letter-spacing:-.2px;white-space:nowrap}
+#mapBig:active{background:#EFF4FA}
 .d-grab{position:sticky;top:0;background:#fff;padding:8px 0 2px;display:flex;justify-content:center;z-index:2}
 .d-grab span{width:44px;height:5px;border-radius:99px;background:#CBD5E1}
 .d-top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 0 2px}
@@ -249,6 +256,35 @@ svg{display:block}
 .memo::placeholder{color:#94A3B8;font-weight:500}
 .memo:focus{border-color:var(--blue);background:#fff;box-shadow:0 0 0 3px rgba(11,77,162,.12)}
 .memo-state{font-size:11.5px;font-weight:700;color:var(--green);margin-left:4px}
+
+/* ============================== mobile bottom sheet (max-width:959px) ============================== */
+@media (max-width:959px){
+  body.sheet-open #stage{height:var(--mapH,calc(100vh - 230px))}
+  body.sheet-open:not(.sheet-peek) #mapBig{display:inline-flex}
+  #detail{max-height:none;touch-action:pan-y}
+  #detail.snapping{transition:transform .3s cubic-bezier(.22,.8,.28,1),visibility .3s,height .26s cubic-bezier(.22,.8,.28,1)}
+  .d-head{position:sticky;top:0;z-index:6;background:#fff;margin:0 -16px;padding:0 16px;border-radius:22px 22px 0 0}
+  .d-grab{position:relative;padding:8px 0 2px;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;
+    -webkit-touch-callout:none;background:#fff;z-index:3}
+  .d-grab span{display:block;margin:0 auto;pointer-events:none}
+  .d-grab::after{content:"";position:absolute;left:0;right:0;top:-8px;bottom:-12px}
+  .d-grab:active span{background:#94A3B8}
+  .d-top{padding:2px 0 2px}
+  .d-toggle{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:3px;height:36px;padding:0 12px;
+    border-radius:999px;background:var(--blue);color:#fff;font-size:13px;font-weight:800;letter-spacing:-.2px;white-space:nowrap;
+    box-shadow:0 2px 8px rgba(11,77,162,.28);margin-left:auto}
+  .d-toggle:active{filter:brightness(.93)}
+  .d-peek{display:none;align-items:center;gap:8px;height:42px;padding:0 0 2px}
+  #detail.peek .d-peek{display:flex}
+  #detail.peek .d-top{display:none}
+  #detail.peek .d-body{display:none}
+  #detail.peek{padding-bottom:0;overflow:hidden}
+  #detail.peek .d-head{padding-bottom:0}
+  .d-peek-txt{flex:1;min-width:0;display:flex;align-items:baseline;gap:6px;text-align:left;overflow:hidden;white-space:nowrap}
+  .d-peek-no{flex:none;font-size:14px;font-weight:800;color:var(--blue);letter-spacing:-.2px}
+  .d-peek-name{font-size:16px;font-weight:800;color:var(--ink);letter-spacing:-.4px;overflow:hidden;text-overflow:ellipsis}
+  .d-peek .d-toggle{background:var(--blue-soft);color:var(--blue);border:1.5px solid #93C5FD;box-shadow:none}
+}
 
 /* ============================== wide / PC ============================== */
 @media (min-width:960px){
@@ -398,6 +434,7 @@ html.locked #lock{display:flex}
           <button id="zout" type="button" aria-label="축소">−</button>
           <button id="zfit" type="button" aria-label="전체 보기">맞춤</button>
         </div>
+        <button id="mapBig" class="only-mobile" type="button" aria-label="지도 전체 보기 — 카드 접기">지도 전체</button>
       </div>
     </div>
     <div class="filter-bar only-mobile" id="filterMobile"></div>
@@ -438,12 +475,19 @@ html.locked #lock{display:flex}
     </div>
 
     <div id="detail" role="dialog" aria-modal="false" aria-label="건물 상세" aria-hidden="true">
-      <div class="d-grab only-mobile"><span></span></div>
-      <div class="d-top">
-        <button id="dClose" class="d-close" type="button"><span aria-hidden="true">←</span> 목록으로</button>
-        <span id="dZone" class="d-zonepill"><i></i></span>
+      <div class="d-head">
+        <div class="d-grab only-mobile" id="dGrab" role="button" tabindex="0" aria-label="카드 높이 조절 — 누르면 카드 접기 또는 열기"><span></span></div>
+        <div class="d-top">
+          <button id="dClose" class="d-close" type="button"><span aria-hidden="true">←</span> 목록으로</button>
+          <button id="dToggle" class="d-toggle only-mobile" type="button" aria-label="지도 크게 보기 — 카드 접기">지도 크게 ▾</button>
+        </div>
+        <div class="d-peek only-mobile" id="dPeek">
+          <button id="dPeekOpen" class="d-peek-txt" type="button" aria-label="건물 상세 카드 열기"><span id="dPeekNo" class="d-peek-no"></span><span id="dPeekName" class="d-peek-name"></span></button>
+          <button id="dPeekBtn" class="d-toggle" type="button" aria-label="건물 상세 카드 열기">카드 열기 ▴</button>
+        </div>
       </div>
-      <div class="d-title"><span id="dNo" class="d-no"></span><span id="dName" class="d-name"></span><span id="dOffice" class="d-office" hidden>★ 슈퍼맨 사무실</span></div>
+      <div class="d-body">
+      <div class="d-title"><span id="dNo" class="d-no"></span><span id="dName" class="d-name"></span><span id="dOffice" class="d-office" hidden>★ 슈퍼맨 사무실</span><span id="dZone" class="d-zonepill"><i></i></span></div>
       <div class="d-addr">
         <div class="d-addr-l">
           <div class="addr-line"><span class="addr-tag">도로명</span><span id="dRoad" class="addr-txt"></span></div>
@@ -471,6 +515,7 @@ html.locked #lock{display:flex}
       <div class="d-sec">
         <div class="sec-label">메모<span id="memoState" class="memo-state"></span></div>
         <textarea id="memo" class="memo" rows="3" enterkeyhint="done" placeholder="예: 주인분 연락처, 보증금/월세, 도어락, 특이사항"></textarea>
+      </div>
       </div>
     </div>
   </aside>
@@ -531,6 +576,10 @@ html.locked #lock{display:flex}
   var pinLayer = $('pinLayer'), badgeLayer = $('badgeLayer'), ringLayer = $('ringLayer');
   var listEl = $('list'), listHead = $('listHead'), sumPill = $('sumPill');
   var detail = $('detail'), dZone = $('dZone'), dNo = $('dNo'), dName = $('dName'), dOffice = $('dOffice');
+  var hdrEl = $('hdr'), dGrab = $('dGrab'), dToggle = $('dToggle'), dPeek = $('dPeek'), dPeekOpen = $('dPeekOpen'), dPeekBtn = $('dPeekBtn');
+  var dPeekNo = $('dPeekNo'), dPeekName = $('dPeekName'), mapBig = $('mapBig');
+  var sheetMode = 'half', sheetH = null, snapT = null, dragState = null;
+  var SHEET_PEEK = 64, SHEET_HALF_RATIO = 0.48, SHEET_EXP_RATIO = 0.78;
   var dRoad = $('dRoad'), dJibun = $('dJibun'), copyBtn = $('copyBtn');
   var lnkNaver = $('lnkNaver'), lnkKakao = $('lnkKakao'), lnkGoogle = $('lnkGoogle');
   var statusGrid = $('statusGrid'), visitBtn = $('visitBtn'), visitTxt = $('visitTxt');
@@ -651,14 +700,16 @@ html.locked #lock{display:flex}
   /* ---------------- map engine ---------------- */
   var Z = null;
   var view = { s: 1, tx: 0, ty: 0 };
+  var visClampH = null;
   var MAXS = 1.15;
   function stageSize(){ return {w: stage.clientWidth, h: stage.clientHeight}; }
   function fitScale(){ var r = stageSize(); return Math.min(r.w / Z.w, r.h / Z.h); }
   function minScale(){ return fitScale(); }
   function clampPan(){
     var r = stageSize(), mw = Z.w * view.s, mh = Z.h * view.s;
+    var ah = (visClampH != null && visClampH < r.h) ? visClampH : r.h;
     if(mw <= r.w) view.tx = (r.w - mw) / 2; else view.tx = Math.min(0, Math.max(r.w - mw, view.tx));
-    if(mh <= r.h) view.ty = (r.h - mh) / 2; else view.ty = Math.min(0, Math.max(r.h - mh, view.ty));
+    if(mh <= ah) view.ty = (ah - mh) / 2; else view.ty = Math.min(0, Math.max(ah - mh, view.ty));
   }
   function applyTransform(anim){
     world.classList.toggle('anim', !!anim);
@@ -728,13 +779,10 @@ html.locked #lock{display:flex}
     var r = stage.getBoundingClientRect();
     var sw = stage.clientWidth, sh = stage.clientHeight;
     if(!sw || !sh) return;
-    var centerY = sh / 2;
+    var centerY = sh / 2, vr = null;
     if(!isWide() && detail.classList.contains('open')){
-      var sheetH = detail.offsetHeight;
-      var sheetTop = window.innerHeight - sheetH;
-      var innerTop = r.top + stage.clientTop;
-      var visH = Math.max(56, Math.min(sh, sheetTop - innerTop));
-      centerY = visH * 0.42;
+      vr = visibleMapRect();
+      centerY = vr.topLocal + vr.h * 0.5;
     }
     var targetS = Math.min(MAXS, Math.max(fitScale() * 1.5, sw < 600 ? 0.60 : 0.78));
     view.s = targetS;
@@ -742,9 +790,78 @@ html.locked #lock{display:flex}
     view.ty = centerY - b.py * targetS;
     // never leave the baked map title bar half-clipped at the top of the stage
     var topBar = 104 * targetS;
-    if(view.ty > -topBar) view.ty = -topBar;
+    var topLimit = (vr ? vr.topLocal : 0) + 24;
+    if(view.ty > -topBar && (b.py * targetS - topBar) >= topLimit) view.ty = -topBar;
+    visClampH = vr ? vr.h : null;
     clampPan();
+    visClampH = null;
     applyTransform(anim !== false);
+  }
+
+  /* ---------------- mobile bottom sheet (peek / half / expanded) ---------------- */
+  function sheetMetrics(){
+    var vh = window.innerHeight;
+    var top = hdrEl.offsetHeight + zonebar.offsetHeight + 2;
+    var A = Math.max(260, vh - top);
+    var fh = filterMobile.offsetHeight || 56;
+    var mapH = Math.max(220, A - fh);
+    return {vh: vh, top: top, A: A, mapH: mapH, peek: SHEET_PEEK,
+      half: Math.max(180, Math.round(A * SHEET_HALF_RATIO)),
+      expanded: Math.round(A * SHEET_EXP_RATIO)};
+  }
+  function layoutStage(){
+    if(isWide()){ document.documentElement.style.removeProperty('--mapH'); return; }
+    document.documentElement.style.setProperty('--mapH', sheetMetrics().mapH + 'px');
+  }
+  function visibleMapRect(){
+    var r = stage.getBoundingClientRect();
+    var top = Math.max(r.top, 0), bottom = r.bottom;
+    if(!isWide() && detail.classList.contains('open')){
+      var h = (sheetH == null) ? detail.offsetHeight : sheetH;
+      bottom = Math.min(bottom, window.innerHeight - h);
+    }
+    return {topLocal: top - r.top, h: Math.max(48, bottom - top)};
+  }
+  function recenterSel(anim){
+    if(isWide() || !S.sel || !Z) return;
+    var b = byNum.get(S.sel); if(!b || b.zone !== S.zone) return;
+    var sw = stage.clientWidth, sh = stage.clientHeight;
+    if(!sw || !sh || !view.s) return;
+    var vr = visibleMapRect();
+    var cy = vr.topLocal + vr.h * 0.5;
+    var ty = cy - b.py * view.s;
+    var topBar = 104 * view.s;
+    if(ty > -topBar && (b.py * view.s - topBar) >= vr.topLocal + 24) ty = -topBar;
+    view.tx = sw / 2 - b.px * view.s;
+    view.ty = ty;
+    visClampH = vr.h;
+    clampPan();
+    visClampH = null;
+    applyTransform(anim);
+  }
+  function applySheetHeight(anim){
+    if(isWide() || !detail.classList.contains('open')) return;
+    var m = sheetMetrics();
+    var h = sheetMode === 'peek' ? m.peek : (sheetMode === 'expanded' ? m.expanded : m.half);
+    sheetH = h;
+    detail.classList.toggle('peek', sheetMode === 'peek');
+    detail.classList.toggle('expanded', sheetMode === 'expanded');
+    document.body.classList.toggle('sheet-peek', sheetMode === 'peek');
+    if(anim){
+      detail.classList.add('snapping');
+      clearTimeout(snapT);
+      snapT = setTimeout(function(){ detail.classList.remove('snapping'); }, 300);
+    }
+    detail.style.height = h + 'px';
+  }
+  function setSheetMode(mode, opts){
+    opts = opts || {};
+    if(isWide() || !detail.classList.contains('open')) return;
+    var wasPeek = sheetMode === 'peek';
+    sheetMode = mode;
+    applySheetHeight(opts.anim !== false);
+    if(mode !== 'peek' && (wasPeek || opts.top)) detail.scrollTop = 0;
+    recenterSel(true);
   }
 
   function focusBuilding(num, opts){
@@ -784,12 +901,23 @@ html.locked #lock{display:flex}
     detail.classList.add('open');
     detail.setAttribute('aria-hidden', 'false');
     detail.scrollTop = 0;
+    dPeekNo.textContent = 'No.' + b.num;
+    dPeekName.textContent = b.name;
+    dToggle.textContent = '지도 크게 ▾';
+    if(!isWide()){
+      document.body.classList.add('sheet-open');
+      sheetMode = 'half';
+      applySheetHeight(false);
+    }
     syncDetail();
   }
   function closeDetail(silent){
     if(!silent) flushMemo();
-    detail.classList.remove('open');
+    detail.classList.remove('open', 'peek', 'expanded', 'snapping');
+    detail.style.height = '';
+    document.body.classList.remove('sheet-open', 'sheet-peek');
     detail.setAttribute('aria-hidden', 'true');
+    sheetH = null;
   }
   function syncDetail(){
     if(!S.sel) return;
@@ -863,7 +991,7 @@ html.locked #lock{display:flex}
   /* ---------------- events: map interactions ---------------- */
   var ptrs = new Map(), dragBase = null, pinchBase = null, moved = false, captured = false;
   stage.addEventListener('pointerdown', function(e){
-    if(e.target.closest('#zoomers')) return;
+    if(e.target.closest('#zoomers') || e.target.closest('#mapBig')) return;
     if(e.button !== undefined && e.button !== 0 && e.pointerType === 'mouse') return;
     ptrs.set(e.pointerId, {x: e.clientX, y: e.clientY});
     moved = false; captured = false;
@@ -997,6 +1125,63 @@ html.locked #lock{display:flex}
     });
   });
 
+  /* ---------------- events: mobile sheet controls ---------------- */
+  dToggle.addEventListener('click', function(){ setSheetMode(sheetMode === 'peek' ? 'half' : 'peek'); });
+  dPeekBtn.addEventListener('click', function(){ setSheetMode('half'); });
+  dPeekOpen.addEventListener('click', function(){ setSheetMode('half'); });
+  dPeek.addEventListener('click', function(e){
+    if(e.target.closest('#dPeekBtn') || e.target.closest('#dPeekOpen')) return;
+    setSheetMode('half');
+  });
+  mapBig.addEventListener('click', function(){ setSheetMode('peek'); });
+  function onGrabDown(e){
+    if(isWide() || !detail.classList.contains('open')) return;
+    if(e.pointerType === 'mouse' && e.button !== 0) return;
+    e.preventDefault();
+    dragState = {id: e.pointerId, y0: e.clientY, h0: (sheetH == null ? detail.offsetHeight : sheetH), moved: false};
+    detail.classList.remove('snapping');
+    try{ dGrab.setPointerCapture(e.pointerId); }catch(err){}
+  }
+  function onGrabMove(e){
+    if(!dragState || e.pointerId !== dragState.id) return;
+    var dy = dragState.y0 - e.clientY;
+    if(!dragState.moved && Math.abs(dy) > 6) dragState.moved = true;
+    if(!dragState.moved) return;
+    e.preventDefault();
+    var m = sheetMetrics();
+    var h = Math.round(Math.max(m.peek, Math.min(m.expanded, dragState.h0 + dy)));
+    sheetH = h;
+    detail.style.height = h + 'px';
+    detail.classList.remove('peek', 'expanded');
+    document.body.classList.remove('sheet-peek');
+    recenterSel(false);
+  }
+  function onGrabEnd(e){
+    if(!dragState) return;
+    if(e && e.pointerId !== undefined && e.pointerId !== dragState.id) return;
+    var d = dragState; dragState = null;
+    if(e && e.pointerId !== undefined){ try{ dGrab.releasePointerCapture(e.pointerId); }catch(err){} }
+    if(!d.moved){
+      setSheetMode(sheetMode === 'peek' ? 'half' : 'peek');
+      return;
+    }
+    var m = sheetMetrics();
+    var snaps = [['peek', m.peek], ['half', m.half], ['expanded', m.expanded]];
+    var best = 'half', bd = 1e9;
+    for(var i = 0; i < snaps.length; i++){
+      var dd = Math.abs(sheetH - snaps[i][1]);
+      if(dd < bd){ bd = dd; best = snaps[i][0]; }
+    }
+    setSheetMode(best);
+  }
+  dGrab.addEventListener('pointerdown', onGrabDown);
+  dGrab.addEventListener('pointermove', onGrabMove);
+  dGrab.addEventListener('pointerup', onGrabEnd);
+  dGrab.addEventListener('pointercancel', onGrabEnd);
+  dGrab.addEventListener('keydown', function(e){
+    if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); setSheetMode(sheetMode === 'peek' ? 'half' : 'peek'); }
+  });
+
   /* ---------------- memo ---------------- */
   var pendingMemo = null;
   function commitMemo(num, v){
@@ -1035,19 +1220,48 @@ html.locked #lock{display:flex}
 
   /* ---------------- resize ---------------- */
   var rzT = null;
-  window.addEventListener('resize', function(){
+  function onViewportResize(){
     clearTimeout(rzT);
     rzT = setTimeout(function(){
       if(!Z) return;
+      layoutStage();
+      if(isWide()){
+        detail.style.height = '';
+        detail.classList.remove('peek', 'expanded', 'snapping');
+        document.body.classList.remove('sheet-open', 'sheet-peek');
+        sheetH = null;
+      }
+      if(!isWide() && detail.classList.contains('open')){
+        document.body.classList.add('sheet-open');
+        if(sheetH == null) sheetMode = 'half';
+        applySheetHeight(false);
+        if(S.sel){ var bs = byNum.get(S.sel); if(bs) placeOn(bs, false); }
+        return;
+      }
       if(S.sel){
         var b = byNum.get(S.sel); if(b) placeOn(b, false);
       } else fitAll(false);
     }, 120);
-  });
+  }
+  window.addEventListener('resize', onViewportResize);
+  if(window.visualViewport) window.visualViewport.addEventListener('resize', onViewportResize);
 
   /* ---------------- boot ---------------- */
   renderFilterBars(); renderSummary();
   showZone(S.zone);
+  layoutStage();
+  fitAll(false);
+  requestAnimationFrame(function(){
+    layoutStage();
+    if(!isWide() && !S.sel) fitAll(false);
+  });
+  window.addEventListener('gj-layout', function(){
+    layoutStage();
+    if(!isWide() && detail.classList.contains('open')){
+      applySheetHeight(false);
+      recenterSel(false);
+    } else if(!S.sel) fitAll(false);
+  });
   setTimeout(function(){
     ZONES.forEach(function(z){ if(z.no !== S.zone){ var im = new Image(); im.src = './' + z.file; } });
   }, 500);
@@ -1145,6 +1359,7 @@ html.locked #lock{display:flex}
     root.classList.remove('locked');
     lock.setAttribute('aria-hidden', 'true');
     if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+    try { window.dispatchEvent(new Event('gj-layout')); } catch (e) {}
   }
   function lockApp(){
     busy = false; buf = ''; setDots(0); showMsg('');
@@ -1201,6 +1416,7 @@ html.locked #lock{display:flex}
   if (saved() === TOKEN) {
     root.classList.remove('locked');
     lock.setAttribute('aria-hidden', 'true');
+    try { window.dispatchEvent(new Event('gj-layout')); } catch (e) {}
   } else {
     lock.removeAttribute('aria-hidden');
     root.classList.add('locked');

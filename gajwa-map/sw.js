@@ -2,7 +2,7 @@
    - HTML(문서)은 network-first: 새 index.html·수정 내용이 항상 먼저. 오프라인일 때만 캐시.
    - data.js·지도 이미지·아이콘·매니페스트는 stale-while-revalidate: 캐시로 바로 그리고 뒤에서 갱신.
    - 이 폴더(gajwa-map) 안의 요청만 다룬다. 사이트의 다른 캐시(superman-home-*)는 건드리지 않는다. */
-const CACHE = 'gajwa-map-v1';
+const CACHE = 'gajwa-map-v2';
 const PRECACHE = [
   './',
   './index.html',
