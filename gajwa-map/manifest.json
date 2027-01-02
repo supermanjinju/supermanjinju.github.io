@@ -1,0 +1,33 @@
+{
+  "name": "가좌동 213곳 건물 지도",
+  "short_name": "가좌동 지도",
+  "description": "슈퍼맨 공인중개사 사무소 · 진주 가좌동 다가구주택 213곳 건물 지도 (공실·임장 기록)",
+  "lang": "ko",
+  "dir": "ltr",
+  "id": "/gajwa-map/",
+  "start_url": "/gajwa-map/",
+  "scope": "/gajwa-map/",
+  "display": "standalone",
+  "background_color": "#1E293B",
+  "theme_color": "#1E293B",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
